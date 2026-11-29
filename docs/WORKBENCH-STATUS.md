@@ -1,5 +1,9 @@
 # Storage workbench status
 
+## Windows preview for the desktop redesign
+
+Source `6e127df` passed all six project checks and eight behavior tests. The portable Windows preview opened with two saved analyses of a generated photo library and zero default TCP listeners. The newest capture contains 354292 logical bytes of originals and 104154 logical bytes of editing data. The x64 installer uses the Microsoft WebView2 bootstrapper and measures 12223807 bytes. Cleanup removed 3105243339 logical bytes of inactive build artifacts. The preview remained open after cleanup. Installed behavior, populated visual review, keyboard interaction and Windows scaling remain manual.
+
 ## Desktop analytical surfaces
 
 Overview pairs a compact title with panels for drive usage, indexed scope, file types, maps and rankings. Ranking rows show the parent path. The inset sidebar uses the existing destinations, collapse controls and keyboard names. Explorer groups related chart controls near the viewport. Applications places the plot and selected item in the same panel. History uses the shared surface for trends and snapshot comparisons. Media rows add exact observed totals and a breakdown bar.
