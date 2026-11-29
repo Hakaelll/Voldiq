@@ -82,11 +82,35 @@ pub enum Residual {
     Compared {
         bytes: String,
         against_complete_scope: bool,
+        basis: ComparisonBasis,
     },
     Unavailable {
         reason: ResidualReason,
     },
 }
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ComparisonScope {
+    FolderIndex,
+    PartialVolumeIndex,
+    FullVolumeIndex,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ComparisonTime {
+    BothDated,
+    IndexDateUnavailable,
+    VolumeDateUnavailable,
+    DatesUnavailable,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+pub struct ComparisonBasis {
+    pub scope: ComparisonScope,
+    pub time: ComparisonTime,
+}
+
 #[derive(Clone, Copy, Debug, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum ResidualReason {
@@ -140,6 +164,24 @@ impl Report {
                     Residual::Compared {
                         bytes: (i128::from(measurement.used.0) - i128::from(known.0)).to_string(),
                         against_complete_scope: *complete,
+                        basis: ComparisonBasis {
+                            scope: if !indexed.starts_at_volume_root {
+                                ComparisonScope::FolderIndex
+                            } else if !*complete || indexed.exclusions != 0 {
+                                ComparisonScope::PartialVolumeIndex
+                            } else {
+                                ComparisonScope::FullVolumeIndex
+                            },
+                            time: match (
+                                indexed.observation.is_some(),
+                                measurement.observed_at.is_some(),
+                            ) {
+                                (true, true) => ComparisonTime::BothDated,
+                                (false, true) => ComparisonTime::IndexDateUnavailable,
+                                (true, false) => ComparisonTime::VolumeDateUnavailable,
+                                (false, false) => ComparisonTime::DatesUnavailable,
+                            },
+                        },
                     }
                 }
             }

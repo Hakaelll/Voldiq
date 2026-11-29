@@ -1,0 +1,90 @@
+{
+  "checkedUtc": "2026-11-29T16:39:19.1320338Z",
+  "startedUtc": "2026-11-29T16:20:17.2592388Z",
+  "checkoutCommit": "61c0023f22e252ab62a722c7e8da59f80b1fa40d",
+  "rustProfile": "release",
+  "cargoOffline": true,
+  "nativeFeature": "voldiq/production",
+  "verificationScriptSha256": "A6BD1001EF7909A25DB87843F74BDF1AB7A24428999F2A0BFBE4B12CC5C37025",
+  "scope": "Source checks, automated behavior tests and frontend build. Native UI, performance targets and installer acceptance are separate.",
+  "checks": [
+    {
+      "name": "Rust formatting",
+      "exitCode": 0,
+      "elapsedSeconds": 1.816
+    },
+    {
+      "name": "Frontend types and accessibility diagnostics",
+      "exitCode": 0,
+      "elapsedSeconds": 12.032
+    },
+    {
+      "name": "Frontend behavior tests",
+      "exitCode": 0,
+      "elapsedSeconds": 0.727
+    },
+    {
+      "name": "Production frontend build",
+      "exitCode": 0,
+      "elapsedSeconds": 9.008
+    },
+    {
+      "name": "Workspace Rust tests",
+      "exitCode": 0,
+      "elapsedSeconds": 1019.525
+    },
+    {
+      "name": "Strict workspace Clippy",
+      "exitCode": 0,
+      "elapsedSeconds": 98.724
+    }
+  ],
+  "sourceInputs": [
+    {
+      "path": "crates/voldiq-core/src/space/reconcile.rs",
+      "sha256": "75846B86BDBC3255AB553360315E27371ADD82D208EDBECC5B2DA44D921CD05E"
+    },
+    {
+      "path": "crates/voldiq-core/src/space.rs",
+      "sha256": "714658F39A6FAD0039223F782CEDF6E1593A5CBB320DDE90F8E1FC26EB0798F4"
+    },
+    {
+      "path": "frontend/lib/space-account.ts",
+      "sha256": "779C93817F0CE52D5C97F179A87C022A176C34F9C22D9CD22C4256B25DA67307"
+    },
+    {
+      "path": "frontend/components/SpaceAccount.svelte",
+      "sha256": "373CF8AFBF4F80856BB47DA7FC9C21C6DADFBE0AD59920D70580F089BD9F368F"
+    },
+    {
+      "path": "crates/voldiq-core/tests/snapshots.rs",
+      "sha256": "282C7DCAC689995CFDA3E38537C23DA8C31E7FCAF2E4CC42BFFBE60CF1D7EFC9"
+    },
+    {
+      "path": "crates/voldiq-core/tests/snapshots/space_comparison_fixture.rs",
+      "sha256": "305BC55FCF086766A964E961CA1997913FA7643007CD9162094566AC3BB90E61"
+    },
+    {
+      "path": "DESIGN.md",
+      "sha256": "EFD5337C9DCF0E030D1A21A6986D0E304233EC53F235EDF5785849848239D703"
+    },
+    {
+      "path": "docs/WORKBENCH-COVERAGE.md",
+      "sha256": "7688809B36087A0BC1A582F03057BD8768AA9CF2133C9ED49292E0B8752CFA79"
+    },
+    {
+      "path": "docs/WORKBENCH-STATUS.md",
+      "sha256": "8FABA63BECF260C20DD2F562CDC12FFCA592DF6DC684C008C717046DB1FBCB17"
+    },
+    {
+      "path": "docs/PERFORMANCE.md",
+      "sha256": "57A715512D16123FFD7E05B6584C2C03A29FC6D261CF05E598C160E1AD3A0A62"
+    },
+    {
+      "path": "docs/TESTING.md",
+      "sha256": "8ECB534B6E8123EADEA499A37033607679DB153E2F31EA653109A64B869A203F"
+    }
+  ],
+  "retainedBehaviorTests": 9,
+  "fixture": "The retained report fixture checks folder, partial and full-volume comparisons, dated and undated observations, exact signed arithmetic and volume identity. Four Svelte markup cases verify the explanations."
+}

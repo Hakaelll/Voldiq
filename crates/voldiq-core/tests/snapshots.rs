@@ -31,8 +31,12 @@ mod package_layout_fixture;
 #[path = "snapshots/firefox_fixture.rs"]
 mod firefox_fixture;
 
+#[path = "snapshots/space_comparison_fixture.rs"]
+mod space_comparison_fixture;
+
 #[test]
 fn history_survives_restart_and_compares_actual_directory_changes() {
+    space_comparison_fixture::preserve_space_comparison_scope_and_dates();
     package_layout_fixture::classify_install_markers_with_scoped_package_evidence();
     #[cfg(windows)]
     firefox_fixture::account_for_default_firefox_disk_cache();
@@ -3249,7 +3253,7 @@ fn history_survives_restart_and_compares_actual_directory_changes() {
         },
     );
     assert!(
-        matches!(positive_report.residual, voldiq_core::space::Residual::Compared { ref bytes, against_complete_scope: true } if bytes == "100")
+        matches!(positive_report.residual, voldiq_core::space::Residual::Compared { ref bytes, against_complete_scope: true, .. } if bytes == "100")
     );
     let negative_measurement = voldiq_core::space::Measurement::from_units(
         account_volume,
@@ -3363,7 +3367,7 @@ fn history_survives_restart_and_compares_actual_directory_changes() {
     assert!(
         matches!(voldiq_core::space::Report::compare(partial_space, voldiq_core::space::VolumeContext::Observed {
         observation: voldiq_core::space::Observation::Measured { measurement: positive_measurement },
-    }).residual, voldiq_core::space::Residual::Compared { ref bytes, against_complete_scope: false } if bytes == "100")
+    }).residual, voldiq_core::space::Residual::Compared { ref bytes, against_complete_scope: false, .. } if bytes == "100")
     );
     for entry in account_index
         .entries

@@ -6,6 +6,12 @@ Two verified release executables ran five alternating pairs at 1,024 and 8,192 s
 
 For 8,192 files the scan-and-save medians were 2,041 ms and 1,832 ms. The corresponding ranges were 1,642–4,288 ms and 1,415–2,009 ms. All measured command ranges overlap. The run establishes a synthetic headless baseline. Sustained memory and CPU, native GUI interactions, raw-device pause and an authorized real workload still require separate measurements. [Raw samples and summaries](../benchmarks/headless-cli-paired-workloads-20261129.json)
 
+## Basis of the space comparison
+
+The desktop report identifies a folder index, a partial volume index or a full volume index. A complete folder scan stays a folder comparison. An exclusion or incomplete allocation makes a volume-root comparison partial. The signed difference still uses the known indexed allocation and the observed volume-used counter. A saved index keeps its original file evidence while the desktop volume read has its own timestamp. The report carries independent date availability and scope. Agent reports retain their authorized scope and supply no whole-volume comparison.
+
+The retained accounting fixture checks the three scopes, four date-availability states, unchanged arithmetic and mismatched-volume refusal. Four static Svelte markup checks cover the visible explanations. Interaction, rendering and scaling in the native window remain manual. [Source verification](../benchmarks/workbench-space-comparison-basis-source.json)
+
 ## Firefox disk-cache attribution
 
 Applications binds the registered installation and the documented default local profile root independently by Windows directory identity. The immediate disk-cache folder cache2 contributes to HTTP cache. Other local profile bytes with no supported category are shown as Unknown. Cache review still requires a supported cleanup recipe. Custom profiles and roaming Firefox profile data remain outside this recipe.

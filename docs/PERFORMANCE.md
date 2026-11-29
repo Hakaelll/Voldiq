@@ -6,7 +6,7 @@ The shared scanner accepts Auto, Eco, Balanced and Fast independently of the Aut
 
 Native NTFS enumeration and USN resume retain one metadata worker. Their bounded request buffers are 64 KiB in Eco, 256 KiB in Auto/Balanced and 1 MiB in Fast; Eco yields before each buffer request and metadata open. Profiles do not read file content, follow reparse points, change exclusions or request elevation. Live rescans retain their explicitly selected profile. Agents continue with the shared Automatic default under existing policy limits.
 
-The desktop selector is available beside scan actions and in Settings. It applies to subsequent normal/favorite scans and Live starts, remains disabled during owned operations, and is saved with existing local preferences. No CPU percentage, throughput, responsiveness or speedup is claimed. Cooperative pause remains pending until engine-specific acknowledgement is implemented. Elevated raw-device behavior and populated native interaction require separate acceptance.
+The desktop selector is available beside scan actions and in Settings. It applies to subsequent normal/favorite scans and Live starts, remains disabled during owned operations, and is saved with existing local preferences. No CPU percentage, throughput, responsiveness or speedup is claimed. Desktop pause is acknowledged at drained scan boundaries for directory enumeration, NTFS enumeration and incremental USN replay. Directory and synthetic journal-entry fixtures are verified. Real raw-device behavior, populated native interaction and device performance remain separate acceptance.
 
 ## Extension grouping allocation
 

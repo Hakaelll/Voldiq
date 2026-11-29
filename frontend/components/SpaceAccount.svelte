@@ -36,6 +36,12 @@
     allocation_unavailable: 'Compatible indexed allocation evidence is unavailable.',
     volume_mismatch: 'Volume identities do not match. Scan again.',
   };
+  type Comparison = Extract<SpaceResidual, { kind: 'compared' }>['basis'];
+  const comparisonScope: Record<Comparison['scope'], string> = {
+    folder_index: 'Whole-volume use minus known allocation in the indexed folder.',
+    partial_volume_index: 'Whole-volume use minus the recorded subset of file allocation.',
+    full_volume_index: 'Whole-volume use minus known file allocation across the volume index.',
+  };
   const signed = (value: string) =>
     `${Number(value) < 0 ? '−' : Number(value) > 0 ? '+' : ''}${bytes(Math.abs(Number(value)))}`;
   $effect(() => {
@@ -127,7 +133,7 @@
             </dd>
           </div>
           <div>
-            <dt>Remaining difference</dt>
+            <dt>Observed difference</dt>
             <dd
               title={report.residual.kind === 'compared'
                 ? `${report.residual.bytes} bytes`
@@ -139,9 +145,12 @@
         </dl>
         {#if report.residual.kind === 'unavailable'}<p>{unavailable[report.residual.reason]}</p>
         {:else}<p>
-            Volume used minus known indexed file allocation. {report.residual.against_complete_scope
-              ? 'Recorded scope complete.'
-              : 'Unmeasured allocation remains.'} Measurements can come from different times.
+            {comparisonScope[report.residual.basis.scope]}
+            {#if report.indexed.snapshot !== null}
+              The file allocation comes from the saved snapshot. The volume counters come from the latest read.
+            {:else if report.residual.basis.time === 'both_dated'}
+              The file and volume measurements were recorded separately.
+            {/if}
           </p>{/if}
         <div class="space-facts">
           <span

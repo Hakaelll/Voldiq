@@ -41,7 +41,15 @@ export type SpaceVolume =
   | { kind: 'root_unavailable' }
   | { kind: 'observed'; observation: VolumeSpace };
 export type SpaceResidual =
-  | { kind: 'compared'; bytes: string; against_complete_scope: boolean }
+  | {
+      kind: 'compared';
+      bytes: string;
+      against_complete_scope: boolean;
+      basis: {
+        scope: 'folder_index' | 'partial_volume_index' | 'full_volume_index';
+        time: 'both_dated' | 'index_date_unavailable' | 'volume_date_unavailable' | 'dates_unavailable';
+      };
+    }
   | {
       kind: 'unavailable';
       reason:
