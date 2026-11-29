@@ -36,16 +36,12 @@ export function layout(nodes: WeightedNode[], width: number, height: number): Re
   const scale = (width * height) / total;
   let area = { x: 0, y: 0, width, height };
   const output: Rect[] = [];
-  const worst = (row: WeightedNode[], side: number): number => {
-    const sizes = row.map((n) => n.value * scale);
-    const sum = sizes.reduce((a, b) => a + b, 0);
-    return Math.max(
-      (side * side * Math.max(...sizes)) / (sum * sum),
-      (sum * sum) / (side * side * Math.min(...sizes)),
-    );
+  const worst = (sum: number, smallest: number, largest: number, side: number): number => {
+    const sideSquared = side * side;
+    const sumSquared = sum * sum;
+    return Math.max((sideSquared * largest) / sumSquared, sumSquared / (sideSquared * smallest));
   };
-  const place = (row: WeightedNode[]): void => {
-    const sum = row.reduce((s, n) => s + n.value * scale, 0);
+  const place = (row: WeightedNode[], sum: number): void => {
     const vertical = area.width >= area.height;
     const side = vertical ? area.height : area.width;
     const depth = sum / side;
@@ -66,15 +62,27 @@ export function layout(nodes: WeightedNode[], width: number, height: number): Re
       : { ...area, y: area.y + depth, height: Math.max(0, area.height - depth) };
   };
   let row: WeightedNode[] = [];
+  let rowSum = 0;
+  let smallest = 0;
+  let largest = 0;
   for (const item of items) {
+    const scaled = item.value * scale;
     const side = Math.min(area.width, area.height);
-    if (row.length && worst([...row, item], side) > worst(row, side)) {
-      place(row);
+    // With descending weights, the first and last areas are the row extrema.
+    if (
+      row.length &&
+      worst(rowSum + scaled, scaled, largest, side) > worst(rowSum, smallest, largest, side)
+    ) {
+      place(row, rowSum);
       row = [];
+      rowSum = 0;
     }
+    if (!row.length) largest = scaled;
     row.push(item);
+    rowSum += scaled;
+    smallest = scaled;
   }
-  if (row.length) place(row);
+  if (row.length) place(row, rowSum);
   return output;
 }
 

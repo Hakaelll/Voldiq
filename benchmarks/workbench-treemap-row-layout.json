@@ -1,0 +1,656 @@
+{
+  "parityCases": 258,
+  "equivalentGeometry": true,
+  "derivedGeometryCases": 12,
+  "checkedUtc": "2026-11-29T18:00:33.518Z",
+  "runtime": "v24.22.3",
+  "inputs": {
+    "path": "frontend/lib/treemap.ts",
+    "baseline": "AF4BC641E3B9BC22E44327A5D2FEACD6FDBA3C6587CC396FE095A19DC71488EE",
+    "candidate": "65465E1747BC413BD6D386D7D3C319C60D45E421A47CFA588435E95CEE4DC262",
+    "sourceCommit": "fb8be343b6c6a77bdfa8b44dd086e67a3dc7837a"
+  },
+  "sizes": [
+    {
+      "name": "equal 96",
+      "inputRoots": 96,
+      "width": 1000,
+      "frontier": 96,
+      "branches": 0,
+      "voronoiCells": 96
+    },
+    {
+      "name": "equal 350 wide",
+      "inputRoots": 350,
+      "width": 2500,
+      "frontier": 350,
+      "branches": 0,
+      "voronoiCells": 120
+    },
+    {
+      "name": "varied 350",
+      "inputRoots": 350,
+      "width": 1000,
+      "frontier": 350,
+      "branches": 0,
+      "voronoiCells": 120
+    },
+    {
+      "name": "nested with remainders",
+      "inputRoots": 8,
+      "width": 1600,
+      "frontier": 256,
+      "branches": 36,
+      "voronoiCells": 120
+    }
+  ],
+  "samples": [
+    {
+      "name": "equal 96",
+      "pair": 1,
+      "side": "baseline",
+      "elapsedMs": 72.37940000000003,
+      "cpuMicroseconds": 94000,
+      "iterations": 600
+    },
+    {
+      "name": "equal 96",
+      "pair": 1,
+      "side": "candidate",
+      "elapsedMs": 56.53589999999997,
+      "cpuMicroseconds": 78000,
+      "iterations": 600
+    },
+    {
+      "name": "equal 96",
+      "pair": 2,
+      "side": "candidate",
+      "elapsedMs": 46.532100000000014,
+      "cpuMicroseconds": 31000,
+      "iterations": 600
+    },
+    {
+      "name": "equal 96",
+      "pair": 2,
+      "side": "baseline",
+      "elapsedMs": 70.91219999999998,
+      "cpuMicroseconds": 78000,
+      "iterations": 600
+    },
+    {
+      "name": "equal 96",
+      "pair": 3,
+      "side": "baseline",
+      "elapsedMs": 71.6753,
+      "cpuMicroseconds": 78000,
+      "iterations": 600
+    },
+    {
+      "name": "equal 96",
+      "pair": 3,
+      "side": "candidate",
+      "elapsedMs": 42.42909999999995,
+      "cpuMicroseconds": 32000,
+      "iterations": 600
+    },
+    {
+      "name": "equal 96",
+      "pair": 4,
+      "side": "candidate",
+      "elapsedMs": 39.70849999999996,
+      "cpuMicroseconds": 46000,
+      "iterations": 600
+    },
+    {
+      "name": "equal 96",
+      "pair": 4,
+      "side": "baseline",
+      "elapsedMs": 67.09830000000011,
+      "cpuMicroseconds": 63000,
+      "iterations": 600
+    },
+    {
+      "name": "equal 96",
+      "pair": 5,
+      "side": "baseline",
+      "elapsedMs": 73.22069999999985,
+      "cpuMicroseconds": 78000,
+      "iterations": 600
+    },
+    {
+      "name": "equal 96",
+      "pair": 5,
+      "side": "candidate",
+      "elapsedMs": 48.69139999999993,
+      "cpuMicroseconds": 47000,
+      "iterations": 600
+    },
+    {
+      "name": "equal 96",
+      "pair": 6,
+      "side": "candidate",
+      "elapsedMs": 48.21509999999989,
+      "cpuMicroseconds": 47000,
+      "iterations": 600
+    },
+    {
+      "name": "equal 96",
+      "pair": 6,
+      "side": "baseline",
+      "elapsedMs": 74.2054999999998,
+      "cpuMicroseconds": 78000,
+      "iterations": 600
+    },
+    {
+      "name": "equal 96",
+      "pair": 7,
+      "side": "baseline",
+      "elapsedMs": 74.10489999999982,
+      "cpuMicroseconds": 78000,
+      "iterations": 600
+    },
+    {
+      "name": "equal 96",
+      "pair": 7,
+      "side": "candidate",
+      "elapsedMs": 45.86570000000006,
+      "cpuMicroseconds": 47000,
+      "iterations": 600
+    },
+    {
+      "name": "equal 350 wide",
+      "pair": 1,
+      "side": "baseline",
+      "elapsedMs": 241.46910000000003,
+      "cpuMicroseconds": 250000,
+      "iterations": 600
+    },
+    {
+      "name": "equal 350 wide",
+      "pair": 1,
+      "side": "candidate",
+      "elapsedMs": 119.4208000000001,
+      "cpuMicroseconds": 109000,
+      "iterations": 600
+    },
+    {
+      "name": "equal 350 wide",
+      "pair": 2,
+      "side": "candidate",
+      "elapsedMs": 124.96239999999989,
+      "cpuMicroseconds": 125000,
+      "iterations": 600
+    },
+    {
+      "name": "equal 350 wide",
+      "pair": 2,
+      "side": "baseline",
+      "elapsedMs": 225.58050000000003,
+      "cpuMicroseconds": 234000,
+      "iterations": 600
+    },
+    {
+      "name": "equal 350 wide",
+      "pair": 3,
+      "side": "baseline",
+      "elapsedMs": 225.59349999999995,
+      "cpuMicroseconds": 219000,
+      "iterations": 600
+    },
+    {
+      "name": "equal 350 wide",
+      "pair": 3,
+      "side": "candidate",
+      "elapsedMs": 139.20139999999992,
+      "cpuMicroseconds": 141000,
+      "iterations": 600
+    },
+    {
+      "name": "equal 350 wide",
+      "pair": 4,
+      "side": "candidate",
+      "elapsedMs": 134.0331000000001,
+      "cpuMicroseconds": 140000,
+      "iterations": 600
+    },
+    {
+      "name": "equal 350 wide",
+      "pair": 4,
+      "side": "baseline",
+      "elapsedMs": 449.3777,
+      "cpuMicroseconds": 454000,
+      "iterations": 600
+    },
+    {
+      "name": "equal 350 wide",
+      "pair": 5,
+      "side": "baseline",
+      "elapsedMs": 443.71410000000014,
+      "cpuMicroseconds": 421000,
+      "iterations": 600
+    },
+    {
+      "name": "equal 350 wide",
+      "pair": 5,
+      "side": "candidate",
+      "elapsedMs": 229.5297999999998,
+      "cpuMicroseconds": 235000,
+      "iterations": 600
+    },
+    {
+      "name": "equal 350 wide",
+      "pair": 6,
+      "side": "candidate",
+      "elapsedMs": 306.54039999999986,
+      "cpuMicroseconds": 281000,
+      "iterations": 600
+    },
+    {
+      "name": "equal 350 wide",
+      "pair": 6,
+      "side": "baseline",
+      "elapsedMs": 502.90149999999994,
+      "cpuMicroseconds": 516000,
+      "iterations": 600
+    },
+    {
+      "name": "equal 350 wide",
+      "pair": 7,
+      "side": "baseline",
+      "elapsedMs": 492.8154999999997,
+      "cpuMicroseconds": 484000,
+      "iterations": 600
+    },
+    {
+      "name": "equal 350 wide",
+      "pair": 7,
+      "side": "candidate",
+      "elapsedMs": 249.35599999999977,
+      "cpuMicroseconds": 235000,
+      "iterations": 600
+    },
+    {
+      "name": "varied 350",
+      "pair": 1,
+      "side": "baseline",
+      "elapsedMs": 596.2952999999998,
+      "cpuMicroseconds": 610000,
+      "iterations": 600
+    },
+    {
+      "name": "varied 350",
+      "pair": 1,
+      "side": "candidate",
+      "elapsedMs": 327.7534999999998,
+      "cpuMicroseconds": 328000,
+      "iterations": 600
+    },
+    {
+      "name": "varied 350",
+      "pair": 2,
+      "side": "candidate",
+      "elapsedMs": 401.1898999999994,
+      "cpuMicroseconds": 406000,
+      "iterations": 600
+    },
+    {
+      "name": "varied 350",
+      "pair": 2,
+      "side": "baseline",
+      "elapsedMs": 550.6808999999994,
+      "cpuMicroseconds": 516000,
+      "iterations": 600
+    },
+    {
+      "name": "varied 350",
+      "pair": 3,
+      "side": "baseline",
+      "elapsedMs": 551.9932000000008,
+      "cpuMicroseconds": 531000,
+      "iterations": 600
+    },
+    {
+      "name": "varied 350",
+      "pair": 3,
+      "side": "candidate",
+      "elapsedMs": 352.8022000000001,
+      "cpuMicroseconds": 344000,
+      "iterations": 600
+    },
+    {
+      "name": "varied 350",
+      "pair": 4,
+      "side": "candidate",
+      "elapsedMs": 381.6802000000007,
+      "cpuMicroseconds": 390000,
+      "iterations": 600
+    },
+    {
+      "name": "varied 350",
+      "pair": 4,
+      "side": "baseline",
+      "elapsedMs": 554.4826000000012,
+      "cpuMicroseconds": 547000,
+      "iterations": 600
+    },
+    {
+      "name": "varied 350",
+      "pair": 5,
+      "side": "baseline",
+      "elapsedMs": 516.8948,
+      "cpuMicroseconds": 516000,
+      "iterations": 600
+    },
+    {
+      "name": "varied 350",
+      "pair": 5,
+      "side": "candidate",
+      "elapsedMs": 378.446100000001,
+      "cpuMicroseconds": 375000,
+      "iterations": 600
+    },
+    {
+      "name": "varied 350",
+      "pair": 6,
+      "side": "candidate",
+      "elapsedMs": 319.7479000000003,
+      "cpuMicroseconds": 328000,
+      "iterations": 600
+    },
+    {
+      "name": "varied 350",
+      "pair": 6,
+      "side": "baseline",
+      "elapsedMs": 541.5962,
+      "cpuMicroseconds": 547000,
+      "iterations": 600
+    },
+    {
+      "name": "varied 350",
+      "pair": 7,
+      "side": "baseline",
+      "elapsedMs": 588.8973999999998,
+      "cpuMicroseconds": 578000,
+      "iterations": 600
+    },
+    {
+      "name": "varied 350",
+      "pair": 7,
+      "side": "candidate",
+      "elapsedMs": 366.687899999999,
+      "cpuMicroseconds": 374000,
+      "iterations": 600
+    },
+    {
+      "name": "nested with remainders",
+      "pair": 1,
+      "side": "baseline",
+      "elapsedMs": 437.08969999999863,
+      "cpuMicroseconds": 438000,
+      "iterations": 600
+    },
+    {
+      "name": "nested with remainders",
+      "pair": 1,
+      "side": "candidate",
+      "elapsedMs": 356.54359999999906,
+      "cpuMicroseconds": 328000,
+      "iterations": 600
+    },
+    {
+      "name": "nested with remainders",
+      "pair": 2,
+      "side": "candidate",
+      "elapsedMs": 290.3690999999999,
+      "cpuMicroseconds": 281000,
+      "iterations": 600
+    },
+    {
+      "name": "nested with remainders",
+      "pair": 2,
+      "side": "baseline",
+      "elapsedMs": 423.9308000000001,
+      "cpuMicroseconds": 422000,
+      "iterations": 600
+    },
+    {
+      "name": "nested with remainders",
+      "pair": 3,
+      "side": "baseline",
+      "elapsedMs": 466.1055000000015,
+      "cpuMicroseconds": 453000,
+      "iterations": 600
+    },
+    {
+      "name": "nested with remainders",
+      "pair": 3,
+      "side": "candidate",
+      "elapsedMs": 277.90090000000055,
+      "cpuMicroseconds": 282000,
+      "iterations": 600
+    },
+    {
+      "name": "nested with remainders",
+      "pair": 4,
+      "side": "candidate",
+      "elapsedMs": 350.97279999999955,
+      "cpuMicroseconds": 344000,
+      "iterations": 600
+    },
+    {
+      "name": "nested with remainders",
+      "pair": 4,
+      "side": "baseline",
+      "elapsedMs": 458.0561000000016,
+      "cpuMicroseconds": 453000,
+      "iterations": 600
+    },
+    {
+      "name": "nested with remainders",
+      "pair": 5,
+      "side": "baseline",
+      "elapsedMs": 469.29320000000007,
+      "cpuMicroseconds": 485000,
+      "iterations": 600
+    },
+    {
+      "name": "nested with remainders",
+      "pair": 5,
+      "side": "candidate",
+      "elapsedMs": 306.130000000001,
+      "cpuMicroseconds": 312000,
+      "iterations": 600
+    },
+    {
+      "name": "nested with remainders",
+      "pair": 6,
+      "side": "candidate",
+      "elapsedMs": 293.04160000000047,
+      "cpuMicroseconds": 281000,
+      "iterations": 600
+    },
+    {
+      "name": "nested with remainders",
+      "pair": 6,
+      "side": "baseline",
+      "elapsedMs": 423.3200999999972,
+      "cpuMicroseconds": 391000,
+      "iterations": 600
+    },
+    {
+      "name": "nested with remainders",
+      "pair": 7,
+      "side": "baseline",
+      "elapsedMs": 420.2551999999996,
+      "cpuMicroseconds": 421000,
+      "iterations": 600
+    },
+    {
+      "name": "nested with remainders",
+      "pair": 7,
+      "side": "candidate",
+      "elapsedMs": 342.04089999999997,
+      "cpuMicroseconds": 328000,
+      "iterations": 600
+    }
+  ],
+  "checksum": 1631952,
+  "scope": "Node/V8 execution of checked app geometry modules. Identical inputs and exact outputs per sample. Timed work includes frontier, treemap placement, metadata and revision serialization. Renderer, UI navigation, workers and export encoding are outside the timer.",
+  "summary": {
+    "equal 96": {
+      "baseline": {
+        "elapsedMs": {
+          "low": 67.09830000000011,
+          "median": 72.37940000000003,
+          "high": 74.2054999999998
+        },
+        "cpuMicroseconds": {
+          "low": 63000.0,
+          "median": 78000.0,
+          "high": 94000.0
+        }
+      },
+      "candidate": {
+        "elapsedMs": {
+          "low": 39.70849999999996,
+          "median": 46.532100000000014,
+          "high": 56.53589999999997
+        },
+        "cpuMicroseconds": {
+          "low": 31000.0,
+          "median": 47000.0,
+          "high": 78000.0
+        }
+      },
+      "elapsedRangesOverlap": false
+    },
+    "equal 350 wide": {
+      "baseline": {
+        "elapsedMs": {
+          "low": 225.58050000000003,
+          "median": 443.71410000000014,
+          "high": 502.90149999999994
+        },
+        "cpuMicroseconds": {
+          "low": 219000.0,
+          "median": 421000.0,
+          "high": 516000.0
+        }
+      },
+      "candidate": {
+        "elapsedMs": {
+          "low": 119.4208000000001,
+          "median": 139.20139999999992,
+          "high": 306.54039999999986
+        },
+        "cpuMicroseconds": {
+          "low": 109000.0,
+          "median": 141000.0,
+          "high": 281000.0
+        }
+      },
+      "elapsedRangesOverlap": true
+    },
+    "varied 350": {
+      "baseline": {
+        "elapsedMs": {
+          "low": 516.8948,
+          "median": 551.9932000000008,
+          "high": 596.2952999999998
+        },
+        "cpuMicroseconds": {
+          "low": 516000.0,
+          "median": 547000.0,
+          "high": 610000.0
+        }
+      },
+      "candidate": {
+        "elapsedMs": {
+          "low": 319.7479000000003,
+          "median": 366.687899999999,
+          "high": 401.1898999999994
+        },
+        "cpuMicroseconds": {
+          "low": 328000.0,
+          "median": 374000.0,
+          "high": 406000.0
+        }
+      },
+      "elapsedRangesOverlap": false
+    },
+    "nested with remainders": {
+      "baseline": {
+        "elapsedMs": {
+          "low": 420.2551999999996,
+          "median": 437.08969999999863,
+          "high": 469.29320000000007
+        },
+        "cpuMicroseconds": {
+          "low": 391000.0,
+          "median": 438000.0,
+          "high": 485000.0
+        }
+      },
+      "candidate": {
+        "elapsedMs": {
+          "low": 277.90090000000055,
+          "median": 306.130000000001,
+          "high": 356.54359999999906
+        },
+        "cpuMicroseconds": {
+          "low": 281000.0,
+          "median": 312000.0,
+          "high": 344000.0
+        }
+      },
+      "elapsedRangesOverlap": false
+    }
+  },
+  "integrationChecks": [
+    {
+      "name": "Rust formatting",
+      "exitCode": 0,
+      "elapsedSeconds": 1.423
+    },
+    {
+      "name": "Frontend types and accessibility diagnostics",
+      "exitCode": 0,
+      "elapsedSeconds": 13.425
+    },
+    {
+      "name": "Frontend behavior tests",
+      "exitCode": 0,
+      "elapsedSeconds": 0.835
+    },
+    {
+      "name": "Production frontend build",
+      "exitCode": 0,
+      "elapsedSeconds": 9.276
+    },
+    {
+      "name": "Workspace Rust tests",
+      "exitCode": 0,
+      "elapsedSeconds": 282.72
+    },
+    {
+      "name": "Strict workspace Clippy",
+      "exitCode": 0,
+      "elapsedSeconds": 7.797
+    }
+  ],
+  "integrationParent": "6d537c0657a35f37fbf0414a060d76e7bcfe2991",
+  "sourceInputs": [
+    {
+      "path": "frontend/lib/treemap.ts",
+      "sha256": "65465E1747BC413BD6D386D7D3C319C60D45E421A47CFA588435E95CEE4DC262"
+    },
+    {
+      "path": "docs/PERFORMANCE.md",
+      "sha256": "F421E3B42DBA6F072C29DCE4906C9430D27DEEA8B97456EB1365D455D5B8D375"
+    },
+    {
+      "path": "docs/WORKBENCH-STATUS.md",
+      "sha256": "36CAC713E4EC9917A2C091EE4AEC539FE18AAE033B5D580A9372EB55B8F1973F"
+    }
+  ]
+}

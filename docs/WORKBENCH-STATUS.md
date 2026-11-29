@@ -24,6 +24,12 @@ Each file-type row draws its share of indexed logical bytes beside the existing 
 
 Three static markup cases check a 40% named type, a 10% remainder, a zero-byte group and an empty index. The native appearance and scaling remain manual. [Source verification](../benchmarks/workbench-overview-file-type-shares-source.json)
 
+## Treemap row placement
+
+The shared layout keeps each row's scaled area sum and its two extrema as entries are appended. The area fit, stable ties and placement keep the same coordinates. Exact parity covered 258 edge, varied and app-layout cases, plus the legacy nested layout and the derived radial and Voronoi representations.
+
+Seven alternating pairs ran sixty complete shared-layout calls per block on four generated shapes. For 350 equal entries in a wide viewport, the batch medians were 443.71 ms (225.58–502.90) and 139.20 ms (119.42–306.54). Remaining work includes the frontier, item metadata and revision serialization. The Node/V8 run compares geometry at the same inputs. Native drawing, search, navigation, exports and UI latency remain separate. [Samples and ranges](../benchmarks/workbench-treemap-row-layout.json)
+
 ## Headless Windows process resources
 
 Five alternating pairs per size ran help, scan and snapshot save, statistics, a search page and a CSV page. The 20 measured workloads validated 100 command responses and their Windows process counters. Each side also ran one warm-up per size. The 1,024- and 8,192-file fixtures were owned temporary data.
