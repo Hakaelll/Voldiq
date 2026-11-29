@@ -1,5 +1,9 @@
 # Storage workbench status
 
+## Combined Windows workbench preview
+
+The portable preview reached ready with its own sample captures, a Windows handle and no default TCP listener. It embeds the optional History, Developer Storage, Transfers and Cloud Accounts chunks. The NSIS installer contains the Microsoft WebView2 bootstrapper. It measures 12206600 bytes. Post-package cleanup removed 3106658143 logical bytes from the release cache. The executable, CLI, installer and running preview were checked after cleanup. Installed behavior and populated native interaction remain open. [Build, startup and distribution evidence](../benchmarks/workbench-combined-windows-preview.json)
+
 ## Shared Cargo and pnpm storage
 
 Developer Storage lists Cargo registry sources and Git checkouts as shared dependency stores. Downloaded archives, registry indexes and the Git object database are listed as cache. The registered parent directories remain cleanup exclusions. A parent cache row is omitted from the totals when recognized children are listed. Other files under that parent remain visible in Explorer. pnpm links retain the Dependencies category and now show shared-store context alongside Cargo and NuGet.
