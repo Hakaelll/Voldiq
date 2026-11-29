@@ -1,0 +1,129 @@
+{
+  "source": "frontend/styles.css",
+  "sourceSha256": "876dff07c929bcf710cc0d65ca2740e87d66bf1b056b06298062f6fb5ce46bd3",
+  "checkedUtc": "2026-11-29T20:43:15.121588+01:00",
+  "standard": {
+    "text": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+    "indicators": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html"
+  },
+  "measurements": {
+    "light": {
+      "sidebar labels": {
+        "minimum": 4.5,
+        "ratio": 6.234185256903589
+      },
+      "sidebar active label": {
+        "minimum": 4.5,
+        "ratio": 15.960147679861928
+      },
+      "sidebar hover label": {
+        "minimum": 4.5,
+        "ratio": 16.07416801499668
+      },
+      "sidebar command shortcut": {
+        "minimum": 4.5,
+        "ratio": 5.963811583518318
+      },
+      "sidebar active indicator": {
+        "minimum": 3,
+        "ratio": 6.618610989954135
+      },
+      "sidebar focus": {
+        "minimum": 3,
+        "ratio": 6.4031827446590155
+      },
+      "command placeholder": {
+        "minimum": 4.5,
+        "ratio": 5.8701717127458855
+      },
+      "command group heading": {
+        "minimum": 4.5,
+        "ratio": 6.226355446273007
+      },
+      "command option selected text": {
+        "minimum": 4.5,
+        "ratio": 15.960147679861928
+      },
+      "command selection indicator": {
+        "minimum": 3,
+        "ratio": 6.618610989954135
+      },
+      "primary action text": {
+        "minimum": 4.5,
+        "ratio": 7.041746293142333
+      },
+      "primary action border": {
+        "minimum": 3,
+        "ratio": 3.7420070143604027
+      },
+      "workspace secondary text": {
+        "minimum": 4.5,
+        "ratio": 6.4899636020792935
+      },
+      "workspace muted text": {
+        "minimum": 4.5,
+        "ratio": 5.4326659035505545
+      }
+    },
+    "dark": {
+      "sidebar labels": {
+        "minimum": 4.5,
+        "ratio": 9.437309586046704
+      },
+      "sidebar active label": {
+        "minimum": 4.5,
+        "ratio": 14.030007376056059
+      },
+      "sidebar hover label": {
+        "minimum": 4.5,
+        "ratio": 15.602191300077799
+      },
+      "sidebar command shortcut": {
+        "minimum": 4.5,
+        "ratio": 8.02156039164877
+      },
+      "sidebar active indicator": {
+        "minimum": 3,
+        "ratio": 8.432012967751458
+      },
+      "sidebar focus": {
+        "minimum": 3,
+        "ratio": 8.432012967751458
+      },
+      "command placeholder": {
+        "minimum": 4.5,
+        "ratio": 7.802068429687462
+      },
+      "command group heading": {
+        "minimum": 4.5,
+        "ratio": 8.292669331028799
+      },
+      "command option selected text": {
+        "minimum": 4.5,
+        "ratio": 14.030007376056059
+      },
+      "command selection indicator": {
+        "minimum": 3,
+        "ratio": 8.432012967751458
+      },
+      "primary action text": {
+        "minimum": 4.5,
+        "ratio": 14.261571903671403
+      },
+      "primary action border": {
+        "minimum": 3,
+        "ratio": 5.966941287178487
+      },
+      "workspace secondary text": {
+        "minimum": 4.5,
+        "ratio": 9.233355393568257
+      },
+      "workspace muted text": {
+        "minimum": 4.5,
+        "ratio": 6.908163791623729
+      }
+    }
+  },
+  "scope": "Source token contrast against explicit flat colors and the two endpoint colors. Native appearance, interaction and scaling require manual acceptance.",
+  "sourceCommit": "efdf7c62a697fc518e4d28e9a472b087cdec131c"
+}
