@@ -380,6 +380,61 @@
       {#if !directory || directory.entry.id === 0}
         {@render indexedSummary()}
       {/if}
+      <section class="largest-panel">
+        <div class="panel-heading">
+          <h2>Largest items</h2>
+          <button
+            class="quiet-action"
+            disabled={!ranking.length}
+            onclick={() => onranklist(rankedKind)}>Browse ranking</button
+          >
+        </div>
+        <div class="section-navigation ranking-controls" role="group" aria-label="Ranked item type">
+          <button aria-pressed={rankedKind === 'file'} onclick={() => (rankedKind = 'file')}>
+            Files
+          </button>
+          <button aria-pressed={rankedKind === 'directory'} onclick={() => (rankedKind = 'directory')}>
+            Folders
+          </button>
+        </div>
+        {#each ranking as { entry, path } (entry.id)}
+          <button
+            class="ranking-row"
+            class:active={selected?.entry.id === entry.id}
+            aria-label={`${path}, ${bytes(entry.logical)}. Open in Explorer${explored.has(entry.id) ? ', selected for inspection' : ''}.`}
+            class:explored={explored.has(entry.id)}
+            style:--item-color={categoryPaint({
+              id: entry.id,
+              name: entry.name,
+              value: entry.logical,
+              directory: rankedKind === 'directory',
+            }).fill}
+            onclick={(event) => {
+              const operation = selectionOperation(event);
+              if (operation === 'replace') onopenranked(entry.id, event.detail > 0);
+              else onselect(entry.id, operation);
+            }}
+            onkeydown={(event) => {
+              if (event.key === ' ' && (event.ctrlKey || event.metaKey)) {
+                event.preventDefault();
+                onselect(entry.id, 'toggle');
+              }
+            }}
+          >
+            <span class="item-swatch"></span>
+            <span class="ranking-name" title={path}>{entry.name}</span><strong
+              >{bytes(entry.logical)}</strong
+            >
+            <span class="ranking-track" aria-hidden="true"
+              ><span
+                style:width={`${rankingMaximum > 0 ? (entry.logical / rankingMaximum) * 100 : 0}%`}
+              ></span></span
+            >
+          </button>
+        {:else}
+          <p class="ranking-empty">No indexed {rankedKind === 'file' ? 'files' : 'folders'} in this scope.</p>
+        {/each}
+      </section>
       {#if reviewCleanupAvailable && indexId !== null && scopeId === 0 && directory?.entry.id === 0 && !provisional}
         {#key indexId}
           <OverviewCleanup {indexId} {paused} onreview={onreviewcleanup} />
@@ -393,152 +448,98 @@
         />
       {/if}
     </aside>
-    <section class="type-panel">
-      <div class="panel-heading">
-        <div>
-          <h2>File types by size</h2>
-          <p class="sr-only">
-            {bytes(types.total_bytes)} logical · {types.total_files.toLocaleString()} files
-          </p>
-        </div>
-      </div>
-      <div class="type-distribution">
-        <div class="type-ring" aria-hidden="true" style:background={typePaint}>
+    <div class="overview-visuals">
+      <section class="type-panel">
+        <div class="panel-heading">
           <div>
-            <strong>{bytes(types.total_bytes)}</strong><span>File logical size</span><small
-              >{types.total_files.toLocaleString()} files</small
-            >
+            <h2>File types by size</h2>
+            <p class="sr-only">
+              {bytes(types.total_bytes)} logical · {types.total_files.toLocaleString()} files
+            </p>
           </div>
         </div>
-        <div class="type-legend">
-          {#each distribution.items as item, index (item.extension)}<button
-              onclick={() => ontype(item)}
-            >
-              <span class="item-swatch" style:background={typeColors[index]}></span>
-              {@render typeName(
-                item.extension === null ? 'No extension' : `.${item.extension}`,
-                typeShare(item.bytes),
-                typeColors[index],
-              )}
-              <span>{bytes(item.bytes)}</span><small>{item.count.toLocaleString()} files</small><em
-                >{types.total_bytes > 0 ? `${typeShare(item.bytes).toFixed(1)}%` : '—'}</em
+        <div class="type-distribution">
+          <div class="type-ring" aria-hidden="true" style:background={typePaint}>
+            <div>
+              <strong>{bytes(types.total_bytes)}</strong><span>File logical size</span><small
+                >{types.total_files.toLocaleString()} files</small
               >
-            </button>{/each}
-          {#if distribution.otherFiles > 0}<div class="type-other">
-              <span class="item-swatch" style:background="var(--strong)"></span>
-              {@render typeName('Other', typeShare(distribution.otherBytes), 'var(--strong)')}
-              <span>{bytes(distribution.otherBytes)}</span><small
-                >{distribution.otherFiles.toLocaleString()} files</small
-              >
-              <em>{types.total_bytes > 0 ? `${typeShare(distribution.otherBytes).toFixed(1)}%` : '—'}</em>
-            </div>{/if}
-        </div>
-      </div>
-    </section>
-    <section class="map-panel" aria-busy={!directory}>
-      {#if directory}<StorageMap
-          {onexport}
-          {exportDisabled}
-          {nodes}
-          {cloudFilter}
-          {queryState}
-          {oncloudfilter}
-          {onretry}
-          identity={mapIdentity}
-          mode={mapMode}
-          bind:depth
-          bind:colorMode
-          {searchState}
-          {searchIdentity}
-          {searchTotal}
-          {sizeMode}
-          {onmetric}
-          {onmode}
-          {onback}
-          {onlist}
-          {ongrid}
-          selected={selected?.entry.id ?? null}
-          {explored}
-          {onclearExplore}
-          {onselectMany}
-          {oncommand}
-          scopeAncestors={[directory.entry.id, ...directory.ancestors.map((entry) => entry.id)]}
-          {onselect}
-          onopen={(id) => onopen(id, true)}
-        />
-      {:else}<div class="overview-loading" role="status">Loading…</div>{/if}
-      {#if directory}<div class="map-caption">
-          <span title={selected?.path || directory.path}>{selected?.path || directory.path}</span>
-          <div class="map-selection-stats">
-            <span>{selected ? 'Full item' : 'Full folder'}</span>
-            <span
-              >{fileSizeLabel(selected?.entry ?? directory.entry, sizeMode === 'allocated')}</span
-            >
-            <span
-              >{(selected?.entry.kind === 'file'
-                ? 1
-                : (selected?.entry.files ?? directory.entry.files)
-              ).toLocaleString()} files</span
-            >
+            </div>
           </div>
-        </div>{/if}
-    </section>
-
-    <section class="largest-panel">
-      <div class="panel-heading">
-        <h2>Largest items</h2>
-        <button
-          class="quiet-action"
-          disabled={!ranking.length}
-          onclick={() => onranklist(rankedKind)}>Browse ranking</button
-        >
-      </div>
-      <div class="section-navigation ranking-controls" role="group" aria-label="Ranked item type">
-        <button aria-pressed={rankedKind === 'file'} onclick={() => (rankedKind = 'file')}>
-          Files
-        </button>
-        <button aria-pressed={rankedKind === 'directory'} onclick={() => (rankedKind = 'directory')}>
-          Folders
-        </button>
-      </div>
-      {#each ranking as { entry, path } (entry.id)}
-        <button
-          class="ranking-row"
-          class:active={selected?.entry.id === entry.id}
-          aria-label={`${path}, ${bytes(entry.logical)}. Open in Explorer${explored.has(entry.id) ? ', selected for inspection' : ''}.`}
-          class:explored={explored.has(entry.id)}
-          style:--item-color={categoryPaint({
-            id: entry.id,
-            name: entry.name,
-            value: entry.logical,
-            directory: rankedKind === 'directory',
-          }).fill}
-          onclick={(event) => {
-            const operation = selectionOperation(event);
-            if (operation === 'replace') onopenranked(entry.id, event.detail > 0);
-            else onselect(entry.id, operation);
-          }}
-          onkeydown={(event) => {
-            if (event.key === ' ' && (event.ctrlKey || event.metaKey)) {
-              event.preventDefault();
-              onselect(entry.id, 'toggle');
-            }
-          }}
-        >
-          <span class="item-swatch"></span>
-          <span class="ranking-name" title={path}>{entry.name}</span><strong
-            >{bytes(entry.logical)}</strong
-          >
-          <span class="ranking-track" aria-hidden="true"
-            ><span
-              style:width={`${rankingMaximum > 0 ? (entry.logical / rankingMaximum) * 100 : 0}%`}
-            ></span></span
-          >
-        </button>
-      {:else}
-        <p class="ranking-empty">No indexed {rankedKind === 'file' ? 'files' : 'folders'} in this scope.</p>
-      {/each}
-    </section>
+          <div class="type-legend">
+            {#each distribution.items as item, index (item.extension)}<button
+                onclick={() => ontype(item)}
+              >
+                <span class="item-swatch" style:background={typeColors[index]}></span>
+                {@render typeName(
+                  item.extension === null ? 'No extension' : `.${item.extension}`,
+                  typeShare(item.bytes),
+                  typeColors[index],
+                )}
+                <span>{bytes(item.bytes)}</span><small>{item.count.toLocaleString()} files</small><em
+                  >{types.total_bytes > 0 ? `${typeShare(item.bytes).toFixed(1)}%` : '—'}</em
+                >
+              </button>{/each}
+            {#if distribution.otherFiles > 0}<div class="type-other">
+                <span class="item-swatch" style:background="var(--strong)"></span>
+                {@render typeName('Other', typeShare(distribution.otherBytes), 'var(--strong)')}
+                <span>{bytes(distribution.otherBytes)}</span><small
+                  >{distribution.otherFiles.toLocaleString()} files</small
+                >
+                <em>{types.total_bytes > 0 ? `${typeShare(distribution.otherBytes).toFixed(1)}%` : '—'}</em>
+              </div>{/if}
+          </div>
+        </div>
+      </section>
+      <section class="map-panel" aria-busy={!directory}>
+        {#if directory}<StorageMap
+            {onexport}
+            {exportDisabled}
+            {nodes}
+            {cloudFilter}
+            {queryState}
+            {oncloudfilter}
+            {onretry}
+            identity={mapIdentity}
+            mode={mapMode}
+            bind:depth
+            bind:colorMode
+            {searchState}
+            {searchIdentity}
+            {searchTotal}
+            {sizeMode}
+            {onmetric}
+            {onmode}
+            {onback}
+            {onlist}
+            {ongrid}
+            selected={selected?.entry.id ?? null}
+            {explored}
+            {onclearExplore}
+            {onselectMany}
+            {oncommand}
+            scopeAncestors={[directory.entry.id, ...directory.ancestors.map((entry) => entry.id)]}
+            {onselect}
+            onopen={(id) => onopen(id, true)}
+          />
+        {:else}<div class="overview-loading" role="status">Loading…</div>{/if}
+        {#if directory}<div class="map-caption">
+            <span title={selected?.path || directory.path}>{selected?.path || directory.path}</span>
+            <div class="map-selection-stats">
+              <span>{selected ? 'Full item' : 'Full folder'}</span>
+              <span
+                >{fileSizeLabel(selected?.entry ?? directory.entry, sizeMode === 'allocated')}</span
+              >
+              <span
+                >{(selected?.entry.kind === 'file'
+                  ? 1
+                  : (selected?.entry.files ?? directory.entry.files)
+                ).toLocaleString()} files</span
+              >
+            </div>
+          </div>{/if}
+      </section>
+    </div>
     {#if indexId !== null}
       <details class="overview-diagnostics">
         <summary>Space & drive diagnostics</summary>

@@ -1,5 +1,9 @@
 # Storage workbench status
 
+## Overview chart placement
+
+File types and the map now form a continuous column beside the drive readings and largest items. The columns stack when the window narrows. Six Svelte-rendered cases compared the old and new markup and verified the grouping, current and saved coverage, ranked paths and empty ranking. Native CSS layout, keyboard interaction and Windows scaling remain open. [DaisyDisk map and list](https://daisydiskapp.com/guide/4/en/UnderstandingSunburst) · [QDirStat treemap](https://github.com/shundhammer/qdirstat/blob/master/doc/Treemap.md)
+
 ## Skyline roof labels and base
 
 The city uses a shallow base and places idle labels directly on exposed roofs. The focused label retains its name and size on a panel. Synthetic Canvas and SVG renders covered the 1000 × 700 light view and the 680 × 460 dark view with an active selection. The light fixture hides the Report.pdf label where it would cross onto Video.mp4. The four other map exports retained identical SVG hashes. Native WebView rendering, keyboard interaction and Windows display scaling remain open. [TreeMap Disk City](https://github.com/Prithvi-Web/TreeMap-Disk-Visualizer#readme) · [MapLibre 3D buildings](https://maplibre.org/maplibre-gl-js/docs/examples/display-buildings-in-3d/)
