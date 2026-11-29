@@ -602,6 +602,7 @@ pub(super) fn observe_archive_selection(
         root_identity: Some(root.identity()),
         exclusions: vec![],
         snapshot_id: None,
+        snapshot_allocation: None,
         captured_caches: vec![],
         captured_applications: None,
         captured_libraries: None,

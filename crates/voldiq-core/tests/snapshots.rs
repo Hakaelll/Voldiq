@@ -3151,6 +3151,28 @@ fn history_survives_restart_and_compares_actual_directory_changes() {
             .allocated
     );
     assert!(known_allocation.0 > 100);
+    let mut allocation_history =
+        Store::open(&fixture.path().join("allocation-records.sqlite")).unwrap();
+    let allocation_id = allocation_history
+        .save(&account_index, &loading, &[])
+        .unwrap();
+    let reopened_account = allocation_history.load(allocation_id, &loading).unwrap();
+    assert!(
+        reopened_account
+            .entries
+            .iter()
+            .all(|entry| entry.file_state.is_none())
+    );
+    let saved_space = voldiq_core::space::summarize(&reopened_account, &loading)
+        .unwrap()
+        .unwrap();
+    assert_eq!(saved_space.logical_paths.0, 16_384);
+    assert_eq!(saved_space.hardlink_paths, 2);
+    assert!(matches!(
+        saved_space.allocation,
+        voldiq_core::space::Allocation::Measured { known, complete: true, unknown_file_records: 0, .. }
+            if known == known_allocation
+    ));
     {
         use voldiq_core::cleanup::tray::{self, Group, Metric, Source, Target, TargetProgress};
         let alias = account_index

@@ -1,0 +1,199 @@
+{
+  "checkedUtc": "2026-11-29T20:10:02.6597572Z",
+  "startedUtc": "2026-11-29T19:54:00.951154Z",
+  "checkoutCommit": "fe56126d2ff238aae6031c28f85aaea8386f4ddc",
+  "rustProfile": "release",
+  "cargoOffline": true,
+  "nativeFeature": "voldiq/production",
+  "verificationScriptSha256": "A6BD1001EF7909A25DB87843F74BDF1AB7A24428999F2A0BFBE4B12CC5C37025",
+  "scope": "Source checks, automated behavior tests and frontend build. Native UI, performance targets and installer acceptance are separate.",
+  "checks": [
+    {
+      "name": "Rust formatting",
+      "exitCode": 0,
+      "elapsedSeconds": 3.152
+    },
+    {
+      "name": "Frontend types and accessibility diagnostics",
+      "exitCode": 0,
+      "elapsedSeconds": 17.839
+    },
+    {
+      "name": "Frontend behavior tests",
+      "exitCode": 0,
+      "elapsedSeconds": 0.885
+    },
+    {
+      "name": "Production frontend build",
+      "exitCode": 0,
+      "elapsedSeconds": 12.287
+    },
+    {
+      "name": "Workspace Rust tests",
+      "exitCode": 0,
+      "elapsedSeconds": 888.823
+    },
+    {
+      "name": "Strict workspace Clippy",
+      "exitCode": 0,
+      "elapsedSeconds": 38.657
+    }
+  ],
+  "sourceInputs": [
+    {
+      "path": "crates/voldiq-core/examples/query_benchmark.rs",
+      "sha256": "5E2E3A2746A9CF93516B1EEE8E14F7EEA8C5B2AD1F29263B3CEAFC2EE1702D2F"
+    },
+    {
+      "path": "crates/voldiq-core/src/index.rs",
+      "sha256": "86462A8C2054DF021EE2D87B71144D1CC441B11FE642082146D7659A8FA5C30B"
+    },
+    {
+      "path": "crates/voldiq-core/src/ntfs/replay.rs",
+      "sha256": "D4047F234D87F5733DB0FCBA59CBBB4C4F95B0BC484F908FA09CDFBF65B664D4"
+    },
+    {
+      "path": "crates/voldiq-core/src/plans/restoration.rs",
+      "sha256": "1E54C84867C8AA1FFCE870ED8EC022A78ED645B98C9E01E74F0841C78A4E1960"
+    },
+    {
+      "path": "crates/voldiq-core/src/scanner.rs",
+      "sha256": "A78FA50CA38CC34156F364FEDF0047EA3B9F4C3214085259286EDEC318BF21BC"
+    },
+    {
+      "path": "crates/voldiq-core/src/snapshots.rs",
+      "sha256": "2D5B5FF3D79F0137A5933D835EDA404EA65792FF82DD6E7B6019C14DCA0DA84E"
+    },
+    {
+      "path": "crates/voldiq-core/src/space.rs",
+      "sha256": "AD56302B683E447F80B821B0EA1B596D85003DC4B63B01E844369AAE1F68380C"
+    },
+    {
+      "path": "crates/voldiq-core/src/space/reconcile.rs",
+      "sha256": "ED17C88393CAA1C757FF809F3943DF483130E0E0F8E5D639E725281E2AE46DA1"
+    },
+    {
+      "path": "crates/voldiq-core/tests/snapshots.rs",
+      "sha256": "3FEAC0865D4C0C37B0674FD23DABC2409525968A0261D1996C03F29648459094"
+    },
+    {
+      "path": "frontend/components/SpaceAccount.svelte",
+      "sha256": "393BB48BD6504E3A29AD98C18DA3AEF9ACDA01A1DC0030960C9BD9F79D9A1A53"
+    },
+    {
+      "path": "src-tauri/examples/overview_benchmark.rs",
+      "sha256": "A8FD3A096B6FD047059989D11682DA9FEBFCA884D8489FCAFDC0447482786D7C"
+    },
+    {
+      "path": "docs/WORKBENCH-COVERAGE.md",
+      "sha256": "272985D0192385FC10BFEB78ACF901FC2CE8B59E8CC0A54AE19B4AFB3A561ABD"
+    },
+    {
+      "path": "docs/WORKBENCH-STATUS.md",
+      "sha256": "55BADD2C2C623A19C994004D25081D7F1E7BE95F97187C894E542CAADBB7696E"
+    }
+  ],
+  "isolatedEvidence": {
+    "patchSha256": "0412fe9cb3ee64ae690bbf1ba38567ec787ebbf1f8fda077149012c816312fdd",
+    "sources": [
+      "crates/voldiq-core/examples/query_benchmark.rs",
+      "crates/voldiq-core/src/index.rs",
+      "crates/voldiq-core/src/ntfs/replay.rs",
+      "crates/voldiq-core/src/plans/restoration.rs",
+      "crates/voldiq-core/src/scanner.rs",
+      "crates/voldiq-core/src/snapshots.rs",
+      "crates/voldiq-core/src/space.rs",
+      "crates/voldiq-core/src/space/reconcile.rs",
+      "crates/voldiq-core/tests/snapshots.rs",
+      "frontend/components/SpaceAccount.svelte",
+      "src-tauri/examples/overview_benchmark.rs"
+    ],
+    "ntfs": {
+      "checkedUtc": "2026-11-29T19:00:27.6492633Z",
+      "filesystem": "NTFS",
+      "observations": {
+        "ordinary": {
+          "logical": 2097152,
+          "standardAllocation": 2097152,
+          "compressionBytes": 2097152,
+          "compressionFormat": 0,
+          "diskSize": 2097152,
+          "attributes": "Archive, NotContentIndexed",
+          "aliasCount": 1
+        },
+        "sparse": {
+          "logical": 67108864,
+          "standardAllocation": 131072,
+          "compressionBytes": 131072,
+          "compressionFormat": 0,
+          "diskSize": 131072,
+          "attributes": "Archive, SparseFile, NotContentIndexed",
+          "aliasCount": 2
+        },
+        "compressed": {
+          "logical": 2097152,
+          "standardAllocation": 131072,
+          "compressionBytes": 131072,
+          "compressionFormat": 2,
+          "diskSize": 131072,
+          "attributes": "Archive, Compressed, NotContentIndexed",
+          "aliasCount": 1
+        },
+        "sparse-alias": {
+          "logical": 67108864,
+          "standardAllocation": 131072,
+          "compressionBytes": 131072,
+          "compressionFormat": 0,
+          "diskSize": 131072,
+          "attributes": "Archive, SparseFile, NotContentIndexed",
+          "aliasCount": 2
+        }
+      },
+      "directoryScanAndSnapshotVerified": true,
+      "sourceFiles": [
+        {
+          "path": "crates/voldiq-core/src/index.rs",
+          "sha256": "5B26D2F7FE38DFA062D935D0021BDC7A563FD4D28CA3E2D7DCD3D90D6FBADDBB"
+        },
+        {
+          "path": "crates/voldiq-core/src/scanner.rs",
+          "sha256": "A78FA50CA38CC34156F364FEDF0047EA3B9F4C3214085259286EDEC318BF21BC"
+        },
+        {
+          "path": "crates/voldiq-core/src/snapshots.rs",
+          "sha256": "2D5B5FF3D79F0137A5933D835EDA404EA65792FF82DD6E7B6019C14DCA0DA84E"
+        },
+        {
+          "path": "crates/voldiq-core/src/space.rs",
+          "sha256": "AD56302B683E447F80B821B0EA1B596D85003DC4B63B01E844369AAE1F68380C"
+        },
+        {
+          "path": "crates/voldiq-core/src/ntfs/replay.rs",
+          "sha256": "D4047F234D87F5733DB0FCBA59CBBB4C4F95B0BC484F908FA09CDFBF65B664D4"
+        },
+        {
+          "path": "crates/voldiq-core/src/plans/restoration.rs",
+          "sha256": "1E54C84867C8AA1FFCE870ED8EC022A78ED645B98C9E01E74F0841C78A4E1960"
+        },
+        {
+          "path": "crates/voldiq-core/src/space/reconcile.rs",
+          "sha256": "ED17C88393CAA1C757FF809F3943DF483130E0E0F8E5D639E725281E2AE46DA1"
+        }
+      ],
+      "legacyMissingEvidenceVerified": true,
+      "historicalFileIdentitiesAbsent": true,
+      "desktopEntryPointVerified": true,
+      "liveFileChangedAfterSave": true,
+      "cancelledDesktopReadReturnedNoReport": true,
+      "desktopVerifiedUtc": "2026-11-29T19:06:31.6143279Z"
+    },
+    "markup": {
+      "cases": [
+        "current measurement",
+        "recorded measurement",
+        "partial recorded evidence",
+        "no recorded allocation evidence"
+      ]
+    }
+  }
+}

@@ -115,7 +115,7 @@
         <p class="space-root">Analyzed root · {report.indexed.root}</p>
         <dl class="space-totals">
           <div>
-            <dt>Known indexed allocation</dt>
+            <dt>{report.indexed.snapshot === null ? 'Known indexed allocation' : 'Known snapshot allocation'}</dt>
             <dd
               title={report.indexed.allocation.kind === 'measured'
                 ? `${report.indexed.allocation.known} bytes`
@@ -124,6 +124,9 @@
               {report.indexed.allocation.kind === 'measured'
                 ? bytes(Number(report.indexed.allocation.known))
                 : 'Unavailable'}
+              {#if report.indexed.allocation.kind === 'measured' && !report.indexed.allocation.complete}
+                <small>Partial allocation evidence</small>
+              {/if}
             </dd>
           </div>
           <div>
@@ -320,9 +323,15 @@
     gap: 16px;
     padding: 5px 0;
   }
+  .space-totals small,
   .space-context small {
     display: block;
     margin-top: 4px;
+  }
+  .space-totals small {
+    color: var(--secondary);
+    font-size: 12px;
+    font-weight: 500;
   }
   .space-context dd {
     margin: 0;

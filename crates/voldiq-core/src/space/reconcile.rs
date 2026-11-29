@@ -1,6 +1,6 @@
 use super::{Bytes, Observation, observe_volume};
 use crate::{
-    Error, Kind, NodeId, Result,
+    Entry, Error, Kind, NodeId, Result,
     index::{ACCOUNTING_VERSION, Index},
 };
 use serde::Serialize;
@@ -45,6 +45,35 @@ pub enum AllocationReason {
     IdentityUnknown,
     NoEvidence,
     Inconsistent,
+}
+
+/// Allocation counts derived from file identity evidence without retaining the identities.
+#[derive(Clone, Copy, Default)]
+pub struct AllocationEvidence {
+    known: u64,
+    known_files: u64,
+    unknown_files: u64,
+}
+
+impl AllocationEvidence {
+    pub(crate) fn add_file(&mut self, entry: &Entry, volume: Option<u64>) -> Result<()> {
+        if entry.kind == Kind::File
+            && entry.allocation_known
+            && entry
+                .file_state
+                .is_some_and(|state| Some(state.identity.0) == volume)
+        {
+            // The index already charges a hard-link allocation to one path.
+            self.known = self
+                .known
+                .checked_add(entry.allocated)
+                .ok_or_else(|| Error::Invalid("Indexed allocation overflow.".into()))?;
+            self.known_files += 1;
+        } else {
+            self.unknown_files += 1;
+        }
+        Ok(())
+    }
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -230,9 +259,8 @@ pub fn summarize(index: &Index, cancelled: &AtomicBool) -> Result<Option<Indexed
         Some(_) => Accounting::Unsupported,
         None => Accounting::Unknown,
     };
-    let mut known = 0_u64;
-    let mut known_files = 0_u64;
-    let mut unknown_files = 0_u64;
+    let mut evidence = index.snapshot_allocation.unwrap_or_default();
+    let volume = index.root_identity.map(|identity| identity.0);
     let mut hardlinks = 0_u64;
     let mut clouds = 0_u64;
     let mut cloud_logical = 0_u64;
@@ -251,24 +279,18 @@ pub fn summarize(index: &Index, cancelled: &AtomicBool) -> Result<Option<Indexed
                     .checked_add(entry.logical)
                     .ok_or_else(|| Error::Invalid("Cloud path total overflow.".into()))?;
             }
-            if entry.kind == Kind::File
-                && entry.allocation_known
-                && entry.file_state.is_some_and(|state| {
-                    Some(state.identity.0) == index.root_identity.map(|identity| identity.0)
-                })
-            {
-                // Current accounting already assigns hardlink allocation once across the entire index.
-                known = known
-                    .checked_add(entry.allocated)
-                    .ok_or_else(|| Error::Invalid("Indexed allocation overflow.".into()))?;
-                known_files += 1;
-            } else {
-                unknown_files += 1;
+            if index.snapshot_allocation.is_none() {
+                evidence.add_file(entry, volume)?;
             }
         } else if entry.kind == Kind::Link {
             opaque += 1;
         }
     }
+    let AllocationEvidence {
+        known,
+        known_files,
+        unknown_files,
+    } = evidence;
     let allocation = match accounting {
         Accounting::Unknown => Allocation::Unavailable {
             reason: AllocationReason::AccountingUnknown,

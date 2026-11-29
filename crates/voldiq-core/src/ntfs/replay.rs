@@ -243,6 +243,7 @@ fn replay_controlled(
         root_identity: Some(root_key),
         exclusions: index.exclusions.clone(),
         snapshot_id: None,
+        snapshot_allocation: None,
         captured_caches: Vec::new(),
         captured_applications: None,
         captured_libraries: None,

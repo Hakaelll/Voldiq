@@ -39,6 +39,7 @@ pub struct Index {
     pub root_identity: Option<(u64, u64)>,
     pub exclusions: Vec<PathBuf>,
     pub snapshot_id: Option<i64>,
+    pub snapshot_allocation: Option<crate::space::AllocationEvidence>,
     pub captured_caches: Vec<crate::developer::CacheEvidence>,
     pub captured_applications: Option<crate::applications::Capture>,
     pub captured_libraries: Option<crate::libraries::Capture>,

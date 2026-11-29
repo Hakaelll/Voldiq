@@ -274,6 +274,7 @@ fn scan_live_inner(
         root_identity: root_identity.map(|identity| identity.key),
         exclusions: exclusions.clone(),
         snapshot_id: None,
+        snapshot_allocation: None,
         captured_caches: Vec::new(),
         captured_applications: None,
         captured_libraries: None,

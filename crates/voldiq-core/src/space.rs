@@ -9,8 +9,9 @@ mod reconcile;
 pub mod system;
 use crate::{Error, Result};
 pub use reconcile::{
-    Accounting, Allocation, AllocationReason, ComparisonBasis, ComparisonScope, ComparisonTime,
-    Coverage, Indexed, Report, Residual, ResidualReason, VolumeContext, read_desktop, summarize,
+    Accounting, Allocation, AllocationEvidence, AllocationReason, ComparisonBasis, ComparisonScope,
+    ComparisonTime, Coverage, Indexed, Report, Residual, ResidualReason, VolumeContext,
+    read_desktop, summarize,
 };
 use serde::{Deserialize, Serialize, Serializer};
 use std::path::Path;

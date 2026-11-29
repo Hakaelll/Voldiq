@@ -38,6 +38,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         root_identity: None,
         exclusions: Vec::new(),
         snapshot_id: None,
+        snapshot_allocation: None,
         captured_caches: Vec::new(),
         captured_applications: None,
         captured_libraries: None,

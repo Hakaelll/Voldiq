@@ -4,6 +4,12 @@
 
 The portable preview reached ready with its own sample captures, a Windows handle and no default TCP listener. It embeds the optional History, Developer Storage, Transfers and Cloud Accounts chunks. The NSIS installer contains the Microsoft WebView2 bootstrapper. It measures 12206600 bytes. Post-package cleanup removed 3106658143 logical bytes from the release cache. The executable, CLI, installer and running preview were checked after cleanup. Installed behavior and populated native interaction remain open. [Build, startup and distribution evidence](../benchmarks/workbench-combined-windows-preview.json)
 
+## Recorded snapshot allocation
+
+Opening a detailed snapshot retains the allocation counts supported by its recorded file evidence. Ordinary historical indexes still discard file identities. The Space account distinguishes current and saved allocation and labels an incomplete allocation separately from scan coverage.
+
+The local NTFS fixture used a 2 MiB ordinary file, a 2 MiB compressed file and two paths to one 64 MiB sparse file. Windows reported 128 KiB each for the compressed and sparse files. Voldiq counted 132 MiB across four paths and 2.25 MiB of unique allocation in both the directory scan and the reopened snapshot. A copy of the snapshot without file-volume evidence kept its allocation unavailable. The retained history test covers hard links after reopening and verifies that ordinary historical views discard identities. Four static markup cases distinguish current, saved, partial and unavailable readings. Raw NTFS hardware behavior and populated native interaction remain pending. [Source and fixture evidence](../benchmarks/workbench-snapshot-allocation-source.json)
+
 ## File use in candidate review
 
 Open a candidate's review priority to check reported file use. Built-in rules, supported application-cache rules and custom rules use the file inspector's Windows check. The result belongs to the current analysis and the expanded file. Closing the details discards an in-flight response. Empty, incomplete and cancelled checks keep their meanings. An observation leaves selection, scores and the separate approval flow intact.

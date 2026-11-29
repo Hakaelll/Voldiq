@@ -801,6 +801,7 @@ impl Store {
             root_identity: Some((number(&identity[..8])?, number(&identity[8..])?)),
             exclusions: decode_paths(&coverage)?,
             snapshot_id: Some(id),
+            snapshot_allocation: None,
             captured_caches: Vec::new(),
             captured_applications: None,
             captured_libraries: None,
@@ -810,6 +811,8 @@ impl Store {
             return Err(Error::Invalid("Snapshot root is not absolute.".into()));
         }
         let mut paths = HashMap::<i64, NodeId>::new();
+        let mut allocation = crate::space::AllocationEvidence::default();
+        let volume = index.root_identity.map(|identity| identity.0);
         let mut statement = self.connection.prepare("SELECT v.kind,v.logical,v.allocated,v.modified,v.files,v.known,v.incomplete,v.hard_link,v.native_state,v.cloud,p.id,p.parent_id,p.name
             FROM snapshot_paths p JOIN snapshot_versions v ON v.path_id=p.id WHERE p.root_id=?1 AND v.start_id<=?2 AND (v.end_id IS NULL OR v.end_id>?2) ORDER BY p.id")?;
         let mut rows = statement.query(params![root_id, id])?;
@@ -863,9 +866,9 @@ impl Store {
             if parent.is_some() && native_name.to_str().is_none() {
                 index.native_names.insert(node, native_name);
             }
-            index.entries.push(Entry {
+            let mut entry = Entry {
                 cloud: data.cloud,
-                file_state: if native { data.native_state } else { None },
+                file_state: data.native_state,
                 id: node,
                 parent,
                 name,
@@ -882,10 +885,20 @@ impl Store {
                 allocation_known: data.known,
                 incomplete: data.incomplete,
                 hard_link: data.hard_link,
-            });
+            };
+            if !native {
+                if entry.is_metadata_file() {
+                    allocation.add_file(&entry, volume)?;
+                }
+                entry.file_state = None;
+            }
+            index.entries.push(entry);
             paths.insert(path_id, node);
         }
         index.entry(NodeId(0))?;
+        if !native {
+            index.snapshot_allocation = Some(allocation);
+        }
         index.captured_caches = self.load_caches(id, &paths, &index)?;
         index.captured_applications = self.load_applications(id, &paths, &index)?;
         index.captured_libraries = self.load_libraries(id, &paths, &index)?;
