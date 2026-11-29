@@ -804,7 +804,7 @@ test('frontend interactions preserve ownership and bounded motion', async () => 
     units: 'decimal',
   });
   const historyDrawing = historySurface.finish();
-  assert.ok(historyDrawing.includes('fill="#e6b74a"'));
+  assert.ok(historyDrawing.includes('fill="#e9914b"'));
   assert.ok(historyDrawing.includes('At least 33 logical bytes'));
   assert.ok(historyDrawing.includes('Partial capture; sizes are lower bounds.'));
   assert.ok(historyDrawing.includes('Legacy accounting comparability is unverified.'));

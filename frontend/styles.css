@@ -24,10 +24,11 @@
   --radius: 6px;
   --workspace: var(--canvas);
   --panel: var(--workspace);
-  --analysis-surface: var(--canvas);
+  --analysis-surface: #fafbfe;
+  --analysis-shell: #edf0f6;
   --analysis-edge: color-mix(in srgb, var(--chart-violet) 8%, var(--border));
-  --analysis-radius: 14px;
-  --analysis-padding: clamp(14px, 1.45vw, 22px);
+  --analysis-radius: 19px;
+  --analysis-padding: clamp(14px, 1.45vw, 25px);
   --map-surface: #f3f3f8;
   --chart-blue: #366cb8;
   --chart-violet: #6851b6;
@@ -39,7 +40,8 @@
 }
 :root[data-theme='dark'] {
   --canvas: #101010;
-  --analysis-surface: #18191d;
+  --analysis-surface: #1b1d25;
+  --analysis-shell: #111219;
   --map-surface: #16191e;
   --chart-blue: #72aaff;
   --chart-violet: #bc9bfd;
@@ -210,10 +212,10 @@ svg {
   height: 100%;
   min-height: 0;
   grid-template-rows: minmax(0, 1fr);
-  background: color-mix(in srgb, var(--surface) 57%, var(--canvas));
+  background: var(--analysis-shell);
 }
 .app-shell.expanded {
-  grid-template-columns: 224px minmax(0, 1fr);
+  grid-template-columns: clamp(224px, 9vw + 128px, 324px) minmax(0, 1fr);
 }
 .navigation {
   --rail-surface: color-mix(in srgb, var(--selected) 34%, var(--canvas));
@@ -221,7 +223,7 @@ svg {
   position: relative;
   display: flex;
   flex-direction: column;
-  margin: 9px 0 9px 8px;
+  margin: 12px 0 12px 12px;
   border: 1px solid var(--rail-line);
   border-radius: var(--analysis-radius);
   background: var(--rail-surface);
@@ -1072,7 +1074,11 @@ kbd {
 }
 main {
   padding: 24px;
-  background: color-mix(in srgb, var(--surface) 57%, var(--workspace));
+  background: radial-gradient(
+    ellipse at 8% 0%,
+    color-mix(in srgb, var(--chart-blue) 8%, var(--analysis-shell)),
+    var(--analysis-shell) 78%
+  );
   flex: 1;
   min-width: 0;
   min-height: 0;
@@ -1100,6 +1106,17 @@ main {
   font-weight: 620;
   line-height: 1.12;
   letter-spacing: -0.038em;
+}
+.page-heading.overview-indexed {
+  margin-bottom: 10px;
+  padding: 0 0 10px;
+}
+.page-heading.overview-indexed h1 {
+  font-size: 22px;
+  letter-spacing: -0.025em;
+}
+.overview-shell:has(.overview-scan) .toolbar-choose {
+  display: none;
 }
 .overview-heading .page-context {
   margin-top: 7px;
@@ -1266,7 +1283,7 @@ main {
 }
 .overview-grid {
   display: grid;
-  grid-template-columns: minmax(270px, 4fr) minmax(0, 7fr);
+  grid-template-columns: minmax(260px, 5fr) minmax(0, 6fr);
   gap: clamp(16px, 1.6vw, 24px);
   align-items: start;
 }
@@ -1307,6 +1324,24 @@ main {
   padding: 0 0 14px;
   flex-wrap: wrap;
   gap: 8px;
+}
+.overview-scan-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.overview-scan-actions > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 155px;
+  min-width: 0;
+  padding: 7px 9px;
+  border: 1px solid var(--analysis-edge);
+  border-radius: 8px;
+  background: var(--surface);
+  overflow-wrap: anywhere;
 }
 .overview-summary h2,
 .type-panel h2 {
@@ -1366,8 +1401,9 @@ main {
   font-weight: 600;
 }
 .overview-volume-ring {
-  width: 112px;
-  height: 112px;
+  --volume-ring-size: clamp(108px, 9vw, 152px);
+  width: var(--volume-ring-size);
+  height: var(--volume-ring-size);
   border-radius: 50%;
   padding: 10px;
   display: grid;
@@ -1634,8 +1670,8 @@ main {
 }
 .ranking-row {
   display: grid;
-  grid-template-columns: 28px minmax(0, 1fr) auto;
-  gap: 5px 8px;
+  grid-template-columns: 28px minmax(0, 1fr) minmax(40px, 0.43fr) auto;
+  gap: 8px;
   width: 100%;
   margin: 0;
   justify-content: initial;
@@ -1657,7 +1693,8 @@ main {
   background: color-mix(in srgb, var(--item-color) 16%, var(--analysis-surface));
 }
 .ranking-track {
-  grid-column: 2 / -1;
+  grid-column: 3;
+  grid-row: 1;
   height: 4px;
   border-radius: 2px;
   background: var(--paper);
@@ -1690,6 +1727,9 @@ main {
   white-space: nowrap;
 }
 .ranking-row strong {
+  grid-column: 4;
+  grid-row: 1;
+  text-align: end;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -1697,10 +1737,10 @@ main {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 24px 28px;
+  gap: 16px clamp(12px, 1.4vw, 24px);
 }
 .type-ring {
-  --type-ring-size: clamp(152px, 13vw, 220px);
+  --type-ring-size: clamp(152px, 13vw, 245px);
   flex: 0 0 var(--type-ring-size);
   width: var(--type-ring-size);
   height: var(--type-ring-size);
@@ -1732,7 +1772,7 @@ main {
 }
 .type-legend {
   display: grid;
-  flex: 1 1 320px;
+  flex: 1 1 304px;
   min-width: 0;
 }
 .type-legend button,
@@ -3036,9 +3076,10 @@ main {
 }
 .snapshot-visual-plot {
   position: relative;
-  height: clamp(280px, calc(100vh - 355px), 540px);
+  height: clamp(310px, calc(100vh - 300px), 590px);
   margin: 0 14px;
   background: var(--surface);
+  border-radius: 11px;
 }
 .history-map-colors {
   display: flex;
@@ -3058,6 +3099,7 @@ main {
   width: 100%;
   height: 100%;
   background: var(--surface);
+  border-radius: inherit;
   font-size: 11px;
 }
 .snapshot-visual-map.before {

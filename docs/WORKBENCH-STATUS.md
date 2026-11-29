@@ -1,5 +1,11 @@
 # Storage workbench status
 
+## Reference dashboard composition
+
+The populated dashboard follows the reference's two-column composition. Drive usage and the folder picker lead the left column. File types and the largest-item ranking lead the right, with the map below. The ranking aligns the file icon, name and parent path with a proportional bar and size. Applications gives the scatter plot the full panel width. Snapshot comparison uses a taller plot. Treemap puts readable labels in the upper-left corner of their tiles. The default size palette uses green, amber and red in Explorer and Overview. [TreeMap desktop references](https://github.com/Prithvi-Web/TreeMap-Disk-Visualizer#readme)
+
+Six Svelte markup fixtures checked dashboard states, panel order and folder picker availability. Canvas and SVG fixtures covered all five visualizations. Text contrast on the five size fills ranged from 5.08:1 to 9.27:1. Native visual equivalence, keyboard interaction and display scaling require manual review.
+
 ## Brave profile attribution
 
 Applications recognizes stable Brave installations that have the supported Windows uninstall key, display name and publisher. The default Local AppData profile is bound to its indexed directory identity. Supported cache subtrees and remaining profile files appear under separate totals. A regular file named Cache stays in profile data. Saved analyses retain the attribution. [Windows installer identity](https://github.com/microsoft/winget-pkgs/blob/master/manifests/b/Brave/Brave/131.1.73.97/Brave.Brave.installer.yaml) · [Brave product directory](https://github.com/brave/brave-core/blob/master/build/config.gni)

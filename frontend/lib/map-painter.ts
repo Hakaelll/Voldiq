@@ -156,23 +156,19 @@ function label(
   const textWidth = ctx.measureText(text).width;
   const onRoof = visibleRoof !== undefined && !active;
   if (!active && (box.width < textWidth + 18 || box.height < 38)) return;
-  const x = Math.max(
-    6,
-    Math.min(
-      width - Math.min(textWidth + 20, 240) - 6,
-      box.x + box.width / 2 - Math.min(textWidth + 20, 240) / 2,
-    ),
-  );
-  const y = Math.max(6, Math.min(height - 44, box.y + box.height / 2 - 19));
-  const area = { x, y, width: Math.min(textWidth + 20, 240), height: 38 };
+  const atTileCorner = visibleRoof === undefined && !active;
+  const labelWidth = Math.min(textWidth + 20, 240);
+  const left = atTileCorner ? box.x + 2 : box.x + (box.width - labelWidth) / 2;
+  const top = atTileCorner ? box.y + 2 : box.y + box.height / 2 - 19;
+  const x = Math.max(6, Math.min(width - labelWidth - 6, left));
+  const y = Math.max(6, Math.min(height - 44, top));
+  const area = { x, y, width: labelWidth, height: 38 };
   if (visibleRoof && onRoof) {
     for (const edge of [x + 8, x + area.width - 8]) {
       if (!visibleRoof({ x: edge, y: y + 4 }) || !visibleRoof({ x: edge, y: y + 31 }))
         return;
     }
   }
-  if (!active && occupied.some((other) => intersects(area, other))) return;
-  occupied.push(area);
   const onTile =
     !visibleRoof &&
     !dimmed &&
@@ -180,6 +176,9 @@ function label(
     y >= box.y &&
     x + area.width <= box.x + box.width &&
     y + area.height <= box.y + box.height;
+  if (atTileCorner && !onTile) return;
+  if (!active && occupied.some((other) => intersects(area, other))) return;
+  occupied.push(area);
   if (!onTile && !onRoof) {
     ctx.fillStyle = options.style.surface;
     ctx.fillRect(x, y, area.width, area.height);

@@ -201,7 +201,7 @@
   let mapNavigation = $state(false);
   let mapMode = $state<import('./lib/storage-map').StorageView>('treemap');
   let mapDepth = $state<import('./lib/storage-map').StorageDepth>(6);
-  let mapColorMode = $state<ColorMode>('type');
+  let mapColorMode = $state<ColorMode>('size');
   let explorerMap = $state(false);
   let fileRepresentation = $state<'table' | 'grid'>('table');
   let mapMetrics = $state<OverviewData['map_metrics']>([]);
@@ -1765,6 +1765,7 @@
                 >{/each}</select
             ><span class="drive-select-arrow"><Icon name="chevron-down" size={14} /></span></label
           >{#if !chartFocused && operation?.phase !== 'scanning' && indexedView && (ready || view !== 'overview')}<button
+              class="toolbar-choose"
               onclick={choose}
               disabled={busy || !isTauri()}><Icon name="folder" />Choose folder</button
             >
@@ -1909,7 +1910,7 @@
       class:file-view={ready && (view === 'explorer' || view === 'large')}
       class:visual-explorer={visualExplorer}
     >
-      <div class="page-heading" class:overview-heading={view === 'overview'}>
+      <div class="page-heading" class:overview-heading={view === 'overview'} class:overview-indexed={view === 'overview' && ready}>
         <div class="workspace-location">
           <h1 id="workspace-title" tabindex="-1" class:sr-only={chartFocused}>
             {view === 'overview'
@@ -2486,6 +2487,8 @@
             >
               {#if view === 'overview'}
                 <Overview
+                  onchoose={() => void choose()}
+                  canChooseFolder={isTauri() && !busy}
                   ontrend={(capture, owner) => {
                     if (owner !== indexId || !ready || busy || scope !== 0 || view !== 'overview')
                       return;

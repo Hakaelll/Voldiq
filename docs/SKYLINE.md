@@ -18,7 +18,7 @@ The initial height is age since modification. File age uses the indexed modifica
 
 Age height is `5 + 125 × log1p(min(ageDays, 3652.5)) / log1p(3652.5)`, capped at ten years. File count uses `log1p(count) / log1p(folderMaximum)` and counts all indexed regular descendants. Depth is relative to the current folder: direct children have depth one. File count and depth normalize within the folder. Unknown dates keep a low block and an explicit description. Relief multiplies visual height without changing the metric. Apparent volume does not represent bytes. Last access is unavailable because this index has no access-time reliability signal; the application changes no Windows policy.
 
-File categories share a muted amber, terracotta, olive, teal, violet and neutral palette across both renderers, list and legend. Size uses a folder-relative logarithmic teal scale. Age uses fixed 30-day, 180-day, one-year and ten-year bands. There is no invented cleanup score or safety palette.
+File categories share a muted amber, terracotta, olive, teal, violet and neutral palette across both renderers, list and legend. Size uses a folder-relative logarithmic scale from green through amber to red. Age uses fixed 30-day, 180-day, one-year and ten-year bands. The size bands express the selected byte metric.
 
 ## Projection and visibility
 

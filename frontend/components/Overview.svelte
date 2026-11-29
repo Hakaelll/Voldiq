@@ -84,6 +84,8 @@
     onreviewcleanup,
     onapplication,
     ontrend,
+    onchoose,
+    canChooseFolder = false,
   }: {
     indexId: IndexId | null;
     paused: boolean;
@@ -124,6 +126,8 @@
     queryState: 'ready' | 'loading' | 'failed';
     oncloudfilter: (value: CloudFilter | null) => void;
     onretry: () => void;
+    onchoose?: () => void;
+    canChooseFolder?: boolean;
     onexport?: (capture: GraphicCapture) => boolean;
     exportDisabled?: boolean;
     appFilters: Query;
@@ -378,9 +382,74 @@
           <p>{volumeObservationLabel(volume)}</p>
         </section>
       {/if}
+      {#if onchoose && directory}
+        <section class="overview-scan analysis-surface analysis-inset">
+          <h2><Icon name="scan" size={16} />Scan a folder</h2>
+          <div class="overview-scan-actions">
+            <span title={directory.path}><Icon name="folder" size={16} />{directory.path}</span>
+            <button class="primary" disabled={!canChooseFolder} onclick={onchoose}>Choose folder</button>
+          </div>
+        </section>
+      {/if}
       {#if !directory || directory.entry.id === 0}
         {@render indexedSummary()}
       {/if}
+      {#if reviewCleanupAvailable && indexId !== null && scopeId === 0 && directory?.entry.id === 0 && !provisional}
+        {#key indexId}
+          <OverviewCleanup {indexId} {paused} onreview={onreviewcleanup} />
+        {/key}
+      {/if}
+      {#if indexId !== null && scopeId === 0 && directory?.entry.id === 0}
+        <OverviewTrend
+          {indexId}
+          paused={paused || provisional}
+          onopen={ontrend}
+        />
+      {/if}
+    </aside>
+    <div class="overview-visuals">
+      <section class="type-panel analysis-surface analysis-inset">
+        <div class="panel-heading">
+          <div>
+            <h2><Icon name="overview" size={16} />File types by size</h2>
+            <p class="sr-only">
+              {bytes(types.total_bytes)} logical · {types.total_files.toLocaleString()} files
+            </p>
+          </div>
+        </div>
+        <div class="type-distribution">
+          <div class="type-ring" aria-hidden="true" style:background={typePaint}>
+            <div>
+              <strong>{bytes(types.total_bytes)}</strong><span>File logical size</span><small
+                >{types.total_files.toLocaleString()} files</small
+              >
+            </div>
+          </div>
+          <div class="type-legend">
+            {#each distribution.items as item, index (item.extension)}<button
+                onclick={() => ontype(item)}
+              >
+                <span class="item-swatch" style:background={typeColors[index]}></span>
+                {@render typeName(
+                  item.extension === null ? 'No extension' : `.${item.extension}`,
+                  typeShare(item.bytes),
+                  typeColors[index],
+                )}
+                <span>{bytes(item.bytes)}</span><small>{item.count.toLocaleString()} files</small><em
+                  >{types.total_bytes > 0 ? `${typeShare(item.bytes).toFixed(1)}%` : '—'}</em
+                >
+              </button>{/each}
+            {#if distribution.otherFiles > 0}<div class="type-other">
+                <span class="item-swatch" style:background="var(--strong)"></span>
+                {@render typeName('Other', typeShare(distribution.otherBytes), 'var(--strong)')}
+                <span>{bytes(distribution.otherBytes)}</span><small
+                  >{distribution.otherFiles.toLocaleString()} files</small
+                >
+                <em>{types.total_bytes > 0 ? `${typeShare(distribution.otherBytes).toFixed(1)}%` : '—'}</em>
+              </div>{/if}
+          </div>
+        </div>
+      </section>
       <section class="largest-panel analysis-surface analysis-inset">
         <div class="panel-heading">
           <h2><Icon name="list" size={16} />Largest items</h2>
@@ -440,62 +509,6 @@
         {:else}
           <p class="ranking-empty">No indexed {rankedKind === 'file' ? 'files' : 'folders'} in this scope.</p>
         {/each}
-      </section>
-      {#if reviewCleanupAvailable && indexId !== null && scopeId === 0 && directory?.entry.id === 0 && !provisional}
-        {#key indexId}
-          <OverviewCleanup {indexId} {paused} onreview={onreviewcleanup} />
-        {/key}
-      {/if}
-      {#if indexId !== null && scopeId === 0 && directory?.entry.id === 0}
-        <OverviewTrend
-          {indexId}
-          paused={paused || provisional}
-          onopen={ontrend}
-        />
-      {/if}
-    </aside>
-    <div class="overview-visuals">
-      <section class="type-panel analysis-surface analysis-inset">
-        <div class="panel-heading">
-          <div>
-            <h2><Icon name="overview" size={16} />File types by size</h2>
-            <p class="sr-only">
-              {bytes(types.total_bytes)} logical · {types.total_files.toLocaleString()} files
-            </p>
-          </div>
-        </div>
-        <div class="type-distribution">
-          <div class="type-ring" aria-hidden="true" style:background={typePaint}>
-            <div>
-              <strong>{bytes(types.total_bytes)}</strong><span>File logical size</span><small
-                >{types.total_files.toLocaleString()} files</small
-              >
-            </div>
-          </div>
-          <div class="type-legend">
-            {#each distribution.items as item, index (item.extension)}<button
-                onclick={() => ontype(item)}
-              >
-                <span class="item-swatch" style:background={typeColors[index]}></span>
-                {@render typeName(
-                  item.extension === null ? 'No extension' : `.${item.extension}`,
-                  typeShare(item.bytes),
-                  typeColors[index],
-                )}
-                <span>{bytes(item.bytes)}</span><small>{item.count.toLocaleString()} files</small><em
-                  >{types.total_bytes > 0 ? `${typeShare(item.bytes).toFixed(1)}%` : '—'}</em
-                >
-              </button>{/each}
-            {#if distribution.otherFiles > 0}<div class="type-other">
-                <span class="item-swatch" style:background="var(--strong)"></span>
-                {@render typeName('Other', typeShare(distribution.otherBytes), 'var(--strong)')}
-                <span>{bytes(distribution.otherBytes)}</span><small
-                  >{distribution.otherFiles.toLocaleString()} files</small
-                >
-                <em>{types.total_bytes > 0 ? `${typeShare(distribution.otherBytes).toFixed(1)}%` : '—'}</em>
-              </div>{/if}
-          </div>
-        </div>
       </section>
       <section class="map-panel analysis-surface analysis-inset" aria-busy={!directory}>
         {#if directory}<StorageMap

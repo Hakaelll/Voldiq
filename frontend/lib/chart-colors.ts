@@ -22,11 +22,11 @@ export const RANKED_PAINTS = [
 ] as const;
 
 export const SIZE_PAINTS = [
-  { fill: '#55bfd5', ink: '#172232' },
-  { fill: '#5998e8', ink: '#172232' },
-  { fill: '#a28ce3', ink: '#172232' },
-  { fill: '#e6b74a', ink: '#172232' },
-  { fill: '#ed8549', ink: '#172232' },
+  { fill: '#80bf65', ink: '#1b2217' },
+  { fill: '#c4c955', ink: '#252417' },
+  { fill: '#ebc553', ink: '#2a2418' },
+  { fill: '#e9914b', ink: '#261a16' },
+  { fill: '#df6353', ink: '#211616' },
 ] as const;
 
 export const AGE_PAINTS = [

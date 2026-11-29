@@ -913,31 +913,6 @@
     line-height: 1.5;
     overflow-wrap: anywhere;
   }
-  @media (min-width: 1450px) {
-    .application-workspace {
-      grid-template-columns: minmax(0, 1fr) minmax(220px, 260px);
-      gap: 22px;
-    }
-    .application-inspector {
-      border-top: 0;
-      border-inline-start: 1px solid var(--border);
-      padding: 0 0 0 17px;
-    }
-    .application-inspector .application-breakdown {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 6px;
-    }
-    .application-inspector .application-breakdown > div {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 4px 8px;
-    }
-    .application-inspector .application-breakdown dd {
-      margin: 0;
-      text-align: end;
-    }
-  }
   @media (max-width: 1000px) {
     .application-totals {
       grid-template-columns: repeat(2, minmax(0, 1fr));
