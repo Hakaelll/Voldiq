@@ -6,8 +6,8 @@ use std::{
 };
 use voldiq_core::{
     ScanOptions,
-    developer::{Category, PackageStatus, Query, query_with_protections},
-    metadata, scanner,
+    developer::{CacheLocation, Category, PackageStatus, Query, query_with_protections},
+    metadata, scanner, snapshots,
 };
 
 pub fn classify_install_markers_with_scoped_package_evidence() {
@@ -38,6 +38,14 @@ pub fn classify_install_markers_with_scoped_package_evidence() {
         "conflict/node_modules/.yarn-state.yml",
         "conflict/package.json",
         "name-only/node_modules/file",
+        "cargo/registry/src/tool-a/lib.rs",
+        "cargo/registry/cache/tool-a.crate",
+        "cargo/registry/index/db",
+        "cargo/registry/local-notes.txt",
+        "cargo/git/checkouts/tool-b/src.rs",
+        "cargo/git/db/HEAD",
+        "store/v11/links/pkg",
+        "unrelated/registry/src/file",
     ] {
         write(relative);
     }
@@ -99,5 +107,90 @@ pub fn classify_install_markers_with_scoped_package_evidence() {
     assert_eq!(
         yarn.package_context.as_ref().unwrap().status,
         PackageStatus::Protected
+    );
+
+    let configured = [
+        ("cargo/registry", "Cargo", Category::Cache),
+        ("cargo/git", "Cargo", Category::Cache),
+        ("cargo/registry/src", "Cargo", Category::Dependencies),
+        ("cargo/git/checkouts", "Cargo", Category::Dependencies),
+        ("cargo/registry/cache", "Cargo", Category::Cache),
+        ("cargo/registry/index", "Cargo", Category::Cache),
+        ("cargo/git/db", "Cargo", Category::Cache),
+        ("store/v11/links", "pnpm", Category::Dependencies),
+    ]
+    .map(|(relative, tool, category)| CacheLocation {
+        path: fixture.path().join(relative).canonicalize().unwrap(),
+        tool,
+        category,
+    });
+    let cancel = AtomicBool::new(false);
+    let mut history = snapshots::Store::open(&state.path().join("history.sqlite")).unwrap();
+    let legacy = history.save(&index, &cancel, &configured[..2]).unwrap();
+    let saved = history.save(&index, &cancel, &configured).unwrap();
+    let snapshot = history.load(saved, &cancel).unwrap();
+    let legacy = history.load(legacy, &cancel).unwrap();
+    let whole = Query::default();
+    for (analysis, caches) in [(&index, configured.as_slice()), (&snapshot, &[][..])] {
+        let page = query_with_protections(analysis, &whole, caches, None).unwrap();
+        let shared: Vec<_> = page
+            .items
+            .iter()
+            .filter(|item| {
+                item.package_context
+                    .as_ref()
+                    .is_some_and(|context| context.status == PackageStatus::SharedStore)
+            })
+            .collect();
+        assert_eq!(shared.len(), 3);
+        for (relative, tool) in [
+            ("cargo/registry/src", "Cargo"),
+            ("cargo/git/checkouts", "Cargo"),
+            ("store/v11/links", "pnpm"),
+        ] {
+            let item = shared
+                .iter()
+                .find(|item| Path::new(&item.path).ends_with(relative))
+                .unwrap();
+            assert_eq!(
+                (item.tool, item.category, item.logical),
+                (tool, Category::Dependencies, 7)
+            );
+        }
+        let cargo_caches: Vec<_> = page
+            .items
+            .iter()
+            .filter(|item| item.tool == "Cargo" && item.category == Category::Cache)
+            .collect();
+        assert_eq!(cargo_caches.len(), 3);
+        assert!(cargo_caches.iter().all(|item| item.logical == 7));
+        let archive = cargo_caches
+            .iter()
+            .find(|item| Path::new(&item.path).ends_with("cargo/registry/cache"))
+            .unwrap();
+        let scoped = query_with_protections(
+            analysis,
+            &Query {
+                scope: archive.id,
+                ..Query::default()
+            },
+            caches,
+            None,
+        )
+        .unwrap();
+        assert_eq!(scoped.total, 1);
+        assert_eq!(scoped.items[0].category, Category::Cache);
+    }
+    let legacy = query_with_protections(&legacy, &whole, &configured, None).unwrap();
+    let legacy_cargo: Vec<_> = legacy
+        .items
+        .iter()
+        .filter(|item| item.tool == "Cargo")
+        .collect();
+    assert_eq!(legacy_cargo.len(), 2);
+    assert!(
+        legacy_cargo
+            .iter()
+            .all(|item| item.category == Category::Cache && item.package_context.is_none())
     );
 }

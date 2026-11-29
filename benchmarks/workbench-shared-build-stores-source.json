@@ -1,0 +1,121 @@
+{
+  "checkedUtc": "2026-11-29T17:08:41.568026Z",
+  "startedUtc": "2026-11-29T16:55:17.8739238Z",
+  "checkoutCommit": "fb8be343b6c6a77bdfa8b44dd086e67a3dc7837a",
+  "rustProfile": "release",
+  "cargoOffline": true,
+  "nativeFeature": "voldiq/production",
+  "verificationScriptSha256": "A6BD1001EF7909A25DB87843F74BDF1AB7A24428999F2A0BFBE4B12CC5C37025",
+  "scope": "Source checks, automated behavior tests and frontend build. Native UI, performance targets and installer acceptance are separate.",
+  "checks": [
+    {
+      "name": "Rust formatting",
+      "exitCode": 0,
+      "elapsedSeconds": 3.5
+    },
+    {
+      "name": "Frontend types and accessibility diagnostics",
+      "exitCode": 0,
+      "elapsedSeconds": 16.962
+    },
+    {
+      "name": "Frontend behavior tests",
+      "exitCode": 0,
+      "elapsedSeconds": 0.989
+    },
+    {
+      "name": "Production frontend build",
+      "exitCode": 0,
+      "elapsedSeconds": 9.269
+    },
+    {
+      "name": "Workspace Rust tests",
+      "exitCode": 0,
+      "elapsedSeconds": 742.071
+    },
+    {
+      "name": "Strict workspace Clippy",
+      "exitCode": 0,
+      "elapsedSeconds": 30.875
+    }
+  ],
+  "sourceInputs": [
+    {
+      "path": "crates/voldiq-core/src/developer.rs",
+      "sha256": "7898BE0C8BFAA3478D045629CB1F68BE3E15D1645272E3B18CB4655F8D6885EA"
+    },
+    {
+      "path": "crates/voldiq-core/src/developer/package_context.rs",
+      "sha256": "1A3AE061279E935A2BBA78C23798611F8C3DDB76C5ACF9483C60FCC43B574F16"
+    },
+    {
+      "path": "src-tauri/src/developer_commands.rs",
+      "sha256": "A5CDDD7004A30955B2BADCBABAAA04B8752E068C43D417D729C21617EAB2EEC9"
+    },
+    {
+      "path": "crates/voldiq-core/tests/snapshots/package_layout_fixture.rs",
+      "sha256": "B3D5016FC5C5C9AF352B30F9A95CE5CBE4090D5C2E2F19E3992462AC140DA8D4"
+    },
+    {
+      "path": "frontend/components/DeveloperStorage.svelte",
+      "sha256": "0965D60D8F017CDB20731E8BFE45EC68DA8E6BB583EA2C3AF1D024CBF10442C9"
+    },
+    {
+      "path": "docs/WORKBENCH-COVERAGE.md",
+      "sha256": "315FB7CDC0A3DD8F7202DC35D0A2F392CBE589CDCEDF3EC5508A14B4BD29C1C0"
+    },
+    {
+      "path": "docs/WORKBENCH-STATUS.md",
+      "sha256": "7E9539276C11C0AB9D71B347E501C6B0F347E05F4948944850895CDE1DFB6FA0"
+    },
+    {
+      "path": "DESIGN.md",
+      "sha256": "946EF0B15662C88E36BBF7984BF34CF9CE91FE873D052CB5D65298464448A8A1"
+    }
+  ],
+  "isolatedChecks": {
+    "checkedUtc": "2026-11-29T16:29:10.0562167Z",
+    "coreFixture": true,
+    "nativePaths": true,
+    "junctionRejected": true,
+    "nativeDetails": {
+      "fiveLocationsAndTwoParents": true,
+      "missingRootRejected": true,
+      "childJunctionRejected": true,
+      "parentJunctionRejected": true,
+      "adapterSha256": "A5CDDD7004A30955B2BADCBABAAA04B8752E068C43D417D729C21617EAB2EEC9"
+    },
+    "coreDetails": "Live owned index, saved capture, legacy aggregate capture, dependency counts and bytes, nested cache scope, and existing install-marker evidence.",
+    "inputs": [
+      {
+        "path": "crates/voldiq-core/src/developer.rs",
+        "sha256": "7898BE0C8BFAA3478D045629CB1F68BE3E15D1645272E3B18CB4655F8D6885EA"
+      },
+      {
+        "path": "crates/voldiq-core/src/developer/package_context.rs",
+        "sha256": "1A3AE061279E935A2BBA78C23798611F8C3DDB76C5ACF9483C60FCC43B574F16"
+      },
+      {
+        "path": "src-tauri/src/developer_commands.rs",
+        "sha256": "A5CDDD7004A30955B2BADCBABAAA04B8752E068C43D417D729C21617EAB2EEC9"
+      },
+      {
+        "path": "crates/voldiq-core/tests/snapshots/package_layout_fixture.rs",
+        "sha256": "B3D5016FC5C5C9AF352B30F9A95CE5CBE4090D5C2E2F19E3992462AC140DA8D4"
+      }
+    ],
+    "removedIsolatedFixtureBytes": 1026353765.0
+  },
+  "developerStorageView": {
+    "path": "frontend/components/DeveloperStorage.svelte",
+    "baseline": "EA07C42CD28A63A74B50A0625AF39AF9D25D9F674D59C087DF64455616307447",
+    "candidate": "0965D60D8F017CDB20731E8BFE45EC68DA8E6BB583EA2C3AF1D024CBF10442C9",
+    "removedIsolatedFixtureBytes": 4311075.0,
+    "staticMarkupCases": 4,
+    "svelteErrors": 0,
+    "svelteWarnings": 0,
+    "productionBuild": true,
+    "existingLargeChunkWarning": true,
+    "checkedUtc": "2026-11-29T16:33:53.8203953Z"
+  }
+}

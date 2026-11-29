@@ -53,16 +53,6 @@ fn resolve_cache_locations_with_pip(
     );
     let mut locations = Vec::new();
     for (path, tool, category) in [
-        (
-            cargo.as_ref().map(|path| path.join("registry")),
-            "Cargo",
-            Category::Cache,
-        ),
-        (
-            cargo.as_ref().map(|path| path.join("git")),
-            "Cargo",
-            Category::Cache,
-        ),
         (npm, "npm", Category::Cache),
         (
             gradle.map(|path| path.join("caches")),
@@ -79,6 +69,29 @@ fn resolve_cache_locations_with_pip(
                 tool,
                 category,
             });
+        }
+    }
+    if let Some(cargo) = cargo.and_then(|path| path.canonicalize().ok()) {
+        for (relative, category) in [
+            ("registry", Category::Cache),
+            ("git", Category::Cache),
+            ("registry/src", Category::Dependencies),
+            ("git/checkouts", Category::Dependencies),
+            ("registry/cache", Category::Cache),
+            ("registry/index", Category::Cache),
+            ("git/db", Category::Cache),
+        ] {
+            let expected = cargo.join(relative);
+            if let Ok(path) = expected.canonicalize()
+                && path == expected
+                && path.is_dir()
+            {
+                locations.push(CacheLocation {
+                    path,
+                    tool: "Cargo",
+                    category,
+                });
+            }
         }
     }
     for path in pip {

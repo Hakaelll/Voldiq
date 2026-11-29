@@ -122,7 +122,7 @@
     </div>
     {#if page.categories}<div class="developer-distribution">
         <div class="developer-bar" aria-hidden="true">
-          {#each page.categories as group}<span
+          {#each page.categories.filter((group) => group.logical > 0) as group}<span
               style:flex-grow={group.logical}
               style:background={colors[group.category]}
               title={`${labels[group.category]}: ${bytes(group.logical)}`}
@@ -171,13 +171,14 @@
               category = '';
             }}>All categories</button
           >
-          <select
-            aria-label="Developer storage order"
-            bind:value={sort}
-            disabled={!enabled || loadState === 'loading'}
-          >
-            <option value="size">Largest first</option><option value="name">Name</option>
-          </select>
+          <div class="section-navigation developer-order" role="group" aria-label="Sort directories">
+            <button aria-pressed={sort === 'size'} disabled={!enabled} onclick={() => (sort = 'size')}
+              >Largest first</button
+            >
+            <button aria-pressed={sort === 'name'} disabled={!enabled} onclick={() => (sort = 'name')}
+              >Name</button
+            >
+          </div>
         </div>
       </div>
       {#if !enabled}
@@ -417,12 +418,19 @@
   }
   .developer-filters {
     display: flex;
-    gap: 10px;
+    align-items: center;
+    gap: 8px 16px;
     flex-wrap: wrap;
     min-width: 0;
   }
-  .developer-filters select {
-    max-width: 100%;
+  .developer-order {
+    margin: 0;
+    border: 0;
+    column-gap: 14px;
+  }
+  .developer-order button {
+    min-height: 34px;
+    padding-block: 6px;
     font-size: 13px;
   }
   .developer-details {
@@ -579,7 +587,21 @@
   @media (max-width: 840px) {
     .developer-legend {
       grid-template-columns: minmax(0, 1fr);
-      gap: 16px;
+      gap: 2px;
+      padding-top: 8px;
+    }
+    .developer-legend > button {
+      padding: 8px;
+    }
+    .developer-legend > button > div {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 3px 10px;
+    }
+    .developer-legend .category-value,
+    .developer-legend small {
+      margin: 0;
     }
   }
   .number {

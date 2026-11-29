@@ -214,7 +214,7 @@ fn classified(
         }
     }
     let mut candidates = Vec::new();
-    let mut configured_dependencies = Vec::new();
+    let mut configured_children = Vec::new();
     for entry in &index.entries {
         if entry.kind != Kind::Directory || !index.in_scope(entry.id, scope) {
             continue;
@@ -266,13 +266,15 @@ fn classified(
                 _ => None,
             });
         if let Some((tool, category)) = classification {
-            if cache_classification.is_some_and(|(_, category)| category == Category::Dependencies)
-            {
-                configured_dependencies.push(entry.id);
+            if cache_classification.is_some_and(|(tool, category)| {
+                category == Category::Dependencies || tool == "Cargo"
+            }) {
+                configured_children.push(entry.id);
             }
-            let package_context = if cache_classification == Some(("NuGet", Category::Dependencies))
+            let package_context = if cache_classification
+                .is_some_and(|(_, category)| category == Category::Dependencies)
             {
-                Some(PackageContext::shared())
+                Some(PackageContext::shared(tool))
             } else {
                 package
                     .filter(|_| cache_classification.is_none())
@@ -292,7 +294,7 @@ fn classified(
             });
         }
     }
-    Ok((candidates, configured_dependencies))
+    Ok((candidates, configured_children))
 }
 
 #[derive(Default)]
@@ -339,20 +341,20 @@ pub fn query_with_protections(
     caches: &[CacheLocation],
     protections: Option<&crate::metadata::Protections>,
 ) -> Result<Page> {
-    let (mut candidates, configured_dependencies) = classified(index, query.scope, caches)?;
+    let (mut candidates, configured_children) = classified(index, query.scope, caches)?;
     // Omit ambiguous aggregate cache rows from totals, retaining their full cleanup exclusions.
-    let mut dependency_ancestors = HashSet::new();
-    for dependency in configured_dependencies {
-        let mut parent = index.entries[dependency.0 as usize].parent;
+    let mut configured_ancestors = HashSet::new();
+    for child in configured_children {
+        let mut parent = index.entries[child.0 as usize].parent;
         while let Some(id) = parent {
-            if !dependency_ancestors.insert(id) {
+            if !configured_ancestors.insert(id) {
                 break;
             }
             parent = index.entries[id.0 as usize].parent;
         }
     }
     candidates.retain(|item| {
-        item.category != Category::Cache || !dependency_ancestors.contains(&item.id)
+        item.category != Category::Cache || !configured_ancestors.contains(&item.id)
     });
     // Nested artifacts belong to the outer candidate so totals never double-count a subtree.
     let ids: HashSet<_> = candidates.iter().map(|item| item.id).collect();

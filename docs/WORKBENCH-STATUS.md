@@ -1,5 +1,13 @@
 # Storage workbench status
 
+## Shared Cargo and pnpm storage
+
+Developer Storage lists Cargo registry sources and Git checkouts as shared dependency stores. Downloaded archives, registry indexes and the Git object database are listed as cache. The registered parent directories remain cleanup exclusions. A parent cache row is omitted from the totals when recognized children are listed. Other files under that parent remain visible in Explorer. pnpm links retain the Dependencies category and now show shared-store context alongside Cargo and NuGet.
+
+The directory list shows Largest first and Name as visible text controls. The selected order stays apparent while a page loads. Narrow windows keep category, size and directory count together where space permits. The chart excludes zero-byte segments while the legend retains their values.
+
+The Windows checks exercised the five named Cargo locations under an owned Cargo home, parent and child junctions and absent roots. An owned indexed tree and reopened captures verified byte totals, nested scope and interpretation of older aggregate records. Local link counts, current use and recoverable bytes are separate measurements. Four static markup cases checked both order states, disabled controls and the zero-size legend. Native Developer Storage interaction and scaling remain unverified. [Verification record](../benchmarks/workbench-shared-build-stores-source.json)
+
 ## On-demand desktop views
 
 History, Developer Storage, Transfers and Cloud Accounts load when opened. The active destination shows a loading state and explains how to recover if its files cannot load. The plan approval view remains part of the startup graph so its existing keyboard focus handoff is synchronous.

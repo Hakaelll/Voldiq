@@ -36,12 +36,14 @@ impl Context {
         }
     }
 
-    pub(super) fn shared() -> Self {
-        Self::new(
-            Status::SharedStore,
-            "Falls within the recorded configuration for NuGet global packages.",
-            None,
-        )
+    pub(super) fn shared(tool: &str) -> Self {
+        let evidence = match tool {
+            "Cargo" => "Indexed files in a shared Cargo registry source or Git checkout directory.",
+            "pnpm" => "Indexed files in the shared links directory of a pnpm store.",
+            "NuGet" => "Falls within the recorded configuration for NuGet global packages.",
+            _ => "Indexed files in a configured dependency store.",
+        };
+        Self::new(Status::SharedStore, evidence, None)
     }
 
     pub(super) fn unverified(&mut self) {
