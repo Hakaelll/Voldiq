@@ -1,6 +1,6 @@
 use crate::{Entry, Kind, NodeId, cloud::CloudState, index::Index, metadata::path_key};
 use serde::Serialize;
-use std::collections::HashMap;
+use std::{borrow::Cow, collections::HashMap};
 
 const OLD_INSTALL_SECONDS: u64 = 30 * 24 * 60 * 60;
 
@@ -17,16 +17,20 @@ pub enum Status {
 #[derive(Serialize)]
 pub struct Context {
     pub status: Status,
-    pub evidence: &'static str,
+    pub evidence: Cow<'static, str>,
     pub marker_modified: Option<u64>,
     pub rule_version: u8,
 }
 
 impl Context {
-    fn new(status: Status, evidence: &'static str, marker_modified: Option<u64>) -> Self {
+    fn new(
+        status: Status,
+        evidence: impl Into<Cow<'static, str>>,
+        marker_modified: Option<u64>,
+    ) -> Self {
         Self {
             status,
-            evidence,
+            evidence: evidence.into(),
             marker_modified,
             rule_version: 1,
         }
@@ -42,20 +46,44 @@ impl Context {
 
     pub(super) fn unverified(&mut self) {
         self.status = Status::Unknown;
-        self.evidence = "Recorded install layout found. Current folder identity or protection could not be confirmed.";
+        self.evidence = "Recorded install layout found. Current folder identity or protection could not be confirmed.".into();
     }
 
     pub(super) fn protected(&mut self) {
         self.status = Status::Protected;
-        self.evidence = "The package directory or its parent is protected from cleanup.";
+        self.evidence = "The package directory or its parent is protected from cleanup.".into();
     }
 }
+
+struct NodeLayout {
+    tool: &'static str,
+    install_marker: &'static str,
+    lockfile: &'static str,
+}
+
+const NODE_LAYOUTS: [NodeLayout; 3] = [
+    NodeLayout {
+        tool: "npm",
+        install_marker: ".package-lock.json",
+        lockfile: "package-lock.json",
+    },
+    NodeLayout {
+        tool: "pnpm",
+        install_marker: ".modules.yaml",
+        lockfile: "pnpm-lock.yaml",
+    },
+    NodeLayout {
+        tool: "Yarn",
+        install_marker: ".yarn-state.yml",
+        lockfile: "yarn.lock",
+    },
+];
 
 #[derive(Default)]
 struct Markers {
     node_project: bool,
-    node_lock: bool,
-    npm_install: Option<NodeId>,
+    node_lock: [bool; NODE_LAYOUTS.len()],
+    node_install: [Option<NodeId>; NODE_LAYOUTS.len()],
     python_project: bool,
     python_lock: bool,
     venv_configuration: Option<NodeId>,
@@ -81,12 +109,6 @@ impl Signals {
                 "package.json" | "pnpm-workspace.yaml" => {
                     self.by_parent.entry(parent).or_default().node_project = true;
                 }
-                "package-lock.json" => {
-                    self.by_parent.entry(parent).or_default().node_lock = true;
-                }
-                ".package-lock.json" => {
-                    self.by_parent.entry(parent).or_default().npm_install = Some(entry.id);
-                }
                 "pyproject.toml" | "Pipfile" | "requirements.txt" => {
                     self.by_parent.entry(parent).or_default().python_project = true;
                 }
@@ -96,7 +118,19 @@ impl Signals {
                 "pyvenv.cfg" => {
                     self.by_parent.entry(parent).or_default().venv_configuration = Some(entry.id);
                 }
-                _ => (),
+                name => {
+                    for (position, layout) in NODE_LAYOUTS.iter().enumerate() {
+                        if name == layout.install_marker {
+                            self.by_parent.entry(parent).or_default().node_install[position] =
+                                Some(entry.id);
+                            break;
+                        }
+                        if name == layout.lockfile {
+                            self.by_parent.entry(parent).or_default().node_lock[position] = true;
+                            break;
+                        }
+                    }
+                }
             }
         }
         if entry.kind == Kind::File && entry.name.eq_ignore_ascii_case("python.exe") {
@@ -123,33 +157,8 @@ impl Signals {
             .filter(|&id| index.in_scope(id, scope))
             .and_then(|id| index.entry(id).ok());
         let project = parent.and_then(|parent| self.by_parent.get(&parent.id));
-        let npm_install = markers.and_then(|markers| markers.npm_install);
-        if entry.name.eq_ignore_ascii_case("node_modules")
-            && (npm_install.is_some() || project.is_some_and(|files| files.node_project))
-        {
-            let modified = marker_date(index, npm_install);
-            let context = if project.is_some_and(|files| files.node_project) {
-                Context::new(
-                    Status::ProjectAssociated,
-                    "An indexed JavaScript project or workspace marker shares this directory's parent.",
-                    modified,
-                )
-            } else if project.is_some_and(|files| files.node_lock)
-                && possible(index, entry, parent, modified)
-            {
-                Context::new(
-                    Status::PossibleRemnant,
-                    "An npm hidden lockfile at least 30 days old and a sibling lockfile were indexed. The parent has no indexed project manifest.",
-                    modified,
-                )
-            } else {
-                Context::new(
-                    Status::Unknown,
-                    "The indexed npm hidden lockfile identifies an install layout. Project association is unconfirmed.",
-                    modified,
-                )
-            };
-            return Some(("Node.js", context));
+        if entry.name.eq_ignore_ascii_case("node_modules") {
+            return node_context(index, entry, parent, project, markers);
         }
         let markers = markers.filter(|files| files.venv_interpreter && files.venv_packages)?;
         let configuration = markers.venv_configuration?;
@@ -177,6 +186,75 @@ impl Signals {
         };
         Some(("Python", context))
     }
+}
+
+fn node_context(
+    index: &Index,
+    entry: &Entry,
+    parent: Option<&Entry>,
+    project: Option<&Markers>,
+    markers: Option<&Markers>,
+) -> Option<(&'static str, Context)> {
+    let project_associated = project.is_some_and(|files| files.node_project);
+    let mut installs = NODE_LAYOUTS
+        .iter()
+        .enumerate()
+        .filter_map(|(position, layout)| {
+            markers?.node_install[position].map(|marker| (position, layout, marker))
+        });
+    let node = |status, evidence, modified| Context {
+        status,
+        evidence,
+        marker_modified: modified,
+        rule_version: 2,
+    };
+    let Some((position, layout, marker)) = installs.next() else {
+        return project_associated.then(|| ("Node.js", node(
+            Status::ProjectAssociated,
+            "An indexed JavaScript project or workspace marker shares this directory's parent.".into(),
+            None,
+        )));
+    };
+    if installs.next().is_some() {
+        return Some((
+            "Node.js",
+            node(
+                Status::Unknown,
+                "Indexed install markers from multiple Node.js package managers coexist here."
+                    .into(),
+                None,
+            ),
+        ));
+    }
+    let date = marker_date(index, Some(marker));
+    let (status, evidence) = if project_associated {
+        (
+            Status::ProjectAssociated,
+            format!(
+                "Indexed {} and a sibling JavaScript project or workspace marker.",
+                layout.install_marker
+            ),
+        )
+    } else if project.is_some_and(|files| files.node_lock[position])
+        && possible(index, entry, parent, date)
+    {
+        (
+            Status::PossibleRemnant,
+            format!(
+                "Indexed {} at least 30 days old and a sibling {}. The parent has no indexed JavaScript project or workspace marker.",
+                layout.install_marker, layout.lockfile
+            ),
+        )
+    } else {
+        (
+            Status::Unknown,
+            format!(
+                "Indexed {} identifies the install layout. Project association is unconfirmed.",
+                layout.install_marker
+            ),
+        )
+    };
+    Some((layout.tool, node(status, evidence.into(), date)))
 }
 
 fn layout_root(index: &Index, parent: NodeId, name: &str) -> Option<NodeId> {

@@ -6,6 +6,12 @@ Two verified release executables ran five alternating pairs at 1,024 and 8,192 s
 
 For 8,192 files the scan-and-save medians were 2,041 ms and 1,832 ms. The corresponding ranges were 1,642–4,288 ms and 1,415–2,009 ms. All measured command ranges overlap. The run establishes a synthetic headless baseline. Sustained memory and CPU, native GUI interactions, raw-device pause and an authorized real workload still require separate measurements. [Raw samples and summaries](../benchmarks/headless-cli-paired-workloads-20261129.json)
 
+## npm, pnpm and Yarn install evidence
+
+Developer Storage distinguishes these three indexed node_modules layouts. A project or workspace marker establishes the recorded association. An old install marker needs a sibling lockfile for the same manager and complete parent coverage before a possible-remnant classification. Conflicting install markers give Unknown. A protected directory or changed native identity prevents a remnant classification.
+
+The detail panel displays the evidence rule version and recorded marker date. The retained history test includes matching and mismatched lockfiles, conflicting markers, narrowed scope and protections using disposable files. Windows rendering, keyboard and scaling remain manual. Current use and recoverable space require separate evidence. [Source verification](../benchmarks/workbench-node-package-layouts-source.json)
+
 ## Scan pause across native and directory engines
 
 The desktop status row displays Pausing until the scan reaches a boundary with no read outstanding. Paused, Resume scan, Withdraw pause and Finishing keep their roles as the selected engine changes. A single controller covers full NTFS enumeration, incremental USN replay and fallback to directory enumeration. Data preparation before the controller starts and application attribution after it finishes remain outside the pause session.

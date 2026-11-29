@@ -274,11 +274,15 @@
         {#if selected.package_context}<section class="package-context" aria-label="Package context">
             <h3>{packageLabels[selected.package_context.status]}</h3>
             <p>{selected.package_context.evidence}</p>
-            {#if selected.package_context.marker_modified !== null}<p>
-                Install marker modified {new Date(
+            <p class="package-provenance">
+              Evidence rules v{selected.package_context.rule_version}
+              {#if selected.package_context.marker_modified !== null}
+                <span aria-hidden="true"> · </span>
+                <span>Marker modified {new Date(
                   selected.package_context.marker_modified * 1000,
-                ).toLocaleDateString()}
-              </p>{/if}
+                ).toLocaleDateString()}</span>
+              {/if}
+            </p>
             <p>
               Current use and actual recoverable space are unknown. Files may be shared or linked.
             </p>
@@ -297,6 +301,10 @@
 </div>
 
 <style>
+  .package-provenance {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
   .developer-navigation {
     margin-bottom: 12px;
   }

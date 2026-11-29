@@ -1,0 +1,74 @@
+{
+  "checkedUtc": "2026-11-29T15:55:55.008859Z",
+  "startedUtc": "2026-11-29T15:38:29.2780387Z",
+  "checkoutCommit": "f6a0c805eb4a78a836475cbc8e72b66db63f771f",
+  "rustProfile": "release",
+  "cargoOffline": true,
+  "nativeFeature": "voldiq/production",
+  "verificationScriptSha256": "A6BD1001EF7909A25DB87843F74BDF1AB7A24428999F2A0BFBE4B12CC5C37025",
+  "scope": "Source checks, automated behavior tests and frontend build. Native UI, performance targets and installer acceptance are separate.",
+  "checks": [
+    {
+      "name": "Rust formatting",
+      "exitCode": 0,
+      "elapsedSeconds": 2.13
+    },
+    {
+      "name": "Frontend types and accessibility diagnostics",
+      "exitCode": 0,
+      "elapsedSeconds": 17.639
+    },
+    {
+      "name": "Frontend behavior tests",
+      "exitCode": 0,
+      "elapsedSeconds": 0.925
+    },
+    {
+      "name": "Production frontend build",
+      "exitCode": 0,
+      "elapsedSeconds": 13.259
+    },
+    {
+      "name": "Workspace Rust tests",
+      "exitCode": 0,
+      "elapsedSeconds": 923.96
+    },
+    {
+      "name": "Strict workspace Clippy",
+      "exitCode": 0,
+      "elapsedSeconds": 87.755
+    }
+  ],
+  "sourceInputs": [
+    {
+      "path": "crates/voldiq-core/src/developer/package_context.rs",
+      "sha256": "18D139AE96F3217BF803F987934A6BE571F18DDB25DC3A13ED38C8ED63EC355C"
+    },
+    {
+      "path": "frontend/components/DeveloperStorage.svelte",
+      "sha256": "EA07C42CD28A63A74B50A0625AF39AF9D25D9F674D59C087DF64455616307447"
+    },
+    {
+      "path": "crates/voldiq-core/tests/snapshots.rs",
+      "sha256": "2F889F024418DE88E209B96D510EC8FE28689AE23DD09220907E572B2C878BC4"
+    },
+    {
+      "path": "crates/voldiq-core/tests/snapshots/package_layout_fixture.rs",
+      "sha256": "4CEE8C18F4ED6342DE9753E853C4E9A203BCEECFC39321D3BCDA93E21BD01E25"
+    },
+    {
+      "path": "DESIGN.md",
+      "sha256": "7E0E760750187CB19CB1C73145C7AAFE5EB8FADD3186AB3E0C0487CCF3F68ECB"
+    },
+    {
+      "path": "docs/WORKBENCH-COVERAGE.md",
+      "sha256": "E5198B2A1BED07D5A465BF2B0D13F510C624FCF11A116459562716F9EDD52631"
+    },
+    {
+      "path": "docs/WORKBENCH-STATUS.md",
+      "sha256": "1F7F2D5DE3B374EFD0FBEAA3CE45AFC7404C663CFBDD43B5ED6D359B1E8C71AF"
+    }
+  ],
+  "retainedBehaviorTests": 9,
+  "fixture": "Temporary files verify npm, pnpm, Yarn, mismatched locks, multiple install markers, narrowed scope and protected folders."
+}
