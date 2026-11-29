@@ -1736,7 +1736,7 @@ main {
   border: 0;
   border-bottom: 1px solid var(--border);
   border-radius: 0;
-  padding: 8px 8px;
+  padding: 6px 8px;
   background: transparent;
   font-size: 13px;
 }
@@ -1747,11 +1747,28 @@ main {
   width: 9px;
   height: 9px;
 }
-.type-legend button > span:not(.item-swatch),
-.type-legend .type-other > span:not(.item-swatch),
+.type-legend button > span:not(.item-swatch, .type-name),
+.type-legend .type-other > span:not(.item-swatch, .type-name),
 .type-legend small {
   text-align: right;
   white-space: nowrap;
+}
+.type-name {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+.type-share-track {
+  display: block;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--border);
+}
+.type-share-track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
 }
 .type-legend strong {
   white-space: nowrap;

@@ -186,19 +186,32 @@
   const usedPercent = $derived(
     space && Number(space.total) > 0 ? (Number(space.used) / Number(space.total)) * 100 : null,
   );
+  const typeShare = (value: number) => {
+    if (types.total_bytes <= 0) return 0;
+    return Math.min(100, Math.max(0, (value / types.total_bytes) * 100));
+  };
   const typePaint = $derived.by(() => {
     if (types.total_bytes <= 0) return 'var(--paper)';
     let end = 0;
     const stops = distribution.items.flatMap((item, index) => {
       if (item.bytes <= 0) return [];
       const start = end;
-      end += (item.bytes / types.total_bytes) * 100;
+      end += typeShare(item.bytes);
       return [`${typeColors[index]} ${start}% ${end}%`];
     });
     if (distribution.otherBytes > 0) stops.push(`var(--strong) ${end}% 100%`);
     return stops.length ? `conic-gradient(${stops.join(', ')})` : 'var(--paper)';
   });
 </script>
+
+{#snippet typeName(label: string, share: number, color: string)}
+  <span class="type-name">
+    <strong title={label}>{label}</strong>
+    <span class="type-share-track" aria-hidden="true">
+      <span style:width={`${share}%`} style:background={color}></span>
+    </span>
+  </span>
+{/snippet}
 
 {#snippet indexedSummary()}
   <section class="indexed-summary">
@@ -402,25 +415,22 @@
               onclick={() => ontype(item)}
             >
               <span class="item-swatch" style:background={typeColors[index]}></span>
-              <strong title={item.extension === null ? 'No extension' : `.${item.extension}`}
-                >{item.extension === null ? 'No extension' : `.${item.extension}`}</strong
-              >
+              {@render typeName(
+                item.extension === null ? 'No extension' : `.${item.extension}`,
+                typeShare(item.bytes),
+                typeColors[index],
+              )}
               <span>{bytes(item.bytes)}</span><small>{item.count.toLocaleString()} files</small><em
-                >{types.total_bytes > 0
-                  ? `${((item.bytes / types.total_bytes) * 100).toFixed(1)}%`
-                  : '—'}</em
+                >{types.total_bytes > 0 ? `${typeShare(item.bytes).toFixed(1)}%` : '—'}</em
               >
             </button>{/each}
           {#if distribution.otherFiles > 0}<div class="type-other">
               <span class="item-swatch" style:background="var(--strong)"></span>
-              <strong>Other</strong><span>{bytes(distribution.otherBytes)}</span><small
+              {@render typeName('Other', typeShare(distribution.otherBytes), 'var(--strong)')}
+              <span>{bytes(distribution.otherBytes)}</span><small
                 >{distribution.otherFiles.toLocaleString()} files</small
               >
-              <em
-                >{types.total_bytes > 0
-                  ? `${((distribution.otherBytes / types.total_bytes) * 100).toFixed(1)}%`
-                  : '—'}</em
-              >
+              <em>{types.total_bytes > 0 ? `${typeShare(distribution.otherBytes).toFixed(1)}%` : '—'}</em>
             </div>{/if}
         </div>
       </div>

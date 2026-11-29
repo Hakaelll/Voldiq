@@ -1,0 +1,84 @@
+{
+  "checkedUtc": "2026-11-29T17:56:32.4323684Z",
+  "startedUtc": "2026-11-29T17:51:05.2343588Z",
+  "checkoutCommit": "58f7e1b931b63660ac9d860beea436c6159df058",
+  "rustProfile": "release",
+  "cargoOffline": true,
+  "nativeFeature": "voldiq/production",
+  "verificationScriptSha256": "A6BD1001EF7909A25DB87843F74BDF1AB7A24428999F2A0BFBE4B12CC5C37025",
+  "scope": "Source checks, automated behavior tests and frontend build. Native UI, performance targets and installer acceptance are separate.",
+  "checks": [
+    {
+      "name": "Rust formatting",
+      "exitCode": 0,
+      "elapsedSeconds": 1.47
+    },
+    {
+      "name": "Frontend types and accessibility diagnostics",
+      "exitCode": 0,
+      "elapsedSeconds": 17.719
+    },
+    {
+      "name": "Frontend behavior tests",
+      "exitCode": 0,
+      "elapsedSeconds": 0.818
+    },
+    {
+      "name": "Production frontend build",
+      "exitCode": 0,
+      "elapsedSeconds": 10.397
+    },
+    {
+      "name": "Workspace Rust tests",
+      "exitCode": 0,
+      "elapsedSeconds": 282.986
+    },
+    {
+      "name": "Strict workspace Clippy",
+      "exitCode": 0,
+      "elapsedSeconds": 13.744
+    }
+  ],
+  "sourceInputs": [
+    {
+      "path": "frontend/components/Overview.svelte",
+      "sha256": "8195ED5552375673830A5D30D3815D2F5802733AA885B2BDACD3839EAB286F67"
+    },
+    {
+      "path": "frontend/styles.css",
+      "sha256": "2E44B7F8F908D3B8AE29274BDDCCEB8A28B8F6CCC46A7A8BF9F14A63550804DD"
+    },
+    {
+      "path": "docs/WORKBENCH-STATUS.md",
+      "sha256": "8C8A17C3B9518A0028B3C2F45E8F302DA9EF16B48987FFFE4D66D9B14A185C66"
+    },
+    {
+      "path": "DESIGN.md",
+      "sha256": "8E12717FF861E0CE715DB4F323A34427F7620CB843175540BDAD30503D074192"
+    },
+    {
+      "path": "docs/WORKBENCH-COVERAGE.md",
+      "sha256": "A86FA5F9A7DB25BECCA03F715D949D064DF75635BFF8D942C5A071C8FAEDE7DF"
+    }
+  ],
+  "isolatedOverview": {
+    "styleSources": [
+      {
+        "path": "frontend/components/Overview.svelte",
+        "baseline": "60492A3539D247F883B676BF1C7E586C8A7771EF1D16E77EA5543BE6CAE9A2AF",
+        "candidate": "8195ED5552375673830A5D30D3815D2F5802733AA885B2BDACD3839EAB286F67"
+      },
+      {
+        "path": "frontend/styles.css",
+        "baseline": "7454C8C50D243C4BA41AF11D76D3FC8F6E5E9BAE525AAA284705BB2B8E02F6EF",
+        "candidate": "2E44B7F8F908D3B8AE29274BDDCCEB8A28B8F6CCC46A7A8BF9F14A63550804DD"
+      }
+    ],
+    "removedIsolatedFixtureBytes": 8117255.0,
+    "staticMarkupCases": 3,
+    "svelteErrors": 0,
+    "svelteWarnings": 0,
+    "productionBuild": true,
+    "checkedUtc": "2026-11-29T17:03:49.33231Z"
+  }
+}

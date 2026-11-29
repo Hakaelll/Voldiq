@@ -18,6 +18,12 @@ Recovery copies gives the Windows Previous Versions procedure after a completed 
 
 Six static markup cases exercised loading, failure, access denied, no records, incomplete records and the collapsed panel. [Source verification](../benchmarks/workbench-recovery-guide-source.json)
 
+## File type shares in Overview
+
+Each file-type row draws its share of indexed logical bytes beside the existing name, size, file count and percentage. The bar and ring share the same color and denominator. Other is the measured remainder beyond the eight displayed types. Rows with no observed bytes retain their file counts. The name bars fit inside the existing columns and add no controls.
+
+Three static markup cases check a 40% named type, a 10% remainder, a zero-byte group and an empty index. The native appearance and scaling remain manual. [Source verification](../benchmarks/workbench-overview-file-type-shares-source.json)
+
 ## Headless Windows process resources
 
 Five alternating pairs per size ran help, scan and snapshot save, statistics, a search page and a CSV page. The 20 measured workloads validated 100 command responses and their Windows process counters. Each side also ran one warm-up per size. The 1,024- and 8,192-file fixtures were owned temporary data.
