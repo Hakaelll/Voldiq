@@ -612,19 +612,22 @@ impl Store {
         }
         // Authorization is shared with normal plan reads, without requiring file contents.
         self.read(context, id)?;
+        let page_limit = limit.min(policy.limits().page_size);
         let mut statement = self.connection.prepare("SELECT sequence,at,event FROM plan_audit WHERE plan_id=?1 AND sequence>?2 ORDER BY sequence LIMIT ?3")?;
-        Ok(statement
-            .query_map(
-                params![id, after, limit.min(policy.limits().page_size) as i64],
-                |row| {
-                    Ok(AuditEvent {
-                        sequence: row.get(0)?,
-                        at: row.get(1)?,
-                        event: row.get(2)?,
-                    })
-                },
-            )?
-            .collect::<std::result::Result<Vec<_>, _>>()?)
+        let mut rows = statement.query(params![id, after, page_limit as i64])?;
+        let mut events = Vec::with_capacity(page_limit);
+        while let Some(row) = rows.next()? {
+            let rusqlite::types::ValueRef::Text(raw_event) = row.get_ref(2)? else {
+                return Err(invalid());
+            };
+            let event = parse_audit_name(raw_event).ok_or_else(invalid)?;
+            events.push(AuditEvent {
+                sequence: row.get(0)?,
+                at: row.get(1)?,
+                event: event.to_owned(),
+            });
+        }
+        Ok(events)
     }
 
     pub fn reject(
@@ -964,7 +967,33 @@ fn validation_status(view: &View, at: i64) -> Result<ValidationStatus> {
     }
 }
 
+fn parse_audit_name(event: &[u8]) -> Option<&str> {
+    match event {
+        b"draft"
+        | b"awaiting_approval"
+        | b"approved"
+        | b"rejected"
+        | b"expired"
+        | b"executing"
+        | b"completed"
+        | b"partially_completed"
+        | b"failed"
+        | b"cancelled"
+        | b"invalidated"
+        | b"transfer_observation"
+        | b"execution_dispatch_invalidated"
+        | b"recovery_required"
+        | b"approval_session_ended"
+        | b"preflight_ready"
+        | b"protections_changed"
+        | b"execution_requested"
+        | b"execution_cancel_requested" => std::str::from_utf8(event).ok(),
+        _ => None,
+    }
+}
+
 fn audit(connection: &Connection, id: &str, now: i64, event: &str) -> Result<()> {
+    let event = parse_audit_name(event.as_bytes()).ok_or_else(invalid)?;
     connection.execute(
         "INSERT INTO plan_audit(plan_id,at,event) VALUES(?1,?2,?3)",
         params![id, now, event],

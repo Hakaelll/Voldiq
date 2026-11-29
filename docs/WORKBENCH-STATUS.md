@@ -6,6 +6,12 @@ Two verified release executables ran five alternating pairs at 1,024 and 8,192 s
 
 For 8,192 files the scan-and-save medians were 2,041 ms and 1,832 ms. The corresponding ranges were 1,642–4,288 ms and 1,415–2,009 ms. All measured command ranges overlap. The run establishes a synthetic headless baseline. Sustained memory and CPU, native GUI interactions, raw-device pause and an authorized real workload still require separate measurements. [Raw samples and summaries](../benchmarks/headless-cli-paired-workloads-20261129.json)
 
+## Plan audit event validation
+
+Plan audit pages contain a sequence, timestamp and a supported event name. The shared SQLite boundary recognizes the 19 persisted event names used by current and earlier writes. An unknown stored event makes its page unavailable. Known pages, ordering, owner checks and the event wire format are preserved. The Windows fixture inserts one unknown row into an owned plan, checks the adjacent cursor and refusal, then removes only that test row.
+
+The [acceptance record](ACCEPTANCE.md#storage-workbench-acceptance) collects evidence for all 20 original verification classes and identifies the hardware and native interaction checks that remain open. A same-account process with independent filesystem access can still modify the local database. [Source verification](../benchmarks/workbench-plan-audit-event-source.json)
+
 ## Basis of the space comparison
 
 The desktop report identifies a folder index, a partial volume index or a full volume index. A complete folder scan stays a folder comparison. An exclusion or incomplete allocation makes a volume-root comparison partial. The signed difference still uses the known indexed allocation and the observed volume-used counter. A saved index keeps its original file evidence while the desktop volume read has its own timestamp. The report carries independent date availability and scope. Agent reports retain their authorized scope and supply no whole-volume comparison.

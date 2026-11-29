@@ -56,6 +56,28 @@ fn desktop_dispatch_consumes_only_a_live_grant_and_persists_the_real_helper_resu
     .unwrap();
     let plan = service.plan_prepare(snapshot, &[selected]).unwrap();
     {
+        let id = &plan.manifest.id;
+        let initial = service.plan_audit(id, 0, 1).unwrap();
+        assert_eq!(initial.len(), 1);
+        assert_eq!(initial[0].event, "draft");
+        let last = initial[0].sequence;
+        let database = rusqlite::Connection::open(state.path().join("agent-plans.db")).unwrap();
+        database
+            .execute(
+                "INSERT INTO plan_audit(plan_id,at,event) VALUES(?1,?2,?3)",
+                rusqlite::params![id, initial[0].at, "unknown_fixture_event"],
+            )
+            .unwrap();
+        let inserted = database.last_insert_rowid();
+        assert_eq!(service.plan_audit(id, 0, 1).unwrap()[0].event, "draft");
+        assert!(service.plan_audit(id, last, 1).is_err());
+        assert!(service.plan_audit(id, 0, 2).is_err());
+        database
+            .execute("DELETE FROM plan_audit WHERE sequence=?1", [inserted])
+            .unwrap();
+        assert!(service.plan_audit(id, last, 1).unwrap().is_empty());
+    }
+    {
         use super::super::{TransferFile, TransferPhase, restoration::observe_archive_selection};
         let archive = tempfile::tempdir().unwrap();
         let root = crate::agents::pin_directory(archive.path()).unwrap();

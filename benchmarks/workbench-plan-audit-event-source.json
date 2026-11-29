@@ -1,0 +1,70 @@
+{
+  "checkedUtc": "2026-11-29T16:51:15.332868Z",
+  "startedUtc": "2026-11-29T16:39:35.8078572Z",
+  "checkoutCommit": "caa74418c866a06e9fb6748e2996d0896d83f5ce",
+  "rustProfile": "release",
+  "cargoOffline": true,
+  "nativeFeature": "voldiq/production",
+  "verificationScriptSha256": "A6BD1001EF7909A25DB87843F74BDF1AB7A24428999F2A0BFBE4B12CC5C37025",
+  "scope": "Source checks, automated behavior tests and frontend build. Native UI, performance targets and installer acceptance are separate.",
+  "checks": [
+    {
+      "name": "Rust formatting",
+      "exitCode": 0,
+      "elapsedSeconds": 1.564
+    },
+    {
+      "name": "Frontend types and accessibility diagnostics",
+      "exitCode": 0,
+      "elapsedSeconds": 8.485
+    },
+    {
+      "name": "Frontend behavior tests",
+      "exitCode": 0,
+      "elapsedSeconds": 0.716
+    },
+    {
+      "name": "Production frontend build",
+      "exitCode": 0,
+      "elapsedSeconds": 7.167
+    },
+    {
+      "name": "Workspace Rust tests",
+      "exitCode": 0,
+      "elapsedSeconds": 656.712
+    },
+    {
+      "name": "Strict workspace Clippy",
+      "exitCode": 0,
+      "elapsedSeconds": 24.843
+    }
+  ],
+  "sourceInputs": [
+    {
+      "path": "crates/voldiq-core/src/plans/store.rs",
+      "sha256": "0730668F944AC8FFFB6A22F58F27331EDB46CF91345533771A7594DD1CA4C438"
+    },
+    {
+      "path": "crates/voldiq-core/src/plans/desktop/tests.rs",
+      "sha256": "3D4B0FF8F7B4D2EAA7F6CA188EDDFEB3AFA900EA23D546D014BF18A3BCC7EC1A"
+    },
+    {
+      "path": "docs/SECURITY.md",
+      "sha256": "B9E528229DD24CAFF5FC5364FB47FDA2F0D1141C3292C07551EFD244E0BACEF8"
+    },
+    {
+      "path": "docs/ACCEPTANCE.md",
+      "sha256": "9C4BCF540509BF16A1E9BC3E04166A64BC99382FEC157856E8477A98A68A1ED0"
+    },
+    {
+      "path": "docs/WORKBENCH-COVERAGE.md",
+      "sha256": "7D70C9DB34B76D7E10C1A06EB0E5DE9ACED6457027F350890CB494CDD8681F0C"
+    },
+    {
+      "path": "docs/WORKBENCH-STATUS.md",
+      "sha256": "29C3760518F70389DAD573BE8B9B3DAC22D6F80B21BDFEB574FBAF5939E7D4D4"
+    }
+  ],
+  "retainedBehaviorTests": 9,
+  "fixture": "The retained desktop dispatch test reads an owned known audit event, then verifies page boundaries and the refusal of an unknown stored event."
+}

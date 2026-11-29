@@ -2,7 +2,36 @@
 
 Voldiq 0.1.0 implements the original [specification](reference/requirements.md). The user reported that all outstanding checks were complete and requested final delivery and a GitHub release. This closes user-owned manual acceptance; it is not a new machine-generated benchmark or a claim that deferred diagnostic scripts were executed.
 
-## Acceptance record
+## Storage workbench acceptance
+
+This record follows the 20 verification classes in the [workbench requirements](reference/storage-workbench-requirements.txt). The [retained inventory](TESTING.md) identifies which fixtures still run. The [Windows integration receipt](../benchmarks/workbench-ntfs-pause-source.json) records nine routine cases and all six toolchain checks. Earlier receipts document separate fixtures and their original revisions.
+
+| # | Acceptance class | Evidence and remaining scope |
+|---|---|---|
+| 1 | Accounting and unknowns | The history fixture covers hard links, placeholders, signed differences, quota, reserve, overflow and unknown allocation. The desktop space report keeps path, allocation and volume counters separate. [Space evidence](../benchmarks/workbench-space-account-source-20261103.json) |
+| 2 | Agreement across views | Retained source checks exercise shared scoped search, category and geometry inputs. Manual rendering and keyboard checks remain pending. [Coverage matrix](WORKBENCH-COVERAGE.md) |
+| 3 | Shared search and filters | The same query parser governs custom rules, indexed file queries and plan preparation. Retained CLI and SDK fixtures exercise normal adapter calls and authorization. [Rule filters](../benchmarks/workbench-custom-rule-search-source.json) |
+| 4 | Snapshots with different coverage | The retained history fixture exercises full and partial captures, bounded comparison, and unavailable deltas for incompatible observations. Manual interaction with the comparison is pending. [Historical comparison](../benchmarks/workbench-historical-change-source.json) |
+| 5 | Exact duplicates and changing files | The retained Windows tests compare hashes and hard-link identity, and refuse execution after the verified keeper changes. [Retained inventory](TESTING.md) |
+| 6 | Cloud placeholders with no hydration | Owned metadata fixtures exercise tags, recall flags, exclusion and incomplete accounting. Live provider and native cloud-state acceptance remain pending. [Cloud metadata](../benchmarks/workbench-cloud-metadata-source-20261102.json) |
+| 7 | Links and path escapes | The retained authorization case checks outside-scope sibling paths, native identities, excluded descendants and replaced roots. The earlier preflight fixtures separately exercise Windows path shapes. [Preflight](../benchmarks/workbench-preflight-source-20261101.json) |
+| 8 | Cleanup without approval | The retained CLI, SDK and desktop cases reject a missing or forged approval and verify authorized requests do not self-approve. [Retained inventory](TESTING.md) |
+| 9 | Wrong, revoked or unscoped credential | The live SDK negotiation verifies real authenticated calls and revocation. The CLI and native cases check independently scoped policy and denial. [Retained inventory](TESTING.md) |
+| 10 | Altered, expired or reused plan | Retained desktop replay and wrong-hash refusals can be traced to the dispatch case. Wider manifest, approval-expiry and lease evidence remains in the original coverage record. [Coverage matrix](WORKBENCH-COVERAGE.md) |
+| 11 | Competing plan executions | Approval consumption and worker leasing have prior fixture evidence. Current elevated production concurrency acceptance is pending. [Coverage matrix](WORKBENCH-COVERAGE.md) |
+| 12 | Cancellation and restart | The retained history flow reopens state and exercises Live and pause lifecycle. The execution fixture stops after a simulated journal failure and records partial outcomes. Native failure recovery on an external device is pending. [Testing](TESTING.md) |
+| 13 | Copy or verification failure | An owned archive-copy fixture rejects an incorrect digest and keeps source bytes. A positive approved cross-volume operation remains pending. [Restore content](../benchmarks/workbench-restore-content-source-20261105.json) |
+| 14 | Destination disconnect | Admission and changed-destination source checks exist. Physical removal during copy is pending on a disposable second volume. [Transfer admission](../benchmarks/workbench-transfer-admission-source.json) |
+| 15 | Restore collisions | Owned fixture evidence checks collision planning, preservation and a new alternate destination in the reviewed manifest. Native interaction and positive cross-volume restore remain pending. [Restore conflicts](../benchmarks/workbench-restore-conflicts-source.json) |
+| 16 | Insufficient protection capacity | Owned quota and retention fixtures check capability, reservation and preflight accounting. Device-specific protection capacity is pending. [Vault quota](../benchmarks/workbench-vault-quota-source.json) |
+| 17 | Missing optional dependencies | Packaging verifies the default WebView2 bootstrapper and its separate runtime requirement. Optional provider and codec paths expose unavailable states. Clean-machine Windows installation and actual optional capability coverage remain pending. [Distribution](../benchmarks/distribution-ntfs-pause.json) |
+| 18 | Hostile names in exports | Retained export flows verify report literal handling, safe publication and rejection of active SVG payloads. Additional consumer, font and native save-dialog coverage is pending. [PDF](../benchmarks/workbench-pdf-source-20261103.json) · [Testing](TESTING.md) |
+| 19 | Headless operation | The production CLI runs authorized scans, snapshots, searches and CSV without driving the desktop renderer. The official SDK negotiates stdio. Paired timings are available for two synthetic sizes. [CLI workloads](../benchmarks/headless-cli-paired-workloads-20261129.json) |
+| 20 | Keyboard and Windows scaling | Frontend source, ownership and static markup checks exist. Native keyboard, focus and layout at 1366×768 and 1920×1080 with 125% and 150% scaling remain pending. [Coverage matrix](WORKBENCH-COVERAGE.md) |
+
+Run the repository source gate against its owned fixtures with `./scripts/verify_project.ps1`. Use the portable preview and a scratch folder for manual UI checks. Cross-volume and raw NTFS verification require disposable data and a separate test volume. Current provider and LAN verification require explicitly configured test accounts or paired machines. Use the [coverage matrix](WORKBENCH-COVERAGE.md) and [workbench status](WORKBENCH-STATUS.md) for the ongoing implementation record.
+
+## Original 0.1.0 acceptance record
 
 | # | Required outcome | Delivery evidence |
 |---|---|---|
