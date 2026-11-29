@@ -12,6 +12,10 @@ pub fn account_for_default_firefox_disk_cache() {
     let state = tempfile::tempdir().unwrap();
     let install = fixture.path().join("Programs/Firefox");
     let profile_root = fixture.path().join("Local/Mozilla/Firefox/Profiles");
+    let brave_install = fixture.path().join("Programs/Brave");
+    let brave_profile = fixture
+        .path()
+        .join("Local/BraveSoftware/Brave-Browser/User Data");
     for (path, bytes) in [
         (install.join("firefox.exe"), 9),
         (
@@ -24,6 +28,11 @@ pub fn account_for_default_firefox_disk_cache() {
         ),
         (profile_root.join("second.profile/cache2"), 7),
         (fixture.path().join("Unrelated/cache2/entries/unclaimed"), 5),
+        (brave_install.join("brave.exe"), 3),
+        (brave_profile.join("Default/Cache/Cache_Data/data_0"), 11),
+        (brave_profile.join("Profile 2/Cache/Cache_Data/data_1"), 5),
+        (brave_profile.join("Profile 3/Cache"), 2),
+        (brave_profile.join("Default/Preferences"), 7),
     ] {
         fs::create_dir_all(path.parent().unwrap()).unwrap();
         fs::write(path, vec![42; bytes]).unwrap();
@@ -34,18 +43,32 @@ pub fn account_for_default_firefox_disk_cache() {
     let catalog = Catalog {
         started_at: 100,
         observed_at: 101,
-        registrations: vec![Registration {
-            source: Source::Machine64,
-            key: "Mozilla Firefox 144.0 (x64 en-US)".into(),
-            name: "Mozilla Firefox (x64 en-US)".into(),
-            publisher: Some("Mozilla".into()),
-            version: Some("144.0".into()),
-            install_location: Some(install),
-            profile: Some(ProfileLocation {
-                path: profile_root,
-                layout: BrowserLayout::FirefoxLocal,
-            }),
-        }],
+        registrations: vec![
+            Registration {
+                source: Source::Machine64,
+                key: "Mozilla Firefox 144.0 (x64 en-US)".into(),
+                name: "Mozilla Firefox (x64 en-US)".into(),
+                publisher: Some("Mozilla".into()),
+                version: Some("144.0".into()),
+                install_location: Some(install),
+                profile: Some(ProfileLocation {
+                    path: profile_root,
+                    layout: BrowserLayout::FirefoxLocal,
+                }),
+            },
+            Registration {
+                source: Source::CurrentUser64,
+                key: "BraveSoftware Brave-Browser".into(),
+                name: "Brave".into(),
+                publisher: Some("Brave Software Inc".into()),
+                version: None,
+                install_location: Some(brave_install),
+                profile: Some(ProfileLocation {
+                    path: brave_profile,
+                    layout: BrowserLayout::BraveStable,
+                }),
+            },
+        ],
         coverage: vec![],
     };
     let query = Query::default();
@@ -93,6 +116,38 @@ pub fn account_for_default_firefox_disk_cache() {
     let mut spoofed = catalog.clone();
     spoofed.registrations[0].publisher = Some("Unrelated publisher".into());
     assert!(applications::query(&index, spoofed, &query, &cancel).is_err());
+    let mut preview_channel = catalog.clone();
+    preview_channel.registrations[1].key = "BraveSoftware Brave-Browser-Beta".into();
+    assert!(applications::query(&index, preview_channel, &query, &cancel).is_err());
+
+    let brave_totals = |page: &applications::Page| {
+        let brave = page
+            .applications
+            .iter()
+            .find(|item| item.name == "Brave")
+            .unwrap();
+        assert_eq!(brave.profile_scope, None);
+        assert!(!brave.firefox_cache_settings);
+        brave
+            .breakdown
+            .iter()
+            .map(|row| {
+                (
+                    row.category,
+                    row.exclusive.logical_bytes.clone(),
+                    row.exclusive.files,
+                )
+            })
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(
+        brave_totals(&live),
+        [
+            (Category::Installation, "3".into(), 1),
+            (Category::Data, "9".into(), 2),
+            (Category::Cache, "16".into(), 2),
+        ]
+    );
 
     index.captured_applications = Some(applications::capture(&index, catalog, &cancel).unwrap());
     let mut db = snapshots::Store::open(&state.path().join("snapshots.db")).unwrap();
@@ -100,5 +155,6 @@ pub fn account_for_default_firefox_disk_cache() {
     let saved = db.load(capture, &cancel).unwrap();
     let recorded = applications::read_desktop(&saved, &query, &cancel).unwrap();
     assert_eq!(category_totals(&recorded), category_totals(&live));
+    assert_eq!(brave_totals(&recorded), brave_totals(&live));
     assert!(!recorded.applications[0].firefox_cache_settings);
 }

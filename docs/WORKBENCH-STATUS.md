@@ -1,5 +1,11 @@
 # Storage workbench status
 
+## Brave profile attribution
+
+Applications recognizes stable Brave installations that have the supported Windows uninstall key, display name and publisher. The default Local AppData profile is bound to its indexed directory identity. Supported cache subtrees and remaining profile files appear under separate totals. A regular file named Cache stays in profile data. Saved analyses retain the attribution. [Windows installer identity](https://github.com/microsoft/winget-pkgs/blob/master/manifests/b/Brave/Brave/131.1.73.97/Brave.Brave.installer.yaml) · [Brave product directory](https://github.com/brave/brave-core/blob/master/build/config.gni)
+
+The retained Windows history test checks the Default and numbered profile caches, a same-name regular file, a preview-channel registration and reopened totals. Native interaction remains manual.
+
 ## Windows preview for the desktop redesign
 
 Source `6e127df` passed all six project checks and eight behavior tests. The portable Windows preview opened with two saved analyses of a generated photo library and zero default TCP listeners. The newest capture contains 354292 logical bytes of originals and 104154 logical bytes of editing data. The x64 installer uses the Microsoft WebView2 bootstrapper and measures 12223807 bytes. Cleanup removed 3105243339 logical bytes of inactive build artifacts. The preview remained open after cleanup. Installed behavior, populated visual review, keyboard interaction and Windows scaling remain manual.

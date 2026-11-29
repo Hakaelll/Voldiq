@@ -25,6 +25,7 @@ pub struct CategoryMeasurement {
 pub enum BrowserLayout {
     ChromeStable,
     EdgeStable,
+    BraveStable,
     FirefoxLocal,
 }
 
@@ -49,6 +50,15 @@ impl BrowserLayout {
             && publisher.eq_ignore_ascii_case("Microsoft Corporation")
         {
             Some(Self::EdgeStable)
+        } else if record
+            .key
+            .eq_ignore_ascii_case("BraveSoftware Brave-Browser")
+            && record.name.eq_ignore_ascii_case("Brave")
+            && ["Brave Software Inc", "Brave Software, Inc."]
+                .iter()
+                .any(|name| publisher.eq_ignore_ascii_case(name))
+        {
+            Some(Self::BraveStable)
         } else if publisher.eq_ignore_ascii_case("Mozilla")
             && record.install_location.is_some()
             && firefox_installer_label(&record.name)
@@ -68,6 +78,7 @@ impl BrowserLayout {
         match self {
             Self::ChromeStable => local.join("Google/Chrome/User Data"),
             Self::EdgeStable => local.join("Microsoft/Edge/User Data"),
+            Self::BraveStable => local.join("BraveSoftware/Brave-Browser/User Data"),
             Self::FirefoxLocal => local.join("Mozilla/Firefox/Profiles"),
         }
     }
@@ -181,14 +192,15 @@ impl Location {
                         && number.bytes().all(|byte| byte.is_ascii_digit())
                 })
         });
-        if self.prefix_depth + depth >= 2
+        let relative_depth = self.prefix_depth + depth;
+        if (relative_depth > 2 || relative_depth == 2 && !is_file)
             && known_profile
             && relative(1).is_some_and(|name| name.eq_ignore_ascii_case("Cache"))
         {
             Category::Cache
         } else if is_file
             && layout == BrowserLayout::ChromeStable
-            && self.prefix_depth + depth == 1
+            && relative_depth == 1
             && relative(0).is_some_and(|name| name.eq_ignore_ascii_case("chrome_debug.log"))
         {
             Category::Logs
