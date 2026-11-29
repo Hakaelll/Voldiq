@@ -5,6 +5,7 @@
   import { onDestroy, untrack, tick } from 'svelte';
   import { isTauri } from '@tauri-apps/api/core';
   import { bytes, date, type CleanupRulePage } from '../lib/types';
+  import FileInspection from './FileInspection.svelte';
   import Icon from './Icon.svelte';
   import ReviewPriorityDetails from './ReviewPriorityDetails.svelte';
   import ReviewPriorityMeter from './ReviewPriorityMeter.svelte';
@@ -361,6 +362,16 @@
                           priority={item.priority}
                           assessedAt={page.assessed_at}
                         />
+                        {#if manageable && pageOwner !== null && pageOwner === getIndexContext()}
+                          {#key `${pageOwner}:${item.id}`}
+                            <FileInspection
+                              indexId={pageOwner}
+                              id={item.id}
+                              paused={busy || scanning}
+                              fileUseOnly
+                            />
+                          {/key}
+                        {/if}
                       </td>
                     </tr>
                   {/if}

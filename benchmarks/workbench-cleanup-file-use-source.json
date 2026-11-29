@@ -1,0 +1,121 @@
+{
+  "checkedUtc": "2026-11-29T19:53:53.9283475Z",
+  "startedUtc": "2026-11-29T19:48:39.7720347Z",
+  "checkoutCommit": "02f03cb650356bf846b332e700cf3bd1d911f62c",
+  "rustProfile": "release",
+  "cargoOffline": true,
+  "nativeFeature": "voldiq/production",
+  "verificationScriptSha256": "A6BD1001EF7909A25DB87843F74BDF1AB7A24428999F2A0BFBE4B12CC5C37025",
+  "scope": "Source checks, automated behavior tests and frontend build. Native UI, performance targets and installer acceptance are separate.",
+  "checks": [
+    {
+      "name": "Rust formatting",
+      "exitCode": 0,
+      "elapsedSeconds": 2.93
+    },
+    {
+      "name": "Frontend types and accessibility diagnostics",
+      "exitCode": 0,
+      "elapsedSeconds": 9.844
+    },
+    {
+      "name": "Frontend behavior tests",
+      "exitCode": 0,
+      "elapsedSeconds": 1.475
+    },
+    {
+      "name": "Production frontend build",
+      "exitCode": 0,
+      "elapsedSeconds": 9.237
+    },
+    {
+      "name": "Workspace Rust tests",
+      "exitCode": 0,
+      "elapsedSeconds": 276.376
+    },
+    {
+      "name": "Strict workspace Clippy",
+      "exitCode": 0,
+      "elapsedSeconds": 14.268
+    }
+  ],
+  "sourceInputs": [
+    {
+      "path": "frontend/components/FileInspection.svelte",
+      "sha256": "7550D3F14E93D0B391CD2F5103ED5815F7FDD1BFB71CA572D7A06F04395CB951"
+    },
+    {
+      "path": "frontend/components/CleanupRules.svelte",
+      "sha256": "96AF37F3585A34FC2E7A0F835B260E34AE47DF56CA337E6FABBB1EBC58A89DA9"
+    },
+    {
+      "path": "frontend/components/CustomCleanupRules.svelte",
+      "sha256": "9CBBB5619E51FF118AEBC4488673F884AC884B830592ACE2EE8CE96E01CE1626"
+    },
+    {
+      "path": "docs/WORKBENCH-COVERAGE.md",
+      "sha256": "960F066012E4D0B6E349918619990AFAA9AF5BE982476A4587CA079452A6626C"
+    },
+    {
+      "path": "docs/WORKBENCH-STATUS.md",
+      "sha256": "3AB016EC5D0BD85BDE3B60E0D63A08A8DC015AD5FB353678AEF8B67099300DF7"
+    },
+    {
+      "path": "DESIGN.md",
+      "sha256": "BB1AA32511AAB00052538EAAF6308F55DC883A595F5618D80877ABDD0FE36B06"
+    }
+  ],
+  "isolatedEvidence": {
+    "inputs": [
+      {
+        "path": "frontend/components/FileInspection.svelte",
+        "draft": "FileInspection.svelte",
+        "baseline": "D938508E53EEC3EE907A6D48755A82FA8C3ADB6F150A1406894C2E329CE20A00",
+        "candidate": "7550D3F14E93D0B391CD2F5103ED5815F7FDD1BFB71CA572D7A06F04395CB951"
+      },
+      {
+        "path": "frontend/components/CleanupRules.svelte",
+        "draft": "CleanupRules.svelte",
+        "baseline": "F3B0072E7DF4E269AAEAA2751B6A2AC1D55CA091AB31E267066FEE56D843A75C",
+        "candidate": "96AF37F3585A34FC2E7A0F835B260E34AE47DF56CA337E6FABBB1EBC58A89DA9"
+      },
+      {
+        "path": "frontend/components/CustomCleanupRules.svelte",
+        "draft": "CustomCleanupRules.svelte",
+        "baseline": "D9260DFC9F0AAB4FEDEA586299B7E46EFF337C8EDF88D5693530C8764A323CA4",
+        "candidate": "9CBBB5619E51FF118AEBC4488673F884AC884B830592ACE2EE8CE96E01CE1626"
+      }
+    ],
+    "markup": {
+      "cases": [
+        "exposed in a current built-in result",
+        "hidden when result is collapsed",
+        "disabled during a scan",
+        "stale built-in owner",
+        "reported processes in a custom result",
+        "stale custom owner",
+        "empty use observation",
+        "incomplete use observation",
+        "original full file inspector"
+      ]
+    },
+    "web": {
+      "check": "passed",
+      "build": "passed",
+      "inputs": [
+        {
+          "path": "FileInspection.svelte",
+          "sha256": "7550D3F14E93D0B391CD2F5103ED5815F7FDD1BFB71CA572D7A06F04395CB951"
+        },
+        {
+          "path": "CleanupRules.svelte",
+          "sha256": "96AF37F3585A34FC2E7A0F835B260E34AE47DF56CA337E6FABBB1EBC58A89DA9"
+        },
+        {
+          "path": "CustomCleanupRules.svelte",
+          "sha256": "9CBBB5619E51FF118AEBC4488673F884AC884B830592ACE2EE8CE96E01CE1626"
+        }
+      ]
+    }
+  }
+}

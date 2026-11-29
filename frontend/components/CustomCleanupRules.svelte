@@ -1,6 +1,7 @@
 <script lang="ts">
   import { invoke, isTauri } from '@tauri-apps/api/core';
   import { onDestroy, tick, untrack } from 'svelte';
+  import { SvelteSet } from 'svelte/reactivity';
   import { applicationBytes as exactBytes } from '../lib/applications';
   import type { TraySource } from '../lib/cleanup-tray';
   import type {
@@ -13,6 +14,7 @@
   import { customCleanupRuleQueries } from '../lib/queries';
   import type { ReviewWeights } from '../lib/review-priority';
   import { date, type NodeId } from '../lib/types';
+  import FileInspection from './FileInspection.svelte';
   import ReviewPriorityDetails from './ReviewPriorityDetails.svelte';
   import ReviewPriorityMeter from './ReviewPriorityMeter.svelte';
 
@@ -57,6 +59,7 @@
   let pageProblem = $state('');
   let pageRetry = $state(0);
   let picked = $state.raw<ReadonlySet<NodeId>>(new Set());
+  const openPriority = new SvelteSet<NodeId>();
   let draft = $state({ ...initialDraft });
   let form = $state<
     | { kind: 'create'; index: IndexId; scope: { id: NodeId; path: string } }
@@ -107,6 +110,7 @@
     pageProblem = '';
     pageOwner = null;
     picked = new Set();
+    untrack(() => openPriority.clear());
     if (!owner || !reference || !enabled || !durable || !isTauri()) {
       pageBusy = false;
       return;
@@ -430,8 +434,8 @@
               {/if}
               {#if page.items.length}
                 <p class="rule-note">
-                  Candidates need review. Current use, regeneration and recoverable space require
-                  separate evidence.
+                  Open a file's review priority to check reported use. Regeneration and recoverable
+                  space require separate evidence.
                 </p>
                 <ul class="matches">
                   {#each page.items as item (item.id)}
@@ -465,7 +469,13 @@
                           >
                         </div>
                       </div>
-                      <details>
+                      <details
+                        ontoggle={(event) => {
+                          if (!event.currentTarget.isConnected) return;
+                          if (event.currentTarget.open) openPriority.add(item.id);
+                          else openPriority.delete(item.id);
+                        }}
+                      >
                         <summary>
                           <span>Review priority</span>
                           <ReviewPriorityMeter priority={item.priority} />
@@ -474,6 +484,16 @@
                           priority={item.priority}
                           assessedAt={page.assessed_at}
                         />
+                        {#if openPriority.has(item.id) && enabled && pageOwner !== null && pageOwner === indexId}
+                          {#key `${pageOwner}:${item.id}`}
+                            <FileInspection
+                              indexId={pageOwner}
+                              id={item.id}
+                              paused={pageBusy || mutation}
+                              fileUseOnly
+                            />
+                          {/key}
+                        {/if}
                       </details>
                     </li>
                   {/each}

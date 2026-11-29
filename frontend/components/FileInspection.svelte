@@ -14,8 +14,15 @@
     indexId,
     id,
     paused,
-    videoEligible,
-  }: { indexId: IndexId; id: NodeId; paused: boolean; videoEligible: boolean } = $props();
+    videoEligible = false,
+    fileUseOnly = false,
+  }: {
+    indexId: IndexId;
+    id: NodeId;
+    paused: boolean;
+    videoEligible?: boolean;
+    fileUseOnly?: boolean;
+  } = $props();
   let preview = $state<FileInspection | null>(null);
   let source = $state<FileInspection | null>(null);
   let url = $state<string | null>(null);
@@ -53,7 +60,7 @@
   }
 
   async function inspect(inspection: InspectionRequest): Promise<void> {
-    if (paused || loading) return;
+    if (paused || loading || (fileUseOnly && inspection !== 'file_use')) return;
     const owner = ++generation;
     loading = inspection;
     problem = '';
@@ -92,23 +99,20 @@
   onDestroy(stop);
 </script>
 
-<details
-  ontoggle={(event) => {
-    if (!event.currentTarget.open) stop();
-  }}
->
-  <summary>Inspect file</summary>
+{#snippet inspectionControls()}
   <div class="inspection-actions">
-    <button
-      class="quiet-action"
-      disabled={paused || loading !== null}
-      onclick={() => inspect('preview')}>Read preview</button
-    >
-    <button
-      class="quiet-action"
-      disabled={paused || loading !== null}
-      onclick={() => inspect('download_source')}>Check download source</button
-    >
+    {#if !fileUseOnly}
+      <button
+        class="quiet-action"
+        disabled={paused || loading !== null}
+        onclick={() => inspect('preview')}>Read preview</button
+      >
+      <button
+        class="quiet-action"
+        disabled={paused || loading !== null}
+        onclick={() => inspect('download_source')}>Check download source</button
+      >
+    {/if}
     <button
       bind:this={checkFileUse}
       class="quiet-action"
@@ -144,6 +148,9 @@
   {:else if fileUse}
     <p role="status">File use check incomplete. {unavailable[fileUse.kind]}</p>
   {/if}
+{/snippet}
+
+{#snippet filePreviews()}
   {#if source?.kind === 'download_source'}
     <div class="download-source">
       <p>Recorded domain <strong>{source.domain}</strong></p>
@@ -236,7 +243,23 @@
   {#if videoEligible}
     <VideoCompression {indexId} {id} {paused} />
   {/if}
-</details>
+{/snippet}
+
+{#if fileUseOnly}
+  <section class="cleanup-file-use" aria-label="File use">
+    {@render inspectionControls()}
+  </section>
+{:else}
+  <details
+    ontoggle={(event) => {
+      if (!event.currentTarget.open) stop();
+    }}
+  >
+    <summary>Inspect file</summary>
+    {@render inspectionControls()}
+    {@render filePreviews()}
+  </details>
+{/if}
 
 <style>
   .file-use-processes {
@@ -259,6 +282,10 @@
     flex-wrap: wrap;
     gap: 4px;
     margin-top: 8px;
+  }
+  .cleanup-file-use {
+    border-top: 1px solid var(--border);
+    margin-top: 10px;
   }
   .inspection-actions button {
     padding-inline: 6px;

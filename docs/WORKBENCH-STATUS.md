@@ -4,6 +4,12 @@
 
 The portable preview reached ready with its own sample captures, a Windows handle and no default TCP listener. It embeds the optional History, Developer Storage, Transfers and Cloud Accounts chunks. The NSIS installer contains the Microsoft WebView2 bootstrapper. It measures 12206600 bytes. Post-package cleanup removed 3106658143 logical bytes from the release cache. The executable, CLI, installer and running preview were checked after cleanup. Installed behavior and populated native interaction remain open. [Build, startup and distribution evidence](../benchmarks/workbench-combined-windows-preview.json)
 
+## File use in candidate review
+
+Open a candidate's review priority to check reported file use. Built-in rules, supported application-cache rules and custom rules use the file inspector's Windows check. The result belongs to the current analysis and the expanded file. Closing the details discards an in-flight response. Empty, incomplete and cancelled checks keep their meanings. An observation leaves selection, scores and the separate approval flow intact.
+
+Nine static markup cases cover current, collapsed, stale and busy results, process names, an empty observation, a sharing conflict and the original inspector controls. The native Restart Manager fixture established the check's behavior with an owned process and disposable files. Populated native interaction and scaling remain open. [Source checks](../benchmarks/workbench-cleanup-file-use-source.json) · [Native file-use fixture](../benchmarks/workbench-file-use-source-20261108.json)
+
 ## MCP catalogue verification
 
 The reference includes transfer and restore proposals, cleanup candidates and empty-folder verification. The existing Windows SDK fixture compares the complete advertised list with the tool table. All 37 registered routes match the documentation. The local Codex example forwards a credential by its environment-variable name. The documentation and local CLI syntax were checked on 2026-11-29. The user configuration and credentials were left untouched. [Source verification](../benchmarks/workbench-mcp-catalogue-source.json) · [Codex configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference)
