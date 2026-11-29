@@ -1,5 +1,9 @@
 # Storage workbench status
 
+## Windows preview for Skyline and Overview
+
+Source `6c2db39` passed all six project checks and eight behavior tests in the Windows session. Its portable preview reached ready with 13 generated files in a saved capture and zero default TCP listeners. The verified x64 installer contains the Microsoft WebView2 bootstrapper and measures 12218372 bytes. Cleanup removed 3104848026 logical bytes from the inactive release cache. The preview remained open after cleanup. Populated visual review, keyboard interaction and Windows scaling remain manual.
+
 ## Overview chart placement
 
 File types and the map now form a continuous column beside the drive readings and largest items. The columns stack when the window narrows. Six Svelte-rendered cases compared the old and new markup and verified the grouping, current and saved coverage, ranked paths and empty ranking. Native CSS layout, keyboard interaction and Windows scaling remain open. [DaisyDisk map and list](https://daisydiskapp.com/guide/4/en/UnderstandingSunburst) · [QDirStat treemap](https://github.com/shundhammer/qdirstat/blob/master/doc/Treemap.md)
