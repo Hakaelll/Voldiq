@@ -6,6 +6,12 @@ Two verified release executables ran five alternating pairs at 1,024 and 8,192 s
 
 For 8,192 files the scan-and-save medians were 2,041 ms and 1,832 ms. The corresponding ranges were 1,642–4,288 ms and 1,415–2,009 ms. All measured command ranges overlap. The run establishes a synthetic headless baseline. Sustained memory and CPU, native GUI interactions, raw-device pause and an authorized real workload still require separate measurements. [Raw samples and summaries](../benchmarks/headless-cli-paired-workloads-20261129.json)
 
+## Firefox disk-cache attribution
+
+Applications binds the registered installation and the documented default local profile root independently by Windows directory identity. The immediate disk-cache folder cache2 contributes to HTTP cache. Other local profile bytes with no supported category are shown as Unknown. Cache review still requires a supported cleanup recipe. Custom profiles and roaming Firefox profile data remain outside this recipe.
+
+The selected application's bar shows its exclusive logical bytes by category. Exact byte counts, path counts and shared claims remain in the rows. The detail panel identifies missing measurements and explains when cache review is unavailable. The owned native fixture verified live and saved counts, a cache lookalike, a file named cache2 and an invalid registration claim. Twelve static markup cases include a 70/30 application split and the absence of a Firefox review action. Native rendering, keyboard interaction and Windows scaling remain manual. [Source verification](../benchmarks/workbench-firefox-attribution-source.json)
+
 ## npm, pnpm and Yarn install evidence
 
 Developer Storage distinguishes these three indexed node_modules layouts. A project or workspace marker establishes the recorded association. An old install marker needs a sibling lockfile for the same manager and complete parent coverage before a possible-remnant classification. Conflicting install markers give Unknown. A protected directory or changed native identity prevents a remnant classification.

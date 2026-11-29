@@ -1,0 +1,79 @@
+{
+  "checkedUtc": "2026-11-29T16:09:58.1458044Z",
+  "startedUtc": "2026-11-29T15:58:20.4270679Z",
+  "checkoutCommit": "f4334b92946666a36293b40b6951f5e99fffd902",
+  "rustProfile": "release",
+  "cargoOffline": true,
+  "nativeFeature": "voldiq/production",
+  "verificationScriptSha256": "A6BD1001EF7909A25DB87843F74BDF1AB7A24428999F2A0BFBE4B12CC5C37025",
+  "scope": "Source checks, automated behavior tests and frontend build. Native UI, performance targets and installer acceptance are separate.",
+  "checks": [
+    {
+      "name": "Rust formatting",
+      "exitCode": 0,
+      "elapsedSeconds": 1.495
+    },
+    {
+      "name": "Frontend types and accessibility diagnostics",
+      "exitCode": 0,
+      "elapsedSeconds": 9.385
+    },
+    {
+      "name": "Frontend behavior tests",
+      "exitCode": 0,
+      "elapsedSeconds": 0.817
+    },
+    {
+      "name": "Production frontend build",
+      "exitCode": 0,
+      "elapsedSeconds": 7.233
+    },
+    {
+      "name": "Workspace Rust tests",
+      "exitCode": 0,
+      "elapsedSeconds": 649.612
+    },
+    {
+      "name": "Strict workspace Clippy",
+      "exitCode": 0,
+      "elapsedSeconds": 29.133
+    }
+  ],
+  "sourceInputs": [
+    {
+      "path": "crates/voldiq-core/src/applications/locations.rs",
+      "sha256": "D714CD15CD79A638F7E7CD054AA3B94C9B10417A93A3274C853CCEA6FBA574D1"
+    },
+    {
+      "path": "crates/voldiq-core/src/applications.rs",
+      "sha256": "C0B82AFCDF14046774FE6B75D58A8D6E9AEF95F5BADDACF3C93369BE92820732"
+    },
+    {
+      "path": "frontend/components/Applications.svelte",
+      "sha256": "735180264114F65AC5DEF1CEB17CCC624958A9DFE7FFC7D6E3E867A2E2B1198F"
+    },
+    {
+      "path": "crates/voldiq-core/tests/snapshots.rs",
+      "sha256": "7F3425D072E11CB2FAB79409DE46D16943C9F6C2B38ECC936FC9012DAB524740"
+    },
+    {
+      "path": "crates/voldiq-core/tests/snapshots/firefox_fixture.rs",
+      "sha256": "195DEF6227686811C151ACACCF4598462342FD9D137F7F58CDFCC666DD54414E"
+    },
+    {
+      "path": "DESIGN.md",
+      "sha256": "13B67080A3BBF33F5C1DA9D00FA743B00ED1B78F5F2DA22CD7C0E65CFC88F779"
+    },
+    {
+      "path": "docs/WORKBENCH-COVERAGE.md",
+      "sha256": "F7477C6B5ED9B3FCE7AA81960C867016B2A87E7B92284ED036EEEB80E1BFE683"
+    },
+    {
+      "path": "docs/WORKBENCH-STATUS.md",
+      "sha256": "01BF0B35F9734D414F4C01FF650D3B5100846CE703EBD6EC9BE7B4D865ACD77B"
+    }
+  ],
+  "retainedBehaviorTests": 9,
+  "buildRecovery": "The first gate found an out-of-date core rlib after a Windows file copy preserved older draft timestamps. The corrected gate rewrote the same verified source bytes with fresh timestamps before rebuilding.",
+  "fixture": "Temporary files verify exact Firefox installation, cache and unknown bytes in live and saved analyses. Static markup covers 12 application states."
+}

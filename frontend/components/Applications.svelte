@@ -91,17 +91,17 @@
     notation: 'scientific',
     maximumFractionDigits: 1,
   });
-  const percent = (value: string) =>
-    page && BigInt(page.total.logical_bytes) > 0n
-      ? Number((BigInt(value) * 10000n) / BigInt(page.total.logical_bytes)) / 100
-      : 0;
+  const percent = (value: string, total: string) => {
+    const bytes = BigInt(total);
+    return bytes > 0n ? Number((BigInt(value) * 10000n) / bytes) / 100 : 0;
+  };
   const categories: ApplicationCategory[] = ['installation', 'data', 'cache', 'logs', 'unknown'];
   const categoryStyle = {
     installation: { label: 'Installation', paint: RANKED_PAINTS[0] },
     data: { label: 'Profile data', paint: RANKED_PAINTS[4] },
     cache: { label: 'HTTP cache', paint: RANKED_PAINTS[2] },
     logs: { label: 'Logs', paint: RANKED_PAINTS[5] },
-    unknown: { label: 'Unknown / ambiguous', paint: RANKED_PAINTS[7] },
+    unknown: { label: 'Unknown', paint: RANKED_PAINTS[7] },
   } satisfies Record<ApplicationCategory, { label: string; paint: { fill: string; ink: string } }>;
   $effect(() => {
     void context;
@@ -383,6 +383,10 @@
       <section class="application-inspector" aria-labelledby="application-selection">
         {#if selected}
           {@const selectedApplication = selected.id}
+          {@const reviewSupported = canReviewApplicationCache(selected)}
+          {@const measuredCache = selected.breakdown.some(
+            (part) => part.category === 'cache' && (part.exclusive.files > 0 || part.overlapping.files > 0),
+          )}
           <h3 id="application-selection" bind:this={selectionHeading} tabindex="-1">
             {selected.name}
           </h3>
@@ -409,6 +413,16 @@
             </p>
           {/if}
           {#if !rowSelected}<p>Outside the current list page.</p>{/if}
+          {#if selected.exclusive.logical_bytes !== '0'}
+            <span class="application-track application-selection-track" aria-hidden="true">
+              {#each selected.breakdown as part (part.category)}
+                <span
+                  style:width={percent(part.exclusive.logical_bytes, selected.exclusive.logical_bytes) + '%'}
+                  style:background={categoryStyle[part.category].paint.fill}
+                ></span>
+              {/each}
+            </span>
+          {/if}
           <dl class="application-breakdown">
             {#each categories as category}
               {@const measure = selected.breakdown.find((part) => part.category === category)}
@@ -428,7 +442,7 @@
                         · {applicationBytes(measure.overlapping.logical_bytes)} shared{/if}</small
                     >
                   {:else}
-                    <span>Not classified</span>
+                    <span>No measurement</span>
                   {/if}
                 </dd>
               </div>
@@ -438,7 +452,7 @@
             Location evidence · {selected.confidence === 'supplied'
               ? 'supplied metadata'
               : selected.confidence === 'ambiguous'
-                ? 'conflicting locations'
+                ? 'uncertain classification'
                 : 'contextual'} · {page.attribution === 'captured'
               ? 'saved with snapshot'
               : page.attribution === 'indexed'
@@ -449,7 +463,7 @@
             <button class="quiet-action" onclick={() => explore(selectedApplication)}
               >View files</button
             >
-            {#if canReviewApplicationCache(selected)}
+            {#if reviewSupported}
               <button
                 class="quiet-action"
                 disabled={!canManageCache}
@@ -458,8 +472,12 @@
               >
             {/if}
           </div>
-          {#if canManageCache && canReviewApplicationCache(selected)}
+          {#if canManageCache && reviewSupported}
             <p>Cache review keeps this folder scope and uses its own file criteria.</p>
+          {:else if measuredCache}
+            <p>{page.attribution === 'captured'
+                ? 'Cache sizes were recorded with this snapshot.'
+                : 'A cache review is unavailable for this application in the current analysis.'}</p>
           {/if}
         {:else}
           <h3 id="application-selection">Application details</h3>
@@ -511,7 +529,7 @@
             ><span>{app.exclusive.files.toLocaleString()} exclusive paths</span>
             <span class="application-track" aria-hidden="true"
               >{#each app.breakdown as part (part.category)}<span
-                  style:width={`${percent(part.exclusive.logical_bytes)}%`}
+                  style:width={`${percent(part.exclusive.logical_bytes, page.total.logical_bytes)}%`}
                   style:background={categoryStyle[part.category].paint.fill}
                 ></span>{/each}</span
             >
@@ -559,9 +577,9 @@
       <p>
         Categories describe indexed locations, not verified file contents. Profile data includes
         unclassified profile content. The supported default Chrome and Edge layouts include HTTP
-        cache. Chrome's documented debug log is a separate category. Missing categories are
-        unavailable; Unknown marks conflicting location claims. Bars show the exclusive share of all
-        matching bytes and share category colors with the breakdown.
+        cache. Firefox includes the disk cache in its default local profiles. Chrome's documented debug log is a separate category. Missing categories are
+        unavailable. Unknown includes unclassified profile content and conflicting location claims. List bars show the exclusive share of all
+        matching bytes. The detail bar shows the selected application's exclusive bytes by category.
       </p>
       <p>
         Index measurement: {date(page.indexed_at)}. {page.attribution === 'captured'
@@ -824,6 +842,10 @@
     background: var(--paper);
     border-radius: 2px;
     overflow: hidden;
+  }
+  .application-selection-track {
+    height: 6px;
+    margin-top: 12px;
   }
   .application-track > span {
     height: 100%;

@@ -536,7 +536,11 @@ fn aggregate(
             let mut roots: Vec<_> = app
                 .locations
                 .iter()
-                .filter(|location| location.profile.is_some())
+                .filter(|location| {
+                    location
+                        .profile
+                        .is_some_and(BrowserLayout::has_cache_review)
+                })
                 .map(|location| location.root.0)
                 .collect();
             roots.sort_unstable();

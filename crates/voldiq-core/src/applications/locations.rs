@@ -25,6 +25,7 @@ pub struct CategoryMeasurement {
 pub enum BrowserLayout {
     ChromeStable,
     EdgeStable,
+    FirefoxLocal,
 }
 
 #[derive(Clone, Debug)]
@@ -48,9 +49,18 @@ impl BrowserLayout {
             && publisher.eq_ignore_ascii_case("Microsoft Corporation")
         {
             Some(Self::EdgeStable)
+        } else if publisher.eq_ignore_ascii_case("Mozilla")
+            && record.install_location.is_some()
+            && firefox_installer_label(&record.name)
+        {
+            Some(Self::FirefoxLocal)
         } else {
             None
         }
+    }
+
+    pub(super) fn has_cache_review(self) -> bool {
+        matches!(self, Self::ChromeStable | Self::EdgeStable)
     }
 
     #[cfg(windows)]
@@ -58,8 +68,31 @@ impl BrowserLayout {
         match self {
             Self::ChromeStable => local.join("Google/Chrome/User Data"),
             Self::EdgeStable => local.join("Microsoft/Edge/User Data"),
+            Self::FirefoxLocal => local.join("Mozilla/Firefox/Profiles"),
         }
     }
+}
+
+fn firefox_installer_label(name: &str) -> bool {
+    let Some((product, platform)) = name.split_once(" (") else {
+        return false;
+    };
+    if !["Mozilla Firefox", "Mozilla Firefox ESR"]
+        .iter()
+        .any(|expected| product.eq_ignore_ascii_case(expected))
+    {
+        return false;
+    }
+    let Some((arch, locale)) = platform.strip_suffix(')').and_then(|s| s.split_once(' ')) else {
+        return false;
+    };
+    ["x86", "x64", "aarch64", "arm64"]
+        .iter()
+        .any(|expected| arch.eq_ignore_ascii_case(expected))
+        && (2..=24).contains(&locale.len())
+        && locale
+            .bytes()
+            .all(|byte| byte.is_ascii_alphanumeric() || byte == b'-')
 }
 
 #[derive(Clone, Serialize, Deserialize)]
@@ -128,6 +161,17 @@ impl Location {
                 trail.get(slot - self.prefix_depth).copied().flatten()
             }
         };
+        if layout == BrowserLayout::FirefoxLocal {
+            let relative_depth = self.prefix_depth + depth;
+            return if (relative_depth > 2 || relative_depth == 2 && !is_file)
+                && relative(0).is_some()
+                && relative(1).is_some_and(|name| name.eq_ignore_ascii_case("cache2"))
+            {
+                Category::Cache
+            } else {
+                Category::Unknown
+            };
+        }
         let profile = relative(0);
         let known_profile = profile.is_some_and(|name| {
             name.eq_ignore_ascii_case("Default")

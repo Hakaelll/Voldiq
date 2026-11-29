@@ -27,9 +27,15 @@ fn capture(path: &Path) -> Index {
 #[path = "snapshots/package_layout_fixture.rs"]
 mod package_layout_fixture;
 
+#[cfg(windows)]
+#[path = "snapshots/firefox_fixture.rs"]
+mod firefox_fixture;
+
 #[test]
 fn history_survives_restart_and_compares_actual_directory_changes() {
     package_layout_fixture::classify_install_markers_with_scoped_package_evidence();
+    #[cfg(windows)]
+    firefox_fixture::account_for_default_firefox_disk_cache();
     capture_tier_fixture::verify();
     git_fixture::compare_indexed_git_storage();
     let fixture = tempfile::tempdir().unwrap();
