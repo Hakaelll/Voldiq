@@ -30,6 +30,10 @@ Start Live appears in Overview, Explorer and Large files when a live index is av
 
 Seven static markup cases verify idle, starting, watching, stopping and error presentations. The shared lifecycle and ownership tests remain in the source gate. Native interaction and keyboard focus still require acceptance. [Source verification](../benchmarks/workbench-contextual-live-controls-source.json)
 
+## Windows diagnostics and chart preview
+
+The portable preview includes the Windows recovery guide, file type shares, treemap row optimization, contextual Live controls and Recycle Bin context. It reached ready with its own sample captures, a Windows handle and no default TCP listener. It embeds the optional History, Developer Storage, Transfers and Cloud Accounts chunks. The NSIS installer contains the Microsoft WebView2 bootstrapper. It measures 12204590 bytes. Post-package cleanup removed 3107514903 logical bytes from the release cache. The executable, CLI, installer and running preview were checked after cleanup. Installed behavior and populated native interaction remain open. [Build, startup and distribution evidence](../benchmarks/workbench-diagnostics-windows-preview.json)
+
 ## Recycle Bin context for space measurements
 
 The desktop space report can display the current Windows Recycle Bin counters for the analyzed folder's containing local drive. The drive must match the captured root's native volume and pass the identity check before and after the query. Unavailable counters stay explicit. The report keeps the drive and its independent observation time visible. The signed difference uses only volume-used bytes and known indexed allocation. Scoped CLI and MCP reports omit the Recycle Bin context.
