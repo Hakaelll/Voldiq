@@ -1,0 +1,71 @@
+{
+  "checkedUtc": "2026-11-29T17:49:31.6468775Z",
+  "startedUtc": "2026-11-29T17:27:07.553558Z",
+  "checkoutCommit": "d821e5a9b9563ab28d863c6c1517bd6234625d1e",
+  "rustProfile": "release",
+  "cargoOffline": true,
+  "nativeFeature": "voldiq/production",
+  "verificationScriptSha256": "A6BD1001EF7909A25DB87843F74BDF1AB7A24428999F2A0BFBE4B12CC5C37025",
+  "scope": "Source checks, automated behavior tests and frontend build. Native UI, performance targets and installer acceptance are separate.",
+  "checks": [
+    {
+      "name": "Rust formatting",
+      "exitCode": 0,
+      "elapsedSeconds": 1.921
+    },
+    {
+      "name": "Frontend types and accessibility diagnostics",
+      "exitCode": 0,
+      "elapsedSeconds": 15.626
+    },
+    {
+      "name": "Frontend behavior tests",
+      "exitCode": 0,
+      "elapsedSeconds": 0.899
+    },
+    {
+      "name": "Production frontend build",
+      "exitCode": 0,
+      "elapsedSeconds": 8.763
+    },
+    {
+      "name": "Workspace Rust tests",
+      "exitCode": 0,
+      "elapsedSeconds": 1188.274
+    },
+    {
+      "name": "Strict workspace Clippy",
+      "exitCode": 0,
+      "elapsedSeconds": 128.564
+    }
+  ],
+  "sourceInputs": [
+    {
+      "path": "frontend/components/RecoveryCopies.svelte",
+      "sha256": "8A64B69DC853825A1601335569963C448BE10BE08E674DA0FA7E36755876A7C4"
+    },
+    {
+      "path": "docs/WORKBENCH-STATUS.md",
+      "sha256": "5A19FB6C7199F7DABE22A4CFB8410A2EFF6A13B63900601F1B4175CE59F5C213"
+    },
+    {
+      "path": "docs/WORKBENCH-COVERAGE.md",
+      "sha256": "135008B0BD97D86166D55D2DF0FD3F9D8A2386CF5DF97867D192018DC27876D5"
+    },
+    {
+      "path": "DESIGN.md",
+      "sha256": "200B8B188CFB6F83C9A0F90D1CCDB931B92ECD93DBA476550C8138E967D0F060"
+    }
+  ],
+  "isolatedView": {
+    "path": "frontend/components/RecoveryCopies.svelte",
+    "baseline": "266E5E6C5EAFDF4D35C92EEDCD882F1AA68C0A5B6CEFEEF514DB60A01373E319",
+    "candidate": "8A64B69DC853825A1601335569963C448BE10BE08E674DA0FA7E36755876A7C4",
+    "removedIsolatedFixtureBytes": 6844816.0,
+    "staticMarkupCases": 6,
+    "svelteErrors": 0,
+    "svelteWarnings": 0,
+    "productionBuild": true,
+    "checkedUtc": "2026-11-29T16:52:34.3869132Z"
+  }
+}

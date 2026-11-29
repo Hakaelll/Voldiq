@@ -12,6 +12,12 @@ The directory list shows Largest first and Name as visible text controls. The se
 
 The Windows checks exercised the five named Cargo locations under an owned Cargo home, parent and child junctions and absent roots. An owned indexed tree and reopened captures verified byte totals, nested scope and interpretation of older aggregate records. Local link counts, current use and recoverable bytes are separate measurements. Four static markup cases checked both order states, disabled controls and the zero-size legend. Native Developer Storage interaction and scaling remain unverified. [Verification record](../benchmarks/workbench-shared-build-stores-source.json)
 
+## Guided Windows file recovery
+
+Recovery copies gives the Windows Previous Versions procedure after a completed or failed query. Open a previous version, confirm that it contains the file and choose Restore to with a separate destination. Windows can show File History versions independently of the VSS records Voldiq sees. The panel delegates restoration to Windows. Elevated provider access, a populated restore and native interaction remain open. [Microsoft File History instructions](https://support.microsoft.com/es-es/windows/experience/backup-recovery/backup-and-restore-with-file-history)
+
+Six static markup cases exercised loading, failure, access denied, no records, incomplete records and the collapsed panel. [Source verification](../benchmarks/workbench-recovery-guide-source.json)
+
 ## Portable Windows startup and idle resources
 
 Five alternating pairs used production Windows images, a fresh copy of the same three-capture database on every launch and one warm-up per image. The application trace gave a first-page-finished median of 3128 ms (range 2776–3490) and 3555 ms (range 2959–4292). The first-page timing ranges overlap. The trace can record process-ready before the first WebView page completes.

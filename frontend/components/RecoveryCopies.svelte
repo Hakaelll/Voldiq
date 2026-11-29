@@ -154,11 +154,28 @@
             <p role="status">No completed VSS records were returned for this volume.</p>
           {:else}<p>No copy records were returned before this incomplete query stopped.</p>{/if}
         {/if}
-        <p class="recovery-guidance">
-          Copies can disappear. Their presence does not establish that a particular file can be
-          recovered. Use Windows Previous Versions or your backup application's recovery controls to
-          check the files and choose a separate destination.
-        </p>
+      {/if}
+      {#if report || model.kind === 'failed'}
+        <div class="recovery-guidance">
+          <h3>Recover a file with Windows</h3>
+          <ol>
+            <li>
+              In File Explorer, right-click the folder that held the file and choose
+              <strong>Restore previous versions</strong>.
+            </li>
+            <li>
+              Open an available version and check that it contains the file you need.
+            </li>
+            <li>
+              Choose <strong>Restore to</strong> and select a separate destination to preserve the
+              current version.
+            </li>
+          </ol>
+          <p>
+            Windows may show versions from File History or another backup. The records above describe
+            VSS copies for the volume. A listed copy may disappear or omit the file you need.
+          </p>
+        </div>
       {/if}
     </div>{/if}
 </section>
@@ -228,7 +245,22 @@
     margin-top: 6px;
   }
   .recovery-guidance {
-    padding-top: 12px;
+    margin-top: 16px;
     border-top: 1px solid var(--border);
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .recovery-guidance h3 {
+    margin: 0 0 8px;
+    color: var(--text);
+    font-size: 14px;
+  }
+  .recovery-guidance ol {
+    margin: 0 0 12px;
+    padding-inline-start: 18px;
+    line-height: 1.5;
+  }
+  .recovery-guidance li + li {
+    margin-top: 5px;
   }
 </style>
