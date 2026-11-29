@@ -61,6 +61,25 @@ impl Store {
         options: &crate::ScanOptions,
         cancel: &AtomicBool,
     ) -> Result<Option<Index>> {
+        let Some(index) = self.latest_ntfs_baseline(root, options, cancel)? else {
+            return Ok(None);
+        };
+        let limit = options
+            .max_entries
+            .unwrap_or(5_000_000)
+            .clamp(1, u32::MAX as usize);
+        let mut updated = crate::ntfs::refresh(&index, limit, cancel, options.profile)?;
+        updated.record_observation(cancel.load(Ordering::Relaxed));
+        Ok(Some(updated))
+    }
+
+    /// Load the durable checkpoint before the scan takes ownership of volume I/O.
+    pub fn latest_ntfs_baseline(
+        &self,
+        root: &Path,
+        options: &crate::ScanOptions,
+        cancel: &AtomicBool,
+    ) -> Result<Option<Index>> {
         if options.mode != crate::ScanMode::Auto {
             return Ok(None);
         }
@@ -95,9 +114,6 @@ impl Store {
             .max_entries
             .unwrap_or(5_000_000)
             .clamp(1, u32::MAX as usize);
-        let index = self.resume_candidate(id, cancel, limit)?;
-        let mut updated = crate::ntfs::refresh(&index, limit, cancel, options.profile)?;
-        updated.record_observation(cancel.load(Ordering::Relaxed));
-        Ok(Some(updated))
+        self.resume_candidate(id, cancel, limit).map(Some)
     }
 }

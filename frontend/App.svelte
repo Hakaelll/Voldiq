@@ -1142,7 +1142,6 @@
       if (navigationRefresh.finish(token) && ready) void refresh(scope);
     }
   }
-  let pauseEligible = $state(false);
   let pauseStatus = $state<ScanControlView>({ observed: null, activity: null, problem: null });
 
   async function start(path: string, source?: ScanSource): Promise<void> {
@@ -1160,7 +1159,6 @@
       details,
     };
     const owner = ++scanRequest;
-    pauseEligible = scanMode === 'directory';
     pauseStatus = { observed: null, activity: null, problem: null };
     scanId = null;
     trayGroups = [];
@@ -2114,13 +2112,12 @@
               >Last reported progress</span
             >{/if}{#if operation.errors > 0}<button class="quiet-action" onclick={inspectIssues}
               >{operation.errors} access issues</button
-            >{/if}{#if operation.phase === 'scanning'}{#if pauseEligible}<ScanPauseControl
+            >{/if}{#if operation.phase === 'scanning'}<ScanPauseControl
                 id={scanId}
-                supported={pauseEligible}
                 onstate={(state) => {
                   pauseStatus = state;
                 }}
-              />{/if}<button class="quiet-action" onclick={cancel} disabled={scanId === null}
+              /><button class="quiet-action" onclick={cancel} disabled={scanId === null}
               >Cancel scan</button
             >{/if}{#if operation.analyzed_at !== null}<time
               datetime={new Date(operation.analyzed_at * 1000).toISOString()}

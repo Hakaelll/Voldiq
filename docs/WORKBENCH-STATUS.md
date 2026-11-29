@@ -1,5 +1,11 @@
 # Storage workbench status
 
+## Scan pause across native and directory engines
+
+The desktop status row displays Pausing until the scan reaches a boundary with no read outstanding. Paused, Resume scan, Withdraw pause and Finishing keep their roles as the selected engine changes. A single controller covers full NTFS enumeration, incremental USN replay and fallback to directory enumeration. Data preparation before the controller starts and application attribution after it finishes remain outside the pause session.
+
+Cancelling a replay keeps the live index and its recorded attribution. A saved checkpoint is loaded under the history lock, then the lock is released before replay. An interrupted saved replay publishes no analysis. The retained owned-directory fixture checks both cases with a synthetic checkpoint stopped before the volume opens. Real volume reads, native controls, keyboard interaction and scaling remain pending. [Source verification](../benchmarks/workbench-ntfs-pause-source.json)
+
 ## Shared search filters for custom cleanup rules
 
 A custom rule can apply the same search expression as indexed search and scheduled cleanup. The expression narrows the existing extension, modification age and minimum logical size criteria inside the saved native folder. Result ranking and plan preparation use the same compiled filter. Invalid syntax, missing evidence required by the query and interrupted evaluation produce explicit errors.

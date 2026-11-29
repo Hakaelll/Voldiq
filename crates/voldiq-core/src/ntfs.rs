@@ -14,6 +14,8 @@ pub(crate) use indexing::try_scan;
 #[cfg(windows)]
 mod replay;
 #[cfg(windows)]
+pub(crate) use replay::refresh_controlled;
+#[cfg(windows)]
 pub use replay::{refresh, replay};
 
 #[derive(Debug)]

@@ -1,7 +1,7 @@
 use super::{ReadState, Record, VolumeReader};
 use crate::{
     Entry, Error, Kind, NodeId, Progress, Result, ScanPhase,
-    scanner::{SharedIndex, issue, modified},
+    scanner::{ScanControl, SharedIndex, issue, modified, scan_checkpoint},
     windows,
 };
 use std::{
@@ -23,6 +23,7 @@ pub(crate) fn try_scan(
     options: &crate::ScanOptions,
 ) -> Result<bool> {
     let profile = options.profile;
+    let control = options.control.as_deref();
     let root = shared
         .read()
         .map_err(|e| Error::Invalid(e.to_string()))?
@@ -32,6 +33,11 @@ pub(crate) fn try_scan(
         return Ok(false);
     }
     report(shared, ScanPhase::Scanning, start, progress)?;
+    if !scan_checkpoint(control, cancel)? {
+        mark_cancelled(shared)?;
+        report(shared, ScanPhase::Cancelled, start, progress)?;
+        return Ok(true);
+    }
     // Capability errors occur before any non-root ID is published.
     let prepared = (|| {
         let reader = VolumeReader::open(&root)?.with_profile(profile);
@@ -41,7 +47,7 @@ pub(crate) fn try_scan(
         {
             return Err(Error::Invalid("The approved scan volume changed.".into()));
         }
-        let records = reader.enumerate(limit, cancel)?;
+        let records = reader.enumerate_controlled(limit, cancel, control)?;
         Ok::<_, Error>((reader, records))
     })();
     let Ok((reader, records)) = prepared else {
@@ -51,16 +57,12 @@ pub(crate) fn try_scan(
         ReadState::Complete(checkpoint) => checkpoint,
         ReadState::Limited => return Ok(false),
         ReadState::Cancelled => {
-            shared
-                .write()
-                .map_err(|e| Error::Invalid(e.to_string()))?
-                .entries[0]
-                .incomplete = true;
+            mark_cancelled(shared)?;
             report(shared, ScanPhase::Cancelled, start, progress)?;
             return Ok(true);
         }
     };
-    if let Err(error) = populate(
+    if let Err(error) = populate_controlled(
         shared,
         records.items,
         |reference| {
@@ -71,6 +73,7 @@ pub(crate) fn try_scan(
         },
         limit,
         cancel,
+        control,
         &mut *progress,
     ) {
         if shared
@@ -86,7 +89,7 @@ pub(crate) fn try_scan(
         report(shared, ScanPhase::Failed, start, progress)?;
         return Ok(true);
     }
-    if !cancel.load(Ordering::Relaxed) {
+    if scan_checkpoint(control, cancel)? {
         let consistent = reader.journal().map(|journal| {
             journal.can_resume(reader.serial, checkpoint) && journal.next == checkpoint.next
         });
@@ -106,15 +109,20 @@ pub(crate) fn try_scan(
         }
     }
     let phase = if cancel.load(Ordering::Relaxed) {
-        let mut index = shared.write().map_err(|e| Error::Invalid(e.to_string()))?;
-        index.ntfs_checkpoint = None;
-        index.entries[0].incomplete = true;
+        mark_cancelled(shared)?;
         ScanPhase::Cancelled
     } else {
         ScanPhase::Complete
     };
     report(shared, phase, start, progress)?;
     Ok(true)
+}
+
+fn mark_cancelled(shared: &SharedIndex) -> Result<()> {
+    let mut index = shared.write().map_err(|e| Error::Invalid(e.to_string()))?;
+    index.ntfs_checkpoint = None;
+    index.entries[0].incomplete = true;
+    Ok(())
 }
 
 fn report(
@@ -143,11 +151,24 @@ fn report(
 pub fn populate(
     shared: &SharedIndex,
     records: Vec<Record>,
+    open: impl FnMut(u64) -> Result<File>,
+    limit: usize,
+    cancel: &AtomicBool,
+    progress: impl FnMut(Progress),
+) -> Result<()> {
+    populate_controlled(shared, records, open, limit, cancel, None, progress)
+}
+
+fn populate_controlled(
+    shared: &SharedIndex,
+    records: Vec<Record>,
     mut open: impl FnMut(u64) -> Result<File>,
     limit: usize,
     cancel: &AtomicBool,
+    control: Option<&ScanControl>,
     mut progress: impl FnMut(Progress),
 ) -> Result<()> {
+    let check = || scan_checkpoint(control, cancel);
     let start = Instant::now();
     let mut last_report = start;
     let (root, root_key, exclusions) = {
@@ -167,7 +188,10 @@ pub fn populate(
     };
     let mut children: HashMap<u64, Vec<&Record>> = HashMap::new();
     let mut seen = HashSet::new();
-    for record in &records {
+    for (at, record) in records.iter().enumerate() {
+        if at % 256 == 0 && !check()? {
+            break;
+        }
         if record.reference == root_key.1 {
             continue;
         }
@@ -201,8 +225,8 @@ pub fn populate(
             .iter()
             .filter(|record| record.attributes & 0x10 != 0)
         {
-            if cancel.load(Ordering::Relaxed) {
-                break;
+            if !check()? {
+                break 'directories;
             }
             if !visited.insert(record.reference) {
                 return Err(Error::Invalid("Cyclic NTFS hierarchy.".into()));
@@ -256,6 +280,9 @@ pub fn populate(
     }
     let mut pruning: Vec<_> = pruned.iter().copied().collect();
     while let Some(reference) = pruning.pop() {
+        if !check()? {
+            break;
+        }
         if let Some(descendants) = children.get(&reference) {
             for record in descendants {
                 if pruned.insert(record.reference) {
@@ -270,6 +297,9 @@ pub fn populate(
                 && !visited.contains(&record.reference)
                 && !pruned.contains(&record.reference)
         }) {
+            if !check()? {
+                break;
+            }
             record_error(
                 shared,
                 NodeId(0),
@@ -282,7 +312,7 @@ pub fn populate(
         .iter()
         .filter(|record| record.attributes & 0x10 == 0)
     {
-        if cancel.load(Ordering::Relaxed) {
+        if !check()? {
             break;
         }
         if shared
@@ -320,6 +350,9 @@ pub fn populate(
                 }
             };
             for path in aliases {
+                if !check()? {
+                    break;
+                }
                 if !path.starts_with(&root)
                     || exclusions.iter().any(|excluded| path.starts_with(excluded))
                     || !names.insert(path.clone())

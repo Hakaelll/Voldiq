@@ -1,11 +1,16 @@
 use super::{Checkpoint, ReadState, Records, VolumeReader, indexing::read_entry};
-use crate::{Entry, Error, Kind, NodeId, Result, index::Index, windows};
+use crate::{
+    Entry, Error, Kind, NodeId, Result,
+    index::Index,
+    scanner::{ScanControl, scan_checkpoint},
+    windows,
+};
 use std::{
     collections::{HashMap, HashSet, VecDeque},
     ffi::OsString,
     fs::File,
     path::PathBuf,
-    sync::atomic::{AtomicBool, Ordering},
+    sync::atomic::AtomicBool,
 };
 
 pub fn refresh(
@@ -14,7 +19,17 @@ pub fn refresh(
     cancel: &AtomicBool,
     profile: crate::ScanProfile,
 ) -> Result<Index> {
-    cancelled(cancel)?;
+    refresh_controlled(index, limit, cancel, profile, None)
+}
+
+pub(crate) fn refresh_controlled(
+    index: &Index,
+    limit: usize,
+    cancel: &AtomicBool,
+    profile: crate::ScanProfile,
+    control: Option<&ScanControl>,
+) -> Result<Index> {
+    cancelled(control, cancel)?;
     let checkpoint = index.ntfs_checkpoint.ok_or_else(resync)?;
     if index.root.parent().is_some()
         || windows::identity(&index.root)?.key != index.root_identity.ok_or_else(resync)?
@@ -22,8 +37,8 @@ pub fn refresh(
         return Err(resync());
     }
     let reader = VolumeReader::open(&index.root)?.with_profile(profile);
-    let changes = reader.changes(checkpoint, limit, cancel)?;
-    replay(
+    let changes = reader.changes_controlled(checkpoint, limit, cancel, control)?;
+    replay_controlled(
         index,
         changes,
         |reference| {
@@ -34,6 +49,7 @@ pub fn refresh(
         },
         limit,
         cancel,
+        control,
         |next| {
             let journal = reader.journal()?;
             if !journal.can_resume(reader.serial, next)
@@ -59,12 +75,24 @@ struct Directory {
 pub fn replay(
     index: &Index,
     changes: Records,
-    mut open: impl FnMut(u64) -> Result<File>,
+    open: impl FnMut(u64) -> Result<File>,
     limit: usize,
     cancel: &AtomicBool,
     verify: impl FnOnce(Checkpoint) -> Result<()>,
 ) -> Result<Index> {
-    cancelled(cancel)?;
+    replay_controlled(index, changes, open, limit, cancel, None, verify)
+}
+
+fn replay_controlled(
+    index: &Index,
+    changes: Records,
+    mut open: impl FnMut(u64) -> Result<File>,
+    limit: usize,
+    cancel: &AtomicBool,
+    control: Option<&ScanControl>,
+    verify: impl FnOnce(Checkpoint) -> Result<()>,
+) -> Result<Index> {
+    cancelled(control, cancel)?;
     let before = index.ntfs_checkpoint.ok_or_else(resync)?;
     let root_key = index.root_identity.ok_or_else(resync)?;
     let ReadState::Complete(next) = changes.state else {
@@ -85,7 +113,7 @@ pub fn replay(
     let mut changed = HashSet::new();
     let mut last = before.next - 1;
     for record in changes.items {
-        cancelled(cancel)?;
+        cancelled(control, cancel)?;
         if record.usn <= last || record.usn < before.next || record.usn >= next.next {
             return Err(resync());
         }
@@ -98,7 +126,7 @@ pub fn replay(
         .entries
         .iter()
         .map(|entry| {
-            cancelled(cancel)?;
+            cancelled(control, cancel)?;
             if entry.id == NodeId(0) {
                 Ok(root_key.1)
             } else {
@@ -111,7 +139,7 @@ pub fn replay(
         })
         .collect::<Result<_>>()?;
     for entry in index.entries.iter().skip(1) {
-        cancelled(cancel)?;
+        cancelled(control, cancel)?;
         let reference = references[entry.id.0 as usize];
         let parent = references[entry.parent.ok_or_else(resync)?.0 as usize];
         if entry.kind == Kind::Directory {
@@ -139,7 +167,7 @@ pub fn replay(
     let mut ordered: Vec<_> = changed.iter().copied().collect();
     ordered.sort_unstable();
     for reference in ordered {
-        cancelled(cancel)?;
+        cancelled(control, cancel)?;
         let file = match open(reference) {
             Ok(file) => file,
             Err(Error::Io(error)) if matches!(error.raw_os_error(), Some(2 | 3)) => {
@@ -234,7 +262,7 @@ pub fn replay(
     let mut parents = HashMap::from([(root_key.1, NodeId(0))]);
     let mut queue = VecDeque::from([root_key.1]);
     while let Some(reference) = queue.pop_front() {
-        cancelled(cancel)?;
+        cancelled(control, cancel)?;
         let Some(children) = children.get(&reference) else {
             continue;
         };
@@ -280,7 +308,7 @@ pub fn replay(
         .iter()
         .filter(|entry| entry.kind == Kind::File)
     {
-        cancelled(cancel)?;
+        cancelled(control, cancel)?;
         let reference = references[entry.id.0 as usize];
         if changed.contains(&reference) {
             continue;
@@ -304,7 +332,7 @@ pub fn replay(
     }
     for (entry, paths) in updated_files {
         for path in paths {
-            cancelled(cancel)?;
+            cancelled(control, cancel)?;
             if !path.starts_with(&index.root) || excluded(index, &path) {
                 continue;
             }
@@ -329,9 +357,9 @@ pub fn replay(
             push(&mut result, entry, name, limit)?;
         }
     }
-    cancelled(cancel)?;
+    cancelled(control, cancel)?;
     verify(next)?;
-    cancelled(cancel)?;
+    cancelled(control, cancel)?;
     result.ntfs_checkpoint = Some(next);
     Ok(result)
 }
@@ -349,8 +377,8 @@ fn excluded(index: &Index, path: &std::path::Path) -> bool {
         .iter()
         .any(|excluded| path.starts_with(excluded))
 }
-fn cancelled(cancel: &AtomicBool) -> Result<()> {
-    if cancel.load(Ordering::Relaxed) {
+fn cancelled(control: Option<&ScanControl>, cancel: &AtomicBool) -> Result<()> {
+    if !scan_checkpoint(control, cancel)? {
         Err(Error::Invalid("NTFS refresh cancelled.".into()))
     } else {
         Ok(())

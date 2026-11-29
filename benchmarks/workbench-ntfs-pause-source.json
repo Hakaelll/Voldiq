@@ -1,0 +1,106 @@
+{
+  "checkedUtc": "2026-11-29T15:23:53.2758266Z",
+  "startedUtc": "2026-11-29T15:07:14.8576547Z",
+  "checkoutCommit": "cd90ec81b4f4c1399863e2304f6c52416cb9a871",
+  "rustProfile": "release",
+  "cargoOffline": true,
+  "nativeFeature": "voldiq/production",
+  "verificationScriptSha256": "A6BD1001EF7909A25DB87843F74BDF1AB7A24428999F2A0BFBE4B12CC5C37025",
+  "scope": "Source checks, automated behavior tests and frontend build. Native UI, performance targets and installer acceptance are separate.",
+  "checks": [
+    {
+      "name": "Rust formatting",
+      "exitCode": 0,
+      "elapsedSeconds": 5.474
+    },
+    {
+      "name": "Frontend types and accessibility diagnostics",
+      "exitCode": 0,
+      "elapsedSeconds": 14.667
+    },
+    {
+      "name": "Frontend behavior tests",
+      "exitCode": 0,
+      "elapsedSeconds": 0.977
+    },
+    {
+      "name": "Production frontend build",
+      "exitCode": 0,
+      "elapsedSeconds": 8.554
+    },
+    {
+      "name": "Workspace Rust tests",
+      "exitCode": 0,
+      "elapsedSeconds": 845.55
+    },
+    {
+      "name": "Strict workspace Clippy",
+      "exitCode": 0,
+      "elapsedSeconds": 123.126
+    }
+  ],
+  "sourceInputs": [
+    {
+      "path": "crates/voldiq-core/src/scanner.rs",
+      "sha256": "4D57F8D78D0E12B26EE5922111E7C67213383F6E862474CFF299F08800017941"
+    },
+    {
+      "path": "crates/voldiq-core/src/scanner/control.rs",
+      "sha256": "E6D2345080E56611ED2C7DCC17C5F104E99E1917F228211EA6FD7EA15725A9A6"
+    },
+    {
+      "path": "crates/voldiq-core/src/ntfs.rs",
+      "sha256": "B17132A8148807E4799A738D3706DB9D09001CFF9616CF45C2815BE9B71DDEEF"
+    },
+    {
+      "path": "crates/voldiq-core/src/ntfs/volume.rs",
+      "sha256": "759FF62998D34FB0734FB000C6104DCF1E03870908EFA80B11A5D2C93D1CCC4D"
+    },
+    {
+      "path": "crates/voldiq-core/src/ntfs/indexing.rs",
+      "sha256": "BD4B456865484116D462993A24DFF807F2D8C0E21E591D1AECCCE78CFB653423"
+    },
+    {
+      "path": "crates/voldiq-core/src/ntfs/replay.rs",
+      "sha256": "B18C16DE54B2CA5C98AB0A601DA171E23E13440FEE559AC05FD57C8D326EFD34"
+    },
+    {
+      "path": "crates/voldiq-core/src/snapshots/resume.rs",
+      "sha256": "0E5D1989D40E7CA20BF543076C4A41A8DD4CDF0F5A7090E75E6610E72766690C"
+    },
+    {
+      "path": "crates/voldiq-core/tests/snapshots.rs",
+      "sha256": "B689B7A057227750E1941DD6A4351200136905B9B945AC1F7179957F60904294"
+    },
+    {
+      "path": "src-tauri/src/scan_control.rs",
+      "sha256": "6D291CAF7A86B4AE859A5622BE692653733474129755174DB171B1FC643CE5BD"
+    },
+    {
+      "path": "src-tauri/src/main.rs",
+      "sha256": "73C04696A9F0F1F3FB29110A1C72E7821609B825F25A205DA7F768D70BCF1992"
+    },
+    {
+      "path": "frontend/App.svelte",
+      "sha256": "066E0A4156611A4C0B56CDC2D97B5975BBF092CD3646763959FBAE3E5613F439"
+    },
+    {
+      "path": "frontend/components/ScanPauseControl.svelte",
+      "sha256": "3FF5B07E3CC943431A75FA1948337540A21AAC50B80A2398BBC7F025BAF6FCFA"
+    },
+    {
+      "path": "DESIGN.md",
+      "sha256": "5C4E36167D6A8419CD5C991570E6CDB8A8ADFD6A9ABD5A052856150A185CE1BA"
+    },
+    {
+      "path": "docs/WORKBENCH-COVERAGE.md",
+      "sha256": "A9617BC20894F600E4C61A7F4B412DC3915892EC010B59C1246FFC158C397804"
+    },
+    {
+      "path": "docs/WORKBENCH-STATUS.md",
+      "sha256": "3A86DFCB5FD33B7175C27F29705ECEC955DE5E9E363B904F7FD8F5B50B4569AB"
+    }
+  ],
+  "retainedBehaviorTests": 9,
+  "rawDeviceCoverage": "Synthetic checkpoint exercises live and saved replay pause at the entry boundary before opening a volume. In-flight IO and actual journal continuity are not tested on a dedicated volume."
+}

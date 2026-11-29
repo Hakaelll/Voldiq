@@ -2,22 +2,14 @@ use crate::Engine;
 use serde::Serialize;
 use std::sync::{Arc, Mutex};
 use tauri::State;
-use voldiq_core::{
-    ScanMode,
-    scanner::{ScanControl, ScanControlState},
-};
+use voldiq_core::scanner::{ScanControl, ScanControlState};
 
 #[derive(Default)]
 pub(crate) struct Sessions(Mutex<Option<(u64, Arc<ScanControl>)>>);
 impl Sessions {
-    pub(crate) fn attach(
-        &self,
-        id: u64,
-        mode: ScanMode,
-    ) -> Result<Option<Arc<ScanControl>>, String> {
-        let controller = (mode == ScanMode::Directory).then(|| Arc::new(ScanControl::default()));
-        *self.0.lock().map_err(|error| error.to_string())? =
-            controller.as_ref().map(|control| (id, control.clone()));
+    pub(crate) fn attach(&self, id: u64) -> Result<Arc<ScanControl>, String> {
+        let controller = Arc::new(ScanControl::default());
+        *self.0.lock().map_err(|error| error.to_string())? = Some((id, controller.clone()));
         Ok(controller)
     }
     pub(crate) fn finish(&self, id: u64) {
@@ -70,7 +62,7 @@ fn act(id: u64, engine: &Engine, action: Action) -> Result<View, String> {
         .as_ref()
         .filter(|(owner, _)| *owner == id)
         .map(|(_, control)| control)
-        .ok_or("Pause requires an active Directory enumeration scan.")?;
+        .ok_or("Scan controls are unavailable for this operation.")?;
     match action {
         Action::Read => {}
         Action::Pause => {

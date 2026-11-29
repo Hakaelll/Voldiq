@@ -22,24 +22,68 @@ use std::{
 pub type SharedIndex = Arc<RwLock<Index>>;
 pub(crate) const DEFAULT_ENTRY_LIMIT: usize = 5_000_000;
 
+#[derive(Clone, Copy)]
+pub enum ScanBaseline<'a> {
+    None,
+    Live(&'a SharedIndex),
+    Saved(&'a Index),
+}
+
+#[cfg(windows)]
+pub(crate) fn scan_checkpoint(control: Option<&ScanControl>, cancel: &AtomicBool) -> Result<bool> {
+    match control {
+        Some(control) => control.checkpoint(cancel),
+        None => Ok(!cancel.load(Ordering::Relaxed)),
+    }
+}
+
 pub fn refresh_or_scan(
+    root: &Path,
+    options: &ScanOptions,
+    cancel: &AtomicBool,
+    progress: impl FnMut(Progress),
+    publish: impl FnOnce(SharedIndex),
+    previous: Option<&SharedIndex>,
+) -> Result<SharedIndex> {
+    scan_with_baseline(
+        root,
+        options,
+        cancel,
+        progress,
+        publish,
+        previous.map_or(ScanBaseline::None, ScanBaseline::Live),
+    )?
+    .ok_or_else(|| Error::Invalid("Scan was cancelled before publishing an index.".into()))
+}
+
+pub fn scan_with_baseline(
     root: &Path,
     options: &ScanOptions,
     cancel: &AtomicBool,
     mut progress: impl FnMut(Progress),
     publish: impl FnOnce(SharedIndex),
-    previous: Option<&SharedIndex>,
-) -> Result<SharedIndex> {
-    if options.control.is_some() && options.mode != crate::ScanMode::Directory {
-        return Err(Error::Invalid(
-            "Pause control requires directory enumeration.".into(),
-        ));
-    }
+    baseline: ScanBaseline<'_>,
+) -> Result<Option<SharedIndex>> {
+    let _control_run = options
+        .control
+        .as_deref()
+        .map(ScanControl::begin)
+        .transpose()?;
     #[cfg(windows)]
-    if options.mode == crate::ScanMode::Auto
-        && let Some(previous) = previous
-    {
-        let index = previous.read().map_err(|e| Error::Invalid(e.to_string()))?;
+    if options.mode == crate::ScanMode::Auto && !matches!(baseline, ScanBaseline::None) {
+        let live = match baseline {
+            ScanBaseline::Live(previous) => {
+                Some(previous.read().map_err(|e| Error::Invalid(e.to_string()))?)
+            }
+            _ => None,
+        };
+        let index = match baseline {
+            ScanBaseline::Saved(index) => index,
+            _ => live
+                .as_deref()
+                .ok_or_else(|| Error::Invalid("Missing live scan baseline.".into()))?,
+        };
+        let previous_visible = live.is_some();
         let mut exclusions: Vec<_> = options
             .exclusions
             .iter()
@@ -57,7 +101,7 @@ pub fn refresh_or_scan(
         {
             let start = Instant::now();
             progress(Progress {
-                previous: true,
+                previous: previous_visible,
                 phase: ScanPhase::Scanning,
                 entries: 0,
                 files: 0,
@@ -70,7 +114,13 @@ pub fn refresh_or_scan(
                 .max_entries
                 .unwrap_or(DEFAULT_ENTRY_LIMIT)
                 .clamp(1, u32::MAX as usize);
-            if let Ok(mut updated) = crate::ntfs::refresh(&index, limit, cancel, options.profile) {
+            if let Ok(mut updated) = crate::ntfs::refresh_controlled(
+                index,
+                limit,
+                cancel,
+                options.profile,
+                options.control.as_deref(),
+            ) {
                 updated.record_observation(cancel.load(Ordering::Relaxed));
                 let update = Progress {
                     previous: false,
@@ -82,32 +132,53 @@ pub fn refresh_or_scan(
                     elapsed_ms: start.elapsed().as_millis() as u64,
                     method: "USN Journal".into(),
                 };
-                drop(index);
+                drop(live);
                 let shared = Arc::new(RwLock::new(updated));
-                publish(shared.clone());
+                if previous_visible {
+                    publish(shared.clone());
+                }
                 progress(update);
-                return Ok(shared);
+                return Ok(Some(shared));
             }
             if cancel.load(Ordering::Relaxed) {
                 let update = Progress {
-                    previous: true,
+                    previous: previous_visible,
                     phase: ScanPhase::Cancelled,
-                    entries: index.entries.len(),
-                    files: index.entries[0].files,
-                    logical: index.entries[0].logical,
-                    errors: index.error_count,
+                    entries: if previous_visible {
+                        index.entries.len()
+                    } else {
+                        0
+                    },
+                    files: if previous_visible {
+                        index.entries[0].files
+                    } else {
+                        0
+                    },
+                    logical: if previous_visible {
+                        index.entries[0].logical
+                    } else {
+                        0
+                    },
+                    errors: if previous_visible {
+                        index.error_count
+                    } else {
+                        0
+                    },
                     elapsed_ms: start.elapsed().as_millis() as u64,
                     method: "USN Journal".into(),
                 };
-                drop(index);
+                drop(live);
                 progress(update);
-                return Ok(previous.clone());
+                return Ok(match baseline {
+                    ScanBaseline::Live(previous) => Some(previous.clone()),
+                    _ => None,
+                });
             }
         }
     }
     #[cfg(not(windows))]
-    let _ = previous;
-    scan_live(root, options, cancel, progress, publish)
+    let _ = baseline;
+    scan_live_inner(root, options, cancel, progress, publish).map(Some)
 }
 
 pub fn scan(
@@ -127,14 +198,24 @@ pub fn scan_live(
     root: &Path,
     options: &ScanOptions,
     cancel: &AtomicBool,
-    mut progress: impl FnMut(Progress),
+    progress: impl FnMut(Progress),
     publish: impl FnOnce(SharedIndex),
 ) -> Result<SharedIndex> {
     let _control_run = options
         .control
-        .as_ref()
-        .map(|control| control.begin(options.mode))
+        .as_deref()
+        .map(ScanControl::begin)
         .transpose()?;
+    scan_live_inner(root, options, cancel, progress, publish)
+}
+
+fn scan_live_inner(
+    root: &Path,
+    options: &ScanOptions,
+    cancel: &AtomicBool,
+    mut progress: impl FnMut(Progress),
+    publish: impl FnOnce(SharedIndex),
+) -> Result<SharedIndex> {
     if windows::is_reparse(&std::fs::symlink_metadata(root)?) {
         return Err(Error::Invalid(
             "Choose a directory that is not a reparse point.".into(),

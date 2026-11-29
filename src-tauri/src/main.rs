@@ -307,7 +307,7 @@ fn launch_scan(
     let operation = engine.begin()?;
     let id = operation.id;
     let cancel = operation.cancel.clone();
-    options.control = engine.scan_controls.attach(id, options.mode)?;
+    options.control = Some(engine.scan_controls.attach(id)?);
     if let Ok(mut result) = engine.duplicates.lock() {
         *result = None;
     }
@@ -335,27 +335,17 @@ fn launch_scan(
         let can_resume = options.mode == voldiq_core::ScanMode::Auto
             && previous.is_none()
             && options.expected_root.is_none();
-        let resumed = if can_resume {
-            store
-                .lock()
-                .ok()
-                .and_then(|store| store.resume_latest(&path, &options, &cancel).ok().flatten())
+        let saved_baseline = if can_resume {
+            store.lock().ok().and_then(|store| {
+                store
+                    .latest_ntfs_baseline(&path, &options, &cancel)
+                    .ok()
+                    .flatten()
+            })
         } else {
             None
         };
-        let result = if let Some(index) = resumed {
-            final_progress = Some(Progress {
-                previous: false,
-                phase: ScanPhase::Complete,
-                entries: index.entries.len(),
-                files: index.entries[0].files,
-                logical: index.entries[0].logical,
-                errors: index.error_count,
-                elapsed_ms: start.elapsed().as_millis() as u64,
-                method: "USN Journal".into(),
-            });
-            Ok(Some(Arc::new(std::sync::RwLock::new(index))))
-        } else if can_resume && cancel.load(Ordering::Relaxed) {
+        let result = if can_resume && cancel.load(Ordering::Relaxed) {
             final_progress = Some(Progress {
                 previous: false,
                 phase: ScanPhase::Cancelled,
@@ -368,7 +358,7 @@ fn launch_scan(
             });
             Ok(None)
         } else {
-            scanner::refresh_or_scan(
+            scanner::scan_with_baseline(
                 &path,
                 &options,
                 &cancel,
@@ -393,13 +383,22 @@ fn launch_scan(
                 |index| {
                     let _ = engine.publish(index, None, false);
                 },
-                previous.as_ref().map(|loaded| &loaded.index),
+                if let Some(loaded) = &previous {
+                    scanner::ScanBaseline::Live(&loaded.index)
+                } else if let Some(index) = &saved_baseline {
+                    scanner::ScanBaseline::Saved(index)
+                } else {
+                    scanner::ScanBaseline::None
+                },
             )
-            .map(Some)
         };
         let mut failure = None;
         let mut published = None;
         match result {
+            Ok(Some(index))
+                if previous
+                    .as_ref()
+                    .is_some_and(|loaded| Arc::ptr_eq(&loaded.index, &index)) => {}
             Ok(Some(index)) => {
                 let captured =
                     index

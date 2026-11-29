@@ -166,6 +166,22 @@ impl VolumeReader {
     }
 
     pub fn enumerate(&self, limit: usize, cancel: &AtomicBool) -> Result<Records> {
+        self.enumerate_controlled(limit, cancel, None)
+    }
+
+    pub(super) fn enumerate_controlled(
+        &self,
+        limit: usize,
+        cancel: &AtomicBool,
+        control: Option<&crate::scanner::ScanControl>,
+    ) -> Result<Records> {
+        let check = || crate::scanner::scan_checkpoint(control, cancel);
+        if !check()? {
+            return Ok(Records {
+                items: Vec::new(),
+                state: ReadState::Cancelled,
+            });
+        }
         let journal = self.journal()?;
         let mut input = [0_u8; 24];
         input[16..24].copy_from_slice(&i64::MAX.to_le_bytes());
@@ -174,7 +190,7 @@ impl VolumeReader {
         let mut items = Vec::new();
         let mut complete = false;
         while items.len() < limit && !cancel.load(Ordering::Relaxed) {
-            if !self.profile.checkpoint(cancel) {
+            if !check()? || !self.profile.checkpoint(cancel) {
                 break;
             }
             input[..8].copy_from_slice(&u64::to_le_bytes(cursor));
@@ -204,7 +220,7 @@ impl VolumeReader {
             journal: journal.id,
             next: journal.next,
         };
-        if complete && !self.journal()?.can_resume(self.serial, checkpoint) {
+        if complete && check()? && !self.journal()?.can_resume(self.serial, checkpoint) {
             return Err(Error::Invalid(
                 "NTFS journal changed during enumeration; rescan required.".into(),
             ));
@@ -251,6 +267,23 @@ impl VolumeReader {
         limit: usize,
         cancel: &AtomicBool,
     ) -> Result<Records> {
+        self.changes_controlled(checkpoint, limit, cancel, None)
+    }
+
+    pub(super) fn changes_controlled(
+        &self,
+        checkpoint: Checkpoint,
+        limit: usize,
+        cancel: &AtomicBool,
+        control: Option<&crate::scanner::ScanControl>,
+    ) -> Result<Records> {
+        let check = || crate::scanner::scan_checkpoint(control, cancel);
+        if !check()? {
+            return Ok(Records {
+                items: Vec::new(),
+                state: ReadState::Cancelled,
+            });
+        }
         let journal = self.journal()?;
         if !journal.can_resume(self.serial, checkpoint) {
             return Err(Error::Invalid(
@@ -265,7 +298,7 @@ impl VolumeReader {
         let mut items = Vec::new();
         let mut overflow = false;
         while cursor < journal.next && items.len() < limit && !cancel.load(Ordering::Relaxed) {
-            if !self.profile.checkpoint(cancel) {
+            if !check()? || !self.profile.checkpoint(cancel) {
                 break;
             }
             input[..8].copy_from_slice(&cursor.to_le_bytes());
@@ -295,7 +328,7 @@ impl VolumeReader {
             }
             cursor = next;
         }
-        if !self.journal()?.can_resume(self.serial, checkpoint) {
+        if check()? && !self.journal()?.can_resume(self.serial, checkpoint) {
             return Err(Error::Invalid(
                 "NTFS journal changed during reading; rescan required.".into(),
             ));

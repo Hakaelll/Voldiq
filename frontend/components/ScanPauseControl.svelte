@@ -4,9 +4,8 @@
   import { createScanControl, type ScanControlView } from '../lib/scan-control';
   let {
     id,
-    supported,
     onstate,
-  }: { id: number | null; supported: boolean; onstate: (state: ScanControlView) => void } =
+  }: { id: number | null; onstate: (state: ScanControlView) => void } =
     $props();
   let view = $state<ScanControlView>({ observed: null, activity: null, problem: null });
   let controller: ReturnType<typeof createScanControl> | null = null;
@@ -17,7 +16,7 @@
     let alive = true;
     view = { observed: null, activity: null, problem: null };
     onstate({ observed: null, activity: null, problem: null });
-    if (owner === null || !supported) {
+    if (owner === null) {
       controller = null;
       return;
     }
@@ -69,16 +68,13 @@
 <button
   bind:this={button}
   onclick={change}
-  disabled={!supported ||
-    id === null ||
+  disabled={id === null ||
     (view.activity !== null && view.activity !== 'query') ||
     view.observed === null ||
     view.observed === 'idle' ||
     view.observed === 'finished'}
-  title={!supported
-    ? 'Pause is available in Directory enumeration mode.'
-    : view.observed === 'pause_requested'
-      ? 'Waiting for the current metadata batch to finish. Resume withdraws the request.'
+  title={view.observed === 'pause_requested'
+      ? 'The scan pauses after the current read or metadata batch. Select Withdraw pause to keep scanning.'
       : undefined}
   >{view.activity === 'pause'
     ? 'Requesting pause…'
@@ -90,7 +86,6 @@
           ? 'Resume scan'
           : 'Pause scan'}</button
 >
-{#if !supported && id !== null}<small>Pause requires Directory enumeration mode.</small>{/if}
 {#if view.problem}<span class="control-problem" role="status">{view.problem}</span><button
     bind:this={retryButton}
     onclick={retry}

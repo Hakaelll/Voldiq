@@ -310,6 +310,8 @@ The desktop shell reserves a stable 224px labeled sidebar or a manually selected
 
 Appearance places Binary (GiB) and Decimal (GB) in one labeled Storage units row. Charts, lists and size filters use the selected labels. Changing the unit preserves the byte threshold in a saved search.
 
+The scan status row keeps pause, resume and cancel beside the current progress. Pausing means the engine is finishing the current read or metadata batch. Paused appears after the engine stops issuing reads. Withdraw pause keeps the operation running while the request is pending. Resume uses the same action position. Finishing identifies work after the scan has closed its pause controller.
+
 Overview has a collapsed Scan activity row. Its expanded list aligns the recorded path, origin, measured progress, state and available action. It refreshes while the panel is visible. Desktop scans use the main scan controls for cancellation. CLI and MCP rows can request cancellation in the list. Open snapshot loads a saved result as historical analysis. The list distinguishes a completed unsaved scan from a saved snapshot that has since become unavailable.
 
 Agents and permissions labels the grant field Allowed locations and explains when whole-volume figures are available. Folder selection and the separate native confirmation use the existing form and controls.

@@ -1,4 +1,4 @@
-use crate::{Error, Result, ScanMode};
+use crate::{Error, Result};
 use std::sync::{
     Condvar, Mutex,
     atomic::{AtomicBool, Ordering},
@@ -60,12 +60,7 @@ impl ScanControl {
         }
     }
 
-    pub(super) fn begin(&self, mode: ScanMode) -> Result<Run<'_>> {
-        if mode != ScanMode::Directory {
-            return Err(Error::Invalid(
-                "Pause control requires directory enumeration.".into(),
-            ));
-        }
+    pub(super) fn begin(&self) -> Result<Run<'_>> {
         let mut state = self.state.lock().map_err(|_| poisoned())?;
         if *state != ScanControlState::Idle {
             return Err(Error::Invalid(

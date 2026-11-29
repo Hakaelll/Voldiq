@@ -1549,17 +1549,17 @@ fn history_survives_restart_and_compares_actual_directory_changes() {
             );
         }
     }
-    for (stop, replace, concurrency, expected_entries) in [
-        (false, false, 8, 5),
-        (true, false, 1, 2),
-        (false, true, 8, 5),
+    for (stop, replace, concurrency, expected_entries, mode) in [
+        (false, false, 8, 5, voldiq_core::ScanMode::Auto),
+        (true, false, 1, 2, voldiq_core::ScanMode::Directory),
+        (false, true, 8, 5, voldiq_core::ScanMode::Directory),
     ] {
         use std::sync::{Arc, atomic::Ordering, mpsc};
         use voldiq_core::scanner::{ScanControl, ScanControlState};
         let control = Arc::new(ScanControl::default());
         assert!(!control.request_pause().unwrap());
         let options = ScanOptions {
-            mode: voldiq_core::ScanMode::Directory,
+            mode,
             concurrency: voldiq_core::ScanConcurrency::try_from(concurrency).unwrap(),
             profile: voldiq_core::ScanProfile::Fast,
             control: Some(control.clone()),
@@ -1645,29 +1645,88 @@ fn history_survives_restart_and_compares_actual_directory_changes() {
         assert!(!control.request_pause().unwrap());
         assert!(scan(fixture.path(), &options, &AtomicBool::new(false), |_| {}).is_err());
     }
-    let raw_control = std::sync::Arc::new(voldiq_core::scanner::ScanControl::default());
-    assert!(
-        scan(
-            fixture.path(),
-            &ScanOptions {
-                control: Some(raw_control.clone()),
-                ..Default::default()
-            },
-            &loading,
-            |_| {}
-        )
-        .is_err()
-    );
-    assert_eq!(
-        raw_control.state().unwrap(),
-        voldiq_core::scanner::ScanControlState::Idle
-    );
     assert!(
         serde_json::from_str::<ScanOptions>(r#"{"mode":"directory","control":true}"#)
             .unwrap()
             .control
             .is_none()
     );
+    #[cfg(windows)]
+    for use_saved in [false, true] {
+        use std::sync::{Arc, RwLock, atomic::Ordering};
+        use std::time::{Duration, Instant};
+        use voldiq_core::scanner::{
+            ScanBaseline, ScanControl, ScanControlState, scan_with_baseline,
+        };
+        use voldiq_core::{ScanMode, ScanPhase, ntfs::Checkpoint};
+
+        let options = ScanOptions {
+            mode: ScanMode::Directory,
+            ..Default::default()
+        };
+        let mut index = scan(fixture.path(), &options, &loading, |_| {}).unwrap();
+        // Stop at the journal entry boundary before it opens a volume handle.
+        index.ntfs_checkpoint = Some(Checkpoint {
+            volume: 100,
+            journal: 200,
+            next: 300,
+        });
+        let previous = Arc::new(RwLock::new(index));
+        let saved = use_saved.then(|| previous.read().unwrap());
+        let baseline = match saved.as_deref() {
+            Some(saved) => ScanBaseline::Saved(saved),
+            None => ScanBaseline::Live(&previous),
+        };
+        let control = Arc::new(ScanControl::default());
+        let options = ScanOptions {
+            mode: ScanMode::Auto,
+            control: Some(control.clone()),
+            ..options
+        };
+        let cancel = AtomicBool::new(false);
+        let mut progress = Vec::new();
+        let result = std::thread::scope(|scope| {
+            let observer = scope.spawn(|| {
+                let deadline = Instant::now() + Duration::from_secs(5);
+                while control.state().unwrap() != ScanControlState::Paused
+                    && Instant::now() < deadline
+                {
+                    std::thread::sleep(Duration::from_millis(5));
+                }
+                let state = control.state().unwrap();
+                cancel.store(true, Ordering::Relaxed);
+                state
+            });
+            let result = scan_with_baseline(
+                fixture.path(),
+                &options,
+                &cancel,
+                |update| {
+                    if update.phase == ScanPhase::Scanning && update.method == "USN Journal" {
+                        assert!(control.request_pause().unwrap());
+                    }
+                    progress.push(update);
+                },
+                |_| panic!("A cancelled journal refresh must publish no progress index."),
+                baseline,
+            )
+            .unwrap();
+            assert_eq!(observer.join().unwrap(), ScanControlState::Paused);
+            result
+        });
+        assert_eq!(control.state().unwrap(), ScanControlState::Finished);
+        let terminal = progress.last().unwrap();
+        assert_eq!(terminal.phase, ScanPhase::Cancelled);
+        assert_eq!(terminal.method, "USN Journal");
+        assert_eq!(terminal.previous, !use_saved);
+        if use_saved {
+            assert!(result.is_none());
+            assert_eq!(terminal.entries, 0);
+        } else {
+            assert!(Arc::ptr_eq(&result.unwrap(), &previous));
+            assert_eq!(terminal.logical, 33);
+        }
+    }
     for (profile, workers, buffer) in [
         (voldiq_core::ScanProfile::Eco, 1, 64 * 1024),
         (voldiq_core::ScanProfile::Balanced, 2, 256 * 1024),
