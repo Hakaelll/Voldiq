@@ -1,0 +1,1313 @@
+{
+  "measured_rounds_per_size_and_side": 5,
+  "samples": [
+    {
+      "commands_succeeded": 5,
+      "elapsed_us": {
+        "checked_stats": 168656,
+        "csv_page": 38362,
+        "query_page": 40715,
+        "scan_and_save": 1041826,
+        "startup_help": 14250
+      },
+      "files": 1024,
+      "logical_bytes": 262144,
+      "page_items": 100,
+      "process_resources": {
+        "checked_stats": {
+          "kernel_cpu_100ns": 468750,
+          "peak_working_set_bytes": 10158080,
+          "process_wall_100ns": 1648146,
+          "user_cpu_100ns": 156250
+        },
+        "csv_page": {
+          "kernel_cpu_100ns": 156250,
+          "peak_working_set_bytes": 10473472,
+          "process_wall_100ns": 360646,
+          "user_cpu_100ns": 156250
+        },
+        "query_page": {
+          "kernel_cpu_100ns": 312500,
+          "peak_working_set_bytes": 10428416,
+          "process_wall_100ns": 363786,
+          "user_cpu_100ns": 156250
+        },
+        "scan_and_save": {
+          "kernel_cpu_100ns": 1250000,
+          "peak_working_set_bytes": 14016512,
+          "process_wall_100ns": 10282624,
+          "user_cpu_100ns": 1093750
+        },
+        "startup_help": {
+          "kernel_cpu_100ns": 0,
+          "peak_working_set_bytes": 8232960,
+          "process_wall_100ns": 110984,
+          "user_cpu_100ns": 0
+        }
+      },
+      "run": 1,
+      "side": "candidate"
+    },
+    {
+      "commands_succeeded": 5,
+      "elapsed_us": {
+        "checked_stats": 126654,
+        "csv_page": 39454,
+        "query_page": 37420,
+        "scan_and_save": 959934,
+        "startup_help": 13774
+      },
+      "files": 1024,
+      "logical_bytes": 262144,
+      "page_items": 100,
+      "process_resources": {
+        "checked_stats": {
+          "kernel_cpu_100ns": 156250,
+          "peak_working_set_bytes": 10178560,
+          "process_wall_100ns": 1246852,
+          "user_cpu_100ns": 156250
+        },
+        "csv_page": {
+          "kernel_cpu_100ns": 312500,
+          "peak_working_set_bytes": 10530816,
+          "process_wall_100ns": 366003,
+          "user_cpu_100ns": 0
+        },
+        "query_page": {
+          "kernel_cpu_100ns": 156250,
+          "peak_working_set_bytes": 10448896,
+          "process_wall_100ns": 352533,
+          "user_cpu_100ns": 0
+        },
+        "scan_and_save": {
+          "kernel_cpu_100ns": 2031250,
+          "peak_working_set_bytes": 14032896,
+          "process_wall_100ns": 9561039,
+          "user_cpu_100ns": 625000
+        },
+        "startup_help": {
+          "kernel_cpu_100ns": 0,
+          "peak_working_set_bytes": 8249344,
+          "process_wall_100ns": 111458,
+          "user_cpu_100ns": 0
+        }
+      },
+      "run": 1,
+      "side": "baseline"
+    },
+    {
+      "commands_succeeded": 5,
+      "elapsed_us": {
+        "checked_stats": 173700,
+        "csv_page": 43619,
+        "query_page": 39174,
+        "scan_and_save": 889216,
+        "startup_help": 17898
+      },
+      "files": 1024,
+      "logical_bytes": 262144,
+      "page_items": 100,
+      "process_resources": {
+        "checked_stats": {
+          "kernel_cpu_100ns": 156250,
+          "peak_working_set_bytes": 10158080,
+          "process_wall_100ns": 1707814,
+          "user_cpu_100ns": 156250
+        },
+        "csv_page": {
+          "kernel_cpu_100ns": 156250,
+          "peak_working_set_bytes": 10498048,
+          "process_wall_100ns": 403469,
+          "user_cpu_100ns": 312500
+        },
+        "query_page": {
+          "kernel_cpu_100ns": 0,
+          "peak_working_set_bytes": 10452992,
+          "process_wall_100ns": 363095,
+          "user_cpu_100ns": 312500
+        },
+        "scan_and_save": {
+          "kernel_cpu_100ns": 2031250,
+          "peak_working_set_bytes": 14020608,
+          "process_wall_100ns": 8754257,
+          "user_cpu_100ns": 1250000
+        },
+        "startup_help": {
+          "kernel_cpu_100ns": 0,
+          "peak_working_set_bytes": 8245248,
+          "process_wall_100ns": 132445,
+          "user_cpu_100ns": 0
+        }
+      },
+      "run": 2,
+      "side": "baseline"
+    },
+    {
+      "commands_succeeded": 5,
+      "elapsed_us": {
+        "checked_stats": 89122,
+        "csv_page": 45545,
+        "query_page": 163248,
+        "scan_and_save": 1074402,
+        "startup_help": 15911
+      },
+      "files": 1024,
+      "logical_bytes": 262144,
+      "page_items": 100,
+      "process_resources": {
+        "checked_stats": {
+          "kernel_cpu_100ns": 156250,
+          "peak_working_set_bytes": 10174464,
+          "process_wall_100ns": 864408,
+          "user_cpu_100ns": 0
+        },
+        "csv_page": {
+          "kernel_cpu_100ns": 156250,
+          "peak_working_set_bytes": 10493952,
+          "process_wall_100ns": 430802,
+          "user_cpu_100ns": 156250
+        },
+        "query_page": {
+          "kernel_cpu_100ns": 156250,
+          "peak_working_set_bytes": 10379264,
+          "process_wall_100ns": 1610338,
+          "user_cpu_100ns": 156250
+        },
+        "scan_and_save": {
+          "kernel_cpu_100ns": 2187500,
+          "peak_working_set_bytes": 13287424,
+          "process_wall_100ns": 10712631,
+          "user_cpu_100ns": 468750
+        },
+        "startup_help": {
+          "kernel_cpu_100ns": 0,
+          "peak_working_set_bytes": 8228864,
+          "process_wall_100ns": 128408,
+          "user_cpu_100ns": 0
+        }
+      },
+      "run": 2,
+      "side": "candidate"
+    },
+    {
+      "commands_succeeded": 5,
+      "elapsed_us": {
+        "checked_stats": 126160,
+        "csv_page": 42619,
+        "query_page": 36705,
+        "scan_and_save": 1465178,
+        "startup_help": 13767
+      },
+      "files": 1024,
+      "logical_bytes": 262144,
+      "page_items": 100,
+      "process_resources": {
+        "checked_stats": {
+          "kernel_cpu_100ns": 156250,
+          "peak_working_set_bytes": 10149888,
+          "process_wall_100ns": 1239236,
+          "user_cpu_100ns": 156250
+        },
+        "csv_page": {
+          "kernel_cpu_100ns": 156250,
+          "peak_working_set_bytes": 10534912,
+          "process_wall_100ns": 405726,
+          "user_cpu_100ns": 156250
+        },
+        "query_page": {
+          "kernel_cpu_100ns": 156250,
+          "peak_working_set_bytes": 10383360,
+          "process_wall_100ns": 343475,
+          "user_cpu_100ns": 0
+        },
+        "scan_and_save": {
+          "kernel_cpu_100ns": 3125000,
+          "peak_working_set_bytes": 13955072,
+          "process_wall_100ns": 14501676,
+          "user_cpu_100ns": 937500
+        },
+        "startup_help": {
+          "kernel_cpu_100ns": 156250,
+          "peak_working_set_bytes": 8241152,
+          "process_wall_100ns": 113700,
+          "user_cpu_100ns": 0
+        }
+      },
+      "run": 3,
+      "side": "candidate"
+    },
+    {
+      "commands_succeeded": 5,
+      "elapsed_us": {
+        "checked_stats": 150360,
+        "csv_page": 43822,
+        "query_page": 37959,
+        "scan_and_save": 1056097,
+        "startup_help": 14555
+      },
+      "files": 1024,
+      "logical_bytes": 262144,
+      "page_items": 100,
+      "process_resources": {
+        "checked_stats": {
+          "kernel_cpu_100ns": 156250,
+          "peak_working_set_bytes": 10182656,
+          "process_wall_100ns": 1482737,
+          "user_cpu_100ns": 0
+        },
+        "csv_page": {
+          "kernel_cpu_100ns": 156250,
+          "peak_working_set_bytes": 10526720,
+          "process_wall_100ns": 388792,
+          "user_cpu_100ns": 312500
+        },
+        "query_page": {
+          "kernel_cpu_100ns": 0,
+          "peak_working_set_bytes": 10457088,
+          "process_wall_100ns": 355265,
+          "user_cpu_100ns": 312500
+        },
+        "scan_and_save": {
+          "kernel_cpu_100ns": 937500,
+          "peak_working_set_bytes": 13946880,
+          "process_wall_100ns": 10516311,
+          "user_cpu_100ns": 1406250
+        },
+        "startup_help": {
+          "kernel_cpu_100ns": 156250,
+          "peak_working_set_bytes": 8241152,
+          "process_wall_100ns": 108639,
+          "user_cpu_100ns": 0
+        }
+      },
+      "run": 3,
+      "side": "baseline"
+    },
+    {
+      "commands_succeeded": 5,
+      "elapsed_us": {
+        "checked_stats": 243827,
+        "csv_page": 38051,
+        "query_page": 42252,
+        "scan_and_save": 922437,
+        "startup_help": 15663
+      },
+      "files": 1024,
+      "logical_bytes": 262144,
+      "page_items": 100,
+      "process_resources": {
+        "checked_stats": {
+          "kernel_cpu_100ns": 625000,
+          "peak_working_set_bytes": 10182656,
+          "process_wall_100ns": 2416298,
+          "user_cpu_100ns": 156250
+        },
+        "csv_page": {
+          "kernel_cpu_100ns": 156250,
+          "peak_working_set_bytes": 10502144,
+          "process_wall_100ns": 357070,
+          "user_cpu_100ns": 156250
+        },
+        "query_page": {
+          "kernel_cpu_100ns": 468750,
+          "peak_working_set_bytes": 10407936,
+          "process_wall_100ns": 380327,
+          "user_cpu_100ns": 156250
+        },
+        "scan_and_save": {
+          "kernel_cpu_100ns": 1718750,
+          "peak_working_set_bytes": 14004224,
+          "process_wall_100ns": 9186819,
+          "user_cpu_100ns": 468750
+        },
+        "startup_help": {
+          "kernel_cpu_100ns": 0,
+          "peak_working_set_bytes": 8241152,
+          "process_wall_100ns": 128656,
+          "user_cpu_100ns": 156250
+        }
+      },
+      "run": 4,
+      "side": "baseline"
+    },
+    {
+      "commands_succeeded": 5,
+      "elapsed_us": {
+        "checked_stats": 203496,
+        "csv_page": 37404,
+        "query_page": 40131,
+        "scan_and_save": 1361716,
+        "startup_help": 13224
+      },
+      "files": 1024,
+      "logical_bytes": 262144,
+      "page_items": 100,
+      "process_resources": {
+        "checked_stats": {
+          "kernel_cpu_100ns": 312500,
+          "peak_working_set_bytes": 10153984,
+          "process_wall_100ns": 2016130,
+          "user_cpu_100ns": 312500
+        },
+        "csv_page": {
+          "kernel_cpu_100ns": 0,
+          "peak_working_set_bytes": 10563584,
+          "process_wall_100ns": 348035,
+          "user_cpu_100ns": 156250
+        },
+        "query_page": {
+          "kernel_cpu_100ns": 156250,
+          "peak_working_set_bytes": 10448896,
+          "process_wall_100ns": 367899,
+          "user_cpu_100ns": 156250
+        },
+        "scan_and_save": {
+          "kernel_cpu_100ns": 2656250,
+          "peak_working_set_bytes": 13963264,
+          "process_wall_100ns": 13571720,
+          "user_cpu_100ns": 1093750
+        },
+        "startup_help": {
+          "kernel_cpu_100ns": 0,
+          "peak_working_set_bytes": 8228864,
+          "process_wall_100ns": 106827,
+          "user_cpu_100ns": 0
+        }
+      },
+      "run": 4,
+      "side": "candidate"
+    },
+    {
+      "commands_succeeded": 5,
+      "elapsed_us": {
+        "checked_stats": 177009,
+        "csv_page": 57453,
+        "query_page": 44858,
+        "scan_and_save": 1067114,
+        "startup_help": 13846
+      },
+      "files": 1024,
+      "logical_bytes": 262144,
+      "page_items": 100,
+      "process_resources": {
+        "checked_stats": {
+          "kernel_cpu_100ns": 156250,
+          "peak_working_set_bytes": 10145792,
+          "process_wall_100ns": 1743309,
+          "user_cpu_100ns": 156250
+        },
+        "csv_page": {
+          "kernel_cpu_100ns": 156250,
+          "peak_working_set_bytes": 10514432,
+          "process_wall_100ns": 548518,
+          "user_cpu_100ns": 156250
+        },
+        "query_page": {
+          "kernel_cpu_100ns": 312500,
+          "peak_working_set_bytes": 10416128,
+          "process_wall_100ns": 420972,
+          "user_cpu_100ns": 0
+        },
+        "scan_and_save": {
+          "kernel_cpu_100ns": 2656250,
+          "peak_working_set_bytes": 14012416,
+          "process_wall_100ns": 10424533,
+          "user_cpu_100ns": 1562500
+        },
+        "startup_help": {
+          "kernel_cpu_100ns": 156250,
+          "peak_working_set_bytes": 8237056,
+          "process_wall_100ns": 115576,
+          "user_cpu_100ns": 0
+        }
+      },
+      "run": 5,
+      "side": "candidate"
+    },
+    {
+      "commands_succeeded": 5,
+      "elapsed_us": {
+        "checked_stats": 134076,
+        "csv_page": 49079,
+        "query_page": 43034,
+        "scan_and_save": 1173030,
+        "startup_help": 15910
+      },
+      "files": 1024,
+      "logical_bytes": 262144,
+      "page_items": 100,
+      "process_resources": {
+        "checked_stats": {
+          "kernel_cpu_100ns": 0,
+          "peak_working_set_bytes": 10170368,
+          "process_wall_100ns": 1312202,
+          "user_cpu_100ns": 156250
+        },
+        "csv_page": {
+          "kernel_cpu_100ns": 312500,
+          "peak_working_set_bytes": 10539008,
+          "process_wall_100ns": 458296,
+          "user_cpu_100ns": 0
+        },
+        "query_page": {
+          "kernel_cpu_100ns": 468750,
+          "peak_working_set_bytes": 10412032,
+          "process_wall_100ns": 405302,
+          "user_cpu_100ns": 0
+        },
+        "scan_and_save": {
+          "kernel_cpu_100ns": 2812500,
+          "peak_working_set_bytes": 13963264,
+          "process_wall_100ns": 11674031,
+          "user_cpu_100ns": 468750
+        },
+        "startup_help": {
+          "kernel_cpu_100ns": 156250,
+          "peak_working_set_bytes": 8257536,
+          "process_wall_100ns": 125190,
+          "user_cpu_100ns": 0
+        }
+      },
+      "run": 5,
+      "side": "baseline"
+    },
+    {
+      "commands_succeeded": 5,
+      "elapsed_us": {
+        "checked_stats": 178477,
+        "csv_page": 50361,
+        "query_page": 133231,
+        "scan_and_save": 2042179,
+        "startup_help": 16935
+      },
+      "files": 8192,
+      "logical_bytes": 2097152,
+      "page_items": 100,
+      "process_resources": {
+        "checked_stats": {
+          "kernel_cpu_100ns": 468750,
+          "peak_working_set_bytes": 14786560,
+          "process_wall_100ns": 1764058,
+          "user_cpu_100ns": 0
+        },
+        "csv_page": {
+          "kernel_cpu_100ns": 156250,
+          "peak_working_set_bytes": 15073280,
+          "process_wall_100ns": 484088,
+          "user_cpu_100ns": 312500
+        },
+        "query_page": {
+          "kernel_cpu_100ns": 312500,
+          "peak_working_set_bytes": 14880768,
+          "process_wall_100ns": 1312872,
+          "user_cpu_100ns": 156250
+        },
+        "scan_and_save": {
+          "kernel_cpu_100ns": 12031250,
+          "peak_working_set_bytes": 17285120,
+          "process_wall_100ns": 20244219,
+          "user_cpu_100ns": 2656250
+        },
+        "startup_help": {
+          "kernel_cpu_100ns": 156250,
+          "peak_working_set_bytes": 8228864,
+          "process_wall_100ns": 130674,
+          "user_cpu_100ns": 0
+        }
+      },
+      "run": 1,
+      "side": "candidate"
+    },
+    {
+      "commands_succeeded": 5,
+      "elapsed_us": {
+        "checked_stats": 240682,
+        "csv_page": 49338,
+        "query_page": 45393,
+        "scan_and_save": 1754886,
+        "startup_help": 15750
+      },
+      "files": 8192,
+      "logical_bytes": 2097152,
+      "page_items": 100,
+      "process_resources": {
+        "checked_stats": {
+          "kernel_cpu_100ns": 312500,
+          "peak_working_set_bytes": 14827520,
+          "process_wall_100ns": 2384576,
+          "user_cpu_100ns": 0
+        },
+        "csv_page": {
+          "kernel_cpu_100ns": 312500,
+          "peak_working_set_bytes": 14987264,
+          "process_wall_100ns": 470085,
+          "user_cpu_100ns": 156250
+        },
+        "query_page": {
+          "kernel_cpu_100ns": 312500,
+          "peak_working_set_bytes": 14827520,
+          "process_wall_100ns": 434679,
+          "user_cpu_100ns": 0
+        },
+        "scan_and_save": {
+          "kernel_cpu_100ns": 12031250,
+          "peak_working_set_bytes": 17297408,
+          "process_wall_100ns": 17414053,
+          "user_cpu_100ns": 2187500
+        },
+        "startup_help": {
+          "kernel_cpu_100ns": 0,
+          "peak_working_set_bytes": 8245248,
+          "process_wall_100ns": 125913,
+          "user_cpu_100ns": 156250
+        }
+      },
+      "run": 1,
+      "side": "baseline"
+    },
+    {
+      "commands_succeeded": 5,
+      "elapsed_us": {
+        "checked_stats": 396475,
+        "csv_page": 52378,
+        "query_page": 52510,
+        "scan_and_save": 2075680,
+        "startup_help": 15476
+      },
+      "files": 8192,
+      "logical_bytes": 2097152,
+      "page_items": 100,
+      "process_resources": {
+        "checked_stats": {
+          "kernel_cpu_100ns": 156250,
+          "peak_working_set_bytes": 14786560,
+          "process_wall_100ns": 3937096,
+          "user_cpu_100ns": 156250
+        },
+        "csv_page": {
+          "kernel_cpu_100ns": 312500,
+          "peak_working_set_bytes": 15003648,
+          "process_wall_100ns": 495786,
+          "user_cpu_100ns": 156250
+        },
+        "query_page": {
+          "kernel_cpu_100ns": 468750,
+          "peak_working_set_bytes": 14831616,
+          "process_wall_100ns": 487034,
+          "user_cpu_100ns": 0
+        },
+        "scan_and_save": {
+          "kernel_cpu_100ns": 12187500,
+          "peak_working_set_bytes": 17149952,
+          "process_wall_100ns": 20550910,
+          "user_cpu_100ns": 2187500
+        },
+        "startup_help": {
+          "kernel_cpu_100ns": 0,
+          "peak_working_set_bytes": 8245248,
+          "process_wall_100ns": 118756,
+          "user_cpu_100ns": 0
+        }
+      },
+      "run": 2,
+      "side": "baseline"
+    },
+    {
+      "commands_succeeded": 5,
+      "elapsed_us": {
+        "checked_stats": 725766,
+        "csv_page": 63108,
+        "query_page": 46419,
+        "scan_and_save": 1803794,
+        "startup_help": 19540
+      },
+      "files": 8192,
+      "logical_bytes": 2097152,
+      "page_items": 100,
+      "process_resources": {
+        "checked_stats": {
+          "kernel_cpu_100ns": 0,
+          "peak_working_set_bytes": 14831616,
+          "process_wall_100ns": 7235392,
+          "user_cpu_100ns": 468750
+        },
+        "csv_page": {
+          "kernel_cpu_100ns": 312500,
+          "peak_working_set_bytes": 14991360,
+          "process_wall_100ns": 561533,
+          "user_cpu_100ns": 0
+        },
+        "query_page": {
+          "kernel_cpu_100ns": 312500,
+          "peak_working_set_bytes": 14852096,
+          "process_wall_100ns": 441138,
+          "user_cpu_100ns": 0
+        },
+        "scan_and_save": {
+          "kernel_cpu_100ns": 10156250,
+          "peak_working_set_bytes": 17240064,
+          "process_wall_100ns": 17982841,
+          "user_cpu_100ns": 3281250
+        },
+        "startup_help": {
+          "kernel_cpu_100ns": 0,
+          "peak_working_set_bytes": 8228864,
+          "process_wall_100ns": 117124,
+          "user_cpu_100ns": 0
+        }
+      },
+      "run": 2,
+      "side": "candidate"
+    },
+    {
+      "commands_succeeded": 5,
+      "elapsed_us": {
+        "checked_stats": 315251,
+        "csv_page": 54900,
+        "query_page": 55130,
+        "scan_and_save": 3172997,
+        "startup_help": 14568
+      },
+      "files": 8192,
+      "logical_bytes": 2097152,
+      "page_items": 100,
+      "process_resources": {
+        "checked_stats": {
+          "kernel_cpu_100ns": 156250,
+          "peak_working_set_bytes": 14794752,
+          "process_wall_100ns": 3118441,
+          "user_cpu_100ns": 781250
+        },
+        "csv_page": {
+          "kernel_cpu_100ns": 312500,
+          "peak_working_set_bytes": 15007744,
+          "process_wall_100ns": 525927,
+          "user_cpu_100ns": 156250
+        },
+        "query_page": {
+          "kernel_cpu_100ns": 468750,
+          "peak_working_set_bytes": 14835712,
+          "process_wall_100ns": 523021,
+          "user_cpu_100ns": 156250
+        },
+        "scan_and_save": {
+          "kernel_cpu_100ns": 14687500,
+          "peak_working_set_bytes": 17170432,
+          "process_wall_100ns": 31628058,
+          "user_cpu_100ns": 3281250
+        },
+        "startup_help": {
+          "kernel_cpu_100ns": 0,
+          "peak_working_set_bytes": 8228864,
+          "process_wall_100ns": 112283,
+          "user_cpu_100ns": 312500
+        }
+      },
+      "run": 3,
+      "side": "candidate"
+    },
+    {
+      "commands_succeeded": 5,
+      "elapsed_us": {
+        "checked_stats": 306296,
+        "csv_page": 74762,
+        "query_page": 84064,
+        "scan_and_save": 2528766,
+        "startup_help": 13640
+      },
+      "files": 8192,
+      "logical_bytes": 2097152,
+      "page_items": 100,
+      "process_resources": {
+        "checked_stats": {
+          "kernel_cpu_100ns": 312500,
+          "peak_working_set_bytes": 14786560,
+          "process_wall_100ns": 3032341,
+          "user_cpu_100ns": 0
+        },
+        "csv_page": {
+          "kernel_cpu_100ns": 156250,
+          "peak_working_set_bytes": 15073280,
+          "process_wall_100ns": 711782,
+          "user_cpu_100ns": 312500
+        },
+        "query_page": {
+          "kernel_cpu_100ns": 0,
+          "peak_working_set_bytes": 14770176,
+          "process_wall_100ns": 809763,
+          "user_cpu_100ns": 781250
+        },
+        "scan_and_save": {
+          "kernel_cpu_100ns": 15625000,
+          "peak_working_set_bytes": 17141760,
+          "process_wall_100ns": 25177006,
+          "user_cpu_100ns": 3750000
+        },
+        "startup_help": {
+          "kernel_cpu_100ns": 0,
+          "peak_working_set_bytes": 8278016,
+          "process_wall_100ns": 116613,
+          "user_cpu_100ns": 0
+        }
+      },
+      "run": 3,
+      "side": "baseline"
+    },
+    {
+      "commands_succeeded": 5,
+      "elapsed_us": {
+        "checked_stats": 232434,
+        "csv_page": 62435,
+        "query_page": 151215,
+        "scan_and_save": 2753519,
+        "startup_help": 13165
+      },
+      "files": 8192,
+      "logical_bytes": 2097152,
+      "page_items": 100,
+      "process_resources": {
+        "checked_stats": {
+          "kernel_cpu_100ns": 156250,
+          "peak_working_set_bytes": 14807040,
+          "process_wall_100ns": 2304261,
+          "user_cpu_100ns": 0
+        },
+        "csv_page": {
+          "kernel_cpu_100ns": 312500,
+          "peak_working_set_bytes": 14999552,
+          "process_wall_100ns": 603964,
+          "user_cpu_100ns": 0
+        },
+        "query_page": {
+          "kernel_cpu_100ns": 0,
+          "peak_working_set_bytes": 14864384,
+          "process_wall_100ns": 1493385,
+          "user_cpu_100ns": 468750
+        },
+        "scan_and_save": {
+          "kernel_cpu_100ns": 13125000,
+          "peak_working_set_bytes": 17305600,
+          "process_wall_100ns": 27422613,
+          "user_cpu_100ns": 3281250
+        },
+        "startup_help": {
+          "kernel_cpu_100ns": 0,
+          "peak_working_set_bytes": 8265728,
+          "process_wall_100ns": 107454,
+          "user_cpu_100ns": 0
+        }
+      },
+      "run": 4,
+      "side": "baseline"
+    },
+    {
+      "commands_succeeded": 5,
+      "elapsed_us": {
+        "checked_stats": 204008,
+        "csv_page": 196067,
+        "query_page": 48000,
+        "scan_and_save": 2123515,
+        "startup_help": 14884
+      },
+      "files": 8192,
+      "logical_bytes": 2097152,
+      "page_items": 100,
+      "process_resources": {
+        "checked_stats": {
+          "kernel_cpu_100ns": 156250,
+          "peak_working_set_bytes": 14827520,
+          "process_wall_100ns": 1993587,
+          "user_cpu_100ns": 312500
+        },
+        "csv_page": {
+          "kernel_cpu_100ns": 0,
+          "peak_working_set_bytes": 15028224,
+          "process_wall_100ns": 1932548,
+          "user_cpu_100ns": 312500
+        },
+        "query_page": {
+          "kernel_cpu_100ns": 156250,
+          "peak_working_set_bytes": 14819328,
+          "process_wall_100ns": 454445,
+          "user_cpu_100ns": 312500
+        },
+        "scan_and_save": {
+          "kernel_cpu_100ns": 11250000,
+          "peak_working_set_bytes": 17362944,
+          "process_wall_100ns": 21048880,
+          "user_cpu_100ns": 2812500
+        },
+        "startup_help": {
+          "kernel_cpu_100ns": 156250,
+          "peak_working_set_bytes": 8237056,
+          "process_wall_100ns": 123575,
+          "user_cpu_100ns": 0
+        }
+      },
+      "run": 4,
+      "side": "candidate"
+    },
+    {
+      "commands_succeeded": 5,
+      "elapsed_us": {
+        "checked_stats": 216699,
+        "csv_page": 51914,
+        "query_page": 50651,
+        "scan_and_save": 1785059,
+        "startup_help": 15812
+      },
+      "files": 8192,
+      "logical_bytes": 2097152,
+      "page_items": 100,
+      "process_resources": {
+        "checked_stats": {
+          "kernel_cpu_100ns": 156250,
+          "peak_working_set_bytes": 14827520,
+          "process_wall_100ns": 2133321,
+          "user_cpu_100ns": 0
+        },
+        "csv_page": {
+          "kernel_cpu_100ns": 0,
+          "peak_working_set_bytes": 15048704,
+          "process_wall_100ns": 495188,
+          "user_cpu_100ns": 468750
+        },
+        "query_page": {
+          "kernel_cpu_100ns": 312500,
+          "peak_working_set_bytes": 14823424,
+          "process_wall_100ns": 483594,
+          "user_cpu_100ns": 156250
+        },
+        "scan_and_save": {
+          "kernel_cpu_100ns": 12031250,
+          "peak_working_set_bytes": 17330176,
+          "process_wall_100ns": 17792881,
+          "user_cpu_100ns": 2968750
+        },
+        "startup_help": {
+          "kernel_cpu_100ns": 0,
+          "peak_working_set_bytes": 8241152,
+          "process_wall_100ns": 120565,
+          "user_cpu_100ns": 0
+        }
+      },
+      "run": 5,
+      "side": "candidate"
+    },
+    {
+      "commands_succeeded": 5,
+      "elapsed_us": {
+        "checked_stats": 412171,
+        "csv_page": 49153,
+        "query_page": 51641,
+        "scan_and_save": 1697638,
+        "startup_help": 13340
+      },
+      "files": 8192,
+      "logical_bytes": 2097152,
+      "page_items": 100,
+      "process_resources": {
+        "checked_stats": {
+          "kernel_cpu_100ns": 625000,
+          "peak_working_set_bytes": 14802944,
+          "process_wall_100ns": 4077061,
+          "user_cpu_100ns": 312500
+        },
+        "csv_page": {
+          "kernel_cpu_100ns": 156250,
+          "peak_working_set_bytes": 15003648,
+          "process_wall_100ns": 469134,
+          "user_cpu_100ns": 156250
+        },
+        "query_page": {
+          "kernel_cpu_100ns": 312500,
+          "peak_working_set_bytes": 14778368,
+          "process_wall_100ns": 440181,
+          "user_cpu_100ns": 0
+        },
+        "scan_and_save": {
+          "kernel_cpu_100ns": 10000000,
+          "peak_working_set_bytes": 17313792,
+          "process_wall_100ns": 16899866,
+          "user_cpu_100ns": 3437500
+        },
+        "startup_help": {
+          "kernel_cpu_100ns": 0,
+          "peak_working_set_bytes": 8253440,
+          "process_wall_100ns": 109776,
+          "user_cpu_100ns": 156250
+        }
+      },
+      "run": 5,
+      "side": "baseline"
+    }
+  ],
+  "schema_version": 2,
+  "warmup_per_size_and_side": 1,
+  "startedUtc": "2026-11-29T17:49:53.7119171Z",
+  "completedUtc": "2026-11-29T17:51:00.5366785Z",
+  "scope": "Five measured pairs per size. Each command runs in a new CLI process; both sides reuse the same temporary fixture files. Process wall time, CPU and peak working set come from the Windows child handle after exit. Page working sets may include shared pages. No steady-state, device or real-workload inference.",
+  "baseline": {
+    "sourceCommit": "c90ba353da935d796c41e2cb8cec1e96adc3925d",
+    "cliSha256": "1E0CBB48EF512231E9F314A934625F8C7AD9A24CF3E77DFC8B62147A3B5D9493"
+  },
+  "candidate": {
+    "sourceCommit": "7895e2014d62c03929637182ee21e343205f06f0",
+    "cliSha256": "9EC31A366A83C2837DD1B126F95044745D2969727B98A8A4862C50C4AF94B3DF"
+  },
+  "driverSha256": "B5A9B9B31F5E8287F9099B7EBF40CE1111F2523CDB92EC339584D301A66C7E9E",
+  "summary": {
+    "1024": {
+      "baseline": {
+        "startup_help": {
+          "processWallMs": {
+            "minimum": 10.8639,
+            "median": 12.519,
+            "maximum": 13.2445
+          },
+          "cpuMs": {
+            "minimum": 0.0,
+            "median": 15.625,
+            "maximum": 15.625
+          },
+          "peakWorkingSetBytes": {
+            "minimum": 8241152.0,
+            "median": 8245248.0,
+            "maximum": 8257536.0
+          }
+        },
+        "scan_and_save": {
+          "processWallMs": {
+            "minimum": 875.4257,
+            "median": 956.1039,
+            "maximum": 1167.4031
+          },
+          "cpuMs": {
+            "minimum": 218.75,
+            "median": 265.625,
+            "maximum": 328.125
+          },
+          "peakWorkingSetBytes": {
+            "minimum": 13946880.0,
+            "median": 14004224.0,
+            "maximum": 14032896.0
+          }
+        },
+        "checked_stats": {
+          "processWallMs": {
+            "minimum": 124.6852,
+            "median": 148.2737,
+            "maximum": 241.6298
+          },
+          "cpuMs": {
+            "minimum": 15.625,
+            "median": 31.25,
+            "maximum": 78.125
+          },
+          "peakWorkingSetBytes": {
+            "minimum": 10158080.0,
+            "median": 10178560.0,
+            "maximum": 10182656.0
+          }
+        },
+        "query_page": {
+          "processWallMs": {
+            "minimum": 35.2533,
+            "median": 36.3095,
+            "maximum": 40.5302
+          },
+          "cpuMs": {
+            "minimum": 15.625,
+            "median": 31.25,
+            "maximum": 62.5
+          },
+          "peakWorkingSetBytes": {
+            "minimum": 10407936.0,
+            "median": 10448896.0,
+            "maximum": 10457088.0
+          }
+        },
+        "csv_page": {
+          "processWallMs": {
+            "minimum": 35.707,
+            "median": 38.8792,
+            "maximum": 45.8296
+          },
+          "cpuMs": {
+            "minimum": 31.25,
+            "median": 31.25,
+            "maximum": 46.875
+          },
+          "peakWorkingSetBytes": {
+            "minimum": 10498048.0,
+            "median": 10526720.0,
+            "maximum": 10539008.0
+          }
+        }
+      },
+      "candidate": {
+        "startup_help": {
+          "processWallMs": {
+            "minimum": 10.6827,
+            "median": 11.37,
+            "maximum": 12.8408
+          },
+          "cpuMs": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 15.625
+          },
+          "peakWorkingSetBytes": {
+            "minimum": 8228864.0,
+            "median": 8232960.0,
+            "maximum": 8241152.0
+          }
+        },
+        "scan_and_save": {
+          "processWallMs": {
+            "minimum": 1028.2624,
+            "median": 1071.2631,
+            "maximum": 1450.1676
+          },
+          "cpuMs": {
+            "minimum": 234.375,
+            "median": 375.0,
+            "maximum": 421.875
+          },
+          "peakWorkingSetBytes": {
+            "minimum": 13287424.0,
+            "median": 13963264.0,
+            "maximum": 14016512.0
+          }
+        },
+        "checked_stats": {
+          "processWallMs": {
+            "minimum": 86.4408,
+            "median": 164.8146,
+            "maximum": 201.613
+          },
+          "cpuMs": {
+            "minimum": 15.625,
+            "median": 31.25,
+            "maximum": 62.5
+          },
+          "peakWorkingSetBytes": {
+            "minimum": 10145792.0,
+            "median": 10153984.0,
+            "maximum": 10174464.0
+          }
+        },
+        "query_page": {
+          "processWallMs": {
+            "minimum": 34.3475,
+            "median": 36.7899,
+            "maximum": 161.0338
+          },
+          "cpuMs": {
+            "minimum": 15.625,
+            "median": 31.25,
+            "maximum": 46.875
+          },
+          "peakWorkingSetBytes": {
+            "minimum": 10379264.0,
+            "median": 10416128.0,
+            "maximum": 10448896.0
+          }
+        },
+        "csv_page": {
+          "processWallMs": {
+            "minimum": 34.8035,
+            "median": 40.5726,
+            "maximum": 54.8518
+          },
+          "cpuMs": {
+            "minimum": 15.625,
+            "median": 31.25,
+            "maximum": 31.25
+          },
+          "peakWorkingSetBytes": {
+            "minimum": 10473472.0,
+            "median": 10514432.0,
+            "maximum": 10563584.0
+          }
+        }
+      }
+    },
+    "8192": {
+      "baseline": {
+        "startup_help": {
+          "processWallMs": {
+            "minimum": 10.7454,
+            "median": 11.6613,
+            "maximum": 12.5913
+          },
+          "cpuMs": {
+            "minimum": 0.0,
+            "median": 0.0,
+            "maximum": 15.625
+          },
+          "peakWorkingSetBytes": {
+            "minimum": 8245248.0,
+            "median": 8253440.0,
+            "maximum": 8278016.0
+          }
+        },
+        "scan_and_save": {
+          "processWallMs": {
+            "minimum": 1689.9866,
+            "median": 2055.091,
+            "maximum": 2742.2613
+          },
+          "cpuMs": {
+            "minimum": 1343.75,
+            "median": 1437.5,
+            "maximum": 1937.5
+          },
+          "peakWorkingSetBytes": {
+            "minimum": 17141760.0,
+            "median": 17297408.0,
+            "maximum": 17313792.0
+          }
+        },
+        "checked_stats": {
+          "processWallMs": {
+            "minimum": 230.4261,
+            "median": 303.2341,
+            "maximum": 407.7061
+          },
+          "cpuMs": {
+            "minimum": 15.625,
+            "median": 31.25,
+            "maximum": 93.75
+          },
+          "peakWorkingSetBytes": {
+            "minimum": 14786560.0,
+            "median": 14802944.0,
+            "maximum": 14827520.0
+          }
+        },
+        "query_page": {
+          "processWallMs": {
+            "minimum": 43.4679,
+            "median": 48.7034,
+            "maximum": 149.3385
+          },
+          "cpuMs": {
+            "minimum": 31.25,
+            "median": 46.875,
+            "maximum": 78.125
+          },
+          "peakWorkingSetBytes": {
+            "minimum": 14770176.0,
+            "median": 14827520.0,
+            "maximum": 14864384.0
+          }
+        },
+        "csv_page": {
+          "processWallMs": {
+            "minimum": 46.9134,
+            "median": 49.5786,
+            "maximum": 71.1782
+          },
+          "cpuMs": {
+            "minimum": 31.25,
+            "median": 46.875,
+            "maximum": 46.875
+          },
+          "peakWorkingSetBytes": {
+            "minimum": 14987264.0,
+            "median": 15003648.0,
+            "maximum": 15073280.0
+          }
+        }
+      },
+      "candidate": {
+        "startup_help": {
+          "processWallMs": {
+            "minimum": 11.2283,
+            "median": 12.0565,
+            "maximum": 13.0674
+          },
+          "cpuMs": {
+            "minimum": 0.0,
+            "median": 15.625,
+            "maximum": 31.25
+          },
+          "peakWorkingSetBytes": {
+            "minimum": 8228864.0,
+            "median": 8228864.0,
+            "maximum": 8241152.0
+          }
+        },
+        "scan_and_save": {
+          "processWallMs": {
+            "minimum": 1779.2881,
+            "median": 2024.4219,
+            "maximum": 3162.8058
+          },
+          "cpuMs": {
+            "minimum": 1343.75,
+            "median": 1468.75,
+            "maximum": 1796.875
+          },
+          "peakWorkingSetBytes": {
+            "minimum": 17170432.0,
+            "median": 17285120.0,
+            "maximum": 17362944.0
+          }
+        },
+        "checked_stats": {
+          "processWallMs": {
+            "minimum": 176.4058,
+            "median": 213.3321,
+            "maximum": 723.5392
+          },
+          "cpuMs": {
+            "minimum": 15.625,
+            "median": 46.875,
+            "maximum": 93.75
+          },
+          "peakWorkingSetBytes": {
+            "minimum": 14786560.0,
+            "median": 14827520.0,
+            "maximum": 14831616.0
+          }
+        },
+        "query_page": {
+          "processWallMs": {
+            "minimum": 44.1138,
+            "median": 48.3594,
+            "maximum": 131.2872
+          },
+          "cpuMs": {
+            "minimum": 31.25,
+            "median": 46.875,
+            "maximum": 62.5
+          },
+          "peakWorkingSetBytes": {
+            "minimum": 14819328.0,
+            "median": 14835712.0,
+            "maximum": 14880768.0
+          }
+        },
+        "csv_page": {
+          "processWallMs": {
+            "minimum": 48.4088,
+            "median": 52.5927,
+            "maximum": 193.2548
+          },
+          "cpuMs": {
+            "minimum": 31.25,
+            "median": 46.875,
+            "maximum": 46.875
+          },
+          "peakWorkingSetBytes": {
+            "minimum": 14991360.0,
+            "median": 15028224.0,
+            "maximum": 15073280.0
+          }
+        }
+      }
+    }
+  }
+}

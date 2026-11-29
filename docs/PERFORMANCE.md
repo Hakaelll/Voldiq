@@ -1,5 +1,11 @@
 # Performance measurements
 
+## Headless Windows process resources
+
+Five alternating pairs per size ran help, scan and snapshot save, statistics, a search page and a CSV page. The 20 measured workloads validated 100 command responses and their Windows process counters. Each side also ran one warm-up per size. The 1,024- and 8,192-file fixtures were owned temporary data.
+
+For the 8,192-file scan and save, the baseline and candidate CPU medians were 1437.5 and 1468.75 ms, with working-set peaks of 17297408 and 17285120 bytes at the median. Peak working set includes mapped pages and reflects the lifetime of one process. Short CPU readings are quantized. The fixtures compare whole commands and do not isolate an individual change or represent a sustained real workload. [Samples and ranges](../benchmarks/workbench-headless-resource-comparison.json)
+
 ## Portable Windows startup and idle resources
 
 Five alternating pairs used production Windows images, a fresh copy of the same three-capture database on every launch and one warm-up per image. The application trace gave a first-page-finished median of 3128 ms (range 2776–3490) and 3555 ms (range 2959–4292). The first-page timing ranges overlap. The trace can record process-ready before the first WebView page completes.
