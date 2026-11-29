@@ -1,0 +1,48 @@
+{
+  "checkedUtc": "2026-11-29T15:35:39.2927332Z",
+  "applied": true,
+  "scope": "Cargo release artifacts in this workspace only. Logical file bytes, not physical allocation or observed volume free-space change.",
+  "target": "C:\\Users\\yagol\\Documents\\GitHub\\Voldiq\\target\\release",
+  "before": {
+    "bytes": 3198479703,
+    "files": 6533
+  },
+  "after": {
+    "bytes": 92945880,
+    "files": 13
+  },
+  "removedBytes": 3105533823,
+  "preserved": [
+    {
+      "path": "voldiq.exe",
+      "bytes": 33931776,
+      "sha256": "4791A7CF3813B5C4FBB4D2CCCA76D0870616CF654C7195DDF0ED6D98726BF8D2"
+    },
+    {
+      "path": "voldiq-cli.exe",
+      "bytes": 8022528,
+      "sha256": "C008F63F5E534B1DC187498974AEF2959194808E19E48FE17711E60B9DA08878"
+    },
+    {
+      "path": "bundle/nsis/Voldiq_0.2.0_x64-setup.exe",
+      "bytes": 12192736,
+      "sha256": "29795F17BCD2C5392FCE8020933194E42B177977DC9B4455C49FF7CEC708FB15"
+    },
+    {
+      "path": "nsis/x64/installer.nsi",
+      "bytes": 31049,
+      "sha256": "0FA4D7934B0D75CD550EF0A050F0AECBCD5D841F032220AB36E3FEF63045C416"
+    }
+  ],
+  "removedPaths": [
+    ".fingerprint",
+    "build",
+    "deps",
+    "examples",
+    "incremental",
+    "voldiq.d",
+    "voldiq.pdb",
+    "voldiq_cli.pdb"
+  ],
+  "otherCachesTouched": false
+}

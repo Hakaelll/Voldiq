@@ -6,6 +6,8 @@ The desktop status row displays Pausing until the scan reaches a boundary with n
 
 Cancelling a replay keeps the live index and its recorded attribution. A saved checkpoint is loaded under the history lock, then the lock is released before replay. An interrupted saved replay publishes no analysis. The retained owned-directory fixture checks both cases with a synthetic checkpoint stopped before the volume opens. Real volume reads, native controls, keyboard interaction and scaling remain pending. [Source verification](../benchmarks/workbench-ntfs-pause-source.json)
 
+The portable Windows preview with the NTFS scan pause controls reached ready with zero TCP listeners. The preview was running after cleanup. 10 embedded non-HTML assets matched the production web build. The unsigned NSIS installer measures 12,192,736 bytes. Cleanup removed 3,105,533,823 logical bytes of inactive release artifacts and 0 bytes of closed previews. The current preview image and installer were preserved. [Startup](../benchmarks/native-ntfs-pause-preview.json) · [Default listener](../benchmarks/ntfs-pause-default-listener.json) · [Distribution](../benchmarks/distribution-ntfs-pause.json) · [Post-clean checks](../benchmarks/workspace-footprint-ntfs-pause.json)
+
 ## Shared search filters for custom cleanup rules
 
 A custom rule can apply the same search expression as indexed search and scheduled cleanup. The expression narrows the existing extension, modification age and minimum logical size criteria inside the saved native folder. Result ranking and plan preparation use the same compiled filter. Invalid syntax, missing evidence required by the query and interrupted evaluation produce explicit errors.
