@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Icon from './Icon.svelte';
   import type { GraphicCapture } from '../lib/graphic-export';
   import StorageMap from './StorageMap.svelte';
   import OverviewTrend from './OverviewTrend.svelte';
@@ -214,8 +215,8 @@
 {/snippet}
 
 {#snippet indexedSummary()}
-  <section class="indexed-summary">
-    <h2>{directory && directory.entry.id !== 0 ? directory.entry.name : 'Indexed scope'}</h2>
+  <section class="indexed-summary analysis-surface analysis-inset">
+    <h2><Icon name="folder" size={16} />{directory && directory.entry.id !== 0 ? directory.entry.name : 'Indexed scope'}</h2>
     <dl>
       <div class="indexed-total">
         <dt>Indexed logical size</dt>
@@ -325,9 +326,9 @@
         {@render indexedSummary()}
       {/if}
       {#if volume?.accessible}
-        <section class="volume-summary">
+        <section class="volume-summary analysis-surface analysis-inset">
           <div class="summary-heading">
-            <h2>Selected drive</h2>
+            <h2><Icon name="disk" size={16} />Selected drive</h2>
             <span title={volume.path}>{volume.name || volume.path}</span>
           </div>
           <div class="overview-volume-body">
@@ -380,9 +381,9 @@
       {#if !directory || directory.entry.id === 0}
         {@render indexedSummary()}
       {/if}
-      <section class="largest-panel">
+      <section class="largest-panel analysis-surface analysis-inset">
         <div class="panel-heading">
-          <h2>Largest items</h2>
+          <h2><Icon name="list" size={16} />Largest items</h2>
           <button
             class="quiet-action"
             disabled={!ranking.length}
@@ -421,8 +422,13 @@
               }
             }}
           >
-            <span class="item-swatch"></span>
-            <span class="ranking-name" title={path}>{entry.name}</span><strong
+            <span class="ranking-marker" aria-hidden="true">
+              <Icon name={rankedKind === 'directory' ? 'folder' : 'file'} size={15} />
+            </span>
+            <span class="ranking-label" title={path}>
+              <span class="ranking-name">{entry.name}</span>
+              <small>{path.replace(/[\\/][^\\/]+$/, '')}</small>
+            </span><strong
               >{bytes(entry.logical)}</strong
             >
             <span class="ranking-track" aria-hidden="true"
@@ -449,10 +455,10 @@
       {/if}
     </aside>
     <div class="overview-visuals">
-      <section class="type-panel">
+      <section class="type-panel analysis-surface analysis-inset">
         <div class="panel-heading">
           <div>
-            <h2>File types by size</h2>
+            <h2><Icon name="overview" size={16} />File types by size</h2>
             <p class="sr-only">
               {bytes(types.total_bytes)} logical · {types.total_files.toLocaleString()} files
             </p>
@@ -491,7 +497,7 @@
           </div>
         </div>
       </section>
-      <section class="map-panel" aria-busy={!directory}>
+      <section class="map-panel analysis-surface analysis-inset" aria-busy={!directory}>
         {#if directory}<StorageMap
             {onexport}
             {exportDisabled}

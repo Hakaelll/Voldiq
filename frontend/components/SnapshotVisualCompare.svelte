@@ -183,7 +183,7 @@
 </script>
 
 <section
-  class="panel snapshot-visual"
+  class="panel snapshot-visual analysis-surface"
   aria-label="Visual snapshot comparison"
   tabindex="-1"
   bind:this={region}

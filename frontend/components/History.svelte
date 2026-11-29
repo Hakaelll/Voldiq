@@ -577,7 +577,7 @@
       <div class="history-captures">
         {#if chart}
           {@const plotPoints = chart.points.map((point) => `${point.x},${point.y}`).join(' ')}
-          <section class="panel history-trend" aria-label="Recorded logical size">
+          <section class="panel history-trend analysis-surface" aria-label="Recorded logical size">
             <div class="panel-heading">
               <h2>Measured logical size</h2>
               <span

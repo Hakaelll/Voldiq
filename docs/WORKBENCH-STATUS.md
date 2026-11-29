@@ -1,5 +1,11 @@
 # Storage workbench status
 
+## Desktop analytical surfaces
+
+Overview pairs a compact title with panels for drive usage, indexed scope, file types, maps and rankings. Ranking rows show the parent path. The inset sidebar uses the existing destinations, collapse controls and keyboard names. Explorer groups related chart controls near the viewport. Applications places the plot and selected item in the same panel. History uses the shared surface for trends and snapshot comparisons. Media rows add exact observed totals and a breakdown bar.
+
+Svelte fixture cases exercised the two sidebar modes, indexed coverage, map controls, ranked paths, application charts, forecasts and media attribution. Fourteen literal foreground and surface pairs met the 4.5:1 contrast threshold in light and dark. Native visual review, keyboard interaction and scaling remain manual. [TreeMap desktop views](https://github.com/Prithvi-Web/TreeMap-Disk-Visualizer#readme)
+
 ## Windows preview for Skyline and Overview
 
 Source `6c2db39` passed all six project checks and eight behavior tests in the Windows session. Its portable preview reached ready with 13 generated files in a saved capture and zero default TCP listeners. The verified x64 installer contains the Microsoft WebView2 bootstrapper and measures 12218372 bytes. Cleanup removed 3104848026 logical bytes from the inactive release cache. The preview remained open after cleanup. Populated visual review, keyboard interaction and Windows scaling remain manual.

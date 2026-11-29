@@ -195,7 +195,7 @@
 {/if}
 
 {#snippet volumeTrend()}
-  <section class="panel history-extended-trend" aria-labelledby="volume-trend-heading">
+  <section class="panel history-extended-trend analysis-surface" aria-labelledby="volume-trend-heading">
     <div class="panel-heading">
       <h3 id="volume-trend-heading">Volume free space</h3>
       {#if volumeLatest}
@@ -301,7 +301,7 @@
 {:else if !last || !first}
   <p>No captures in this scope have a known measurement date.</p>
 {:else}
-  <section class="panel history-trend history-extended-trend" aria-label="Logical size over time">
+  <section class="panel history-trend history-extended-trend analysis-surface" aria-label="Logical size over time">
     <div class="panel-heading">
       <h3>Logical size over time</h3>
       <span>{formatStorageBytes(last.logical)} · {short(last.measured_at)} UTC</span>
@@ -440,7 +440,7 @@
 
   {#if active}
     <section
-      class="panel history-extended-trend trend-changes"
+      class="panel history-extended-trend trend-changes analysis-surface"
       aria-labelledby="trend-change-title"
     >
       <div class="panel-heading"><h3 id="trend-change-title">Changes between scans</h3></div>

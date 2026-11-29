@@ -2,6 +2,7 @@
   import { invoke } from '@tauri-apps/api/core';
   import { tick } from 'svelte';
   import { applicationBytes } from '../lib/applications';
+  import { CHART_PAINTS } from '../lib/chart-colors';
   import type { GameLibraryReport } from '../lib/game-libraries';
   import type { MediaLibraryReport, MediaCategory } from '../lib/media-libraries';
   import type { IndexId } from '../lib/index-context';
@@ -31,13 +32,13 @@
     darktable: 'darktable',
     raw_therapee: 'RawTherapee',
   };
-  const categories: Record<MediaCategory, string> = {
-    source_images: 'Source images',
-    derivatives: 'Derivatives',
-    previews: 'Previews',
-    proxies: 'Smart previews / proxies',
-    catalog: 'Catalog and edit data',
-    edit_profiles: 'Editing profiles and sidecars',
+  const categories: Record<MediaCategory, { label: string; color: string }> = {
+    source_images: { label: 'Source images', color: CHART_PAINTS.image.fill },
+    derivatives: { label: 'Derivatives', color: CHART_PAINTS.code.fill },
+    previews: { label: 'Previews', color: CHART_PAINTS.document.fill },
+    proxies: { label: 'Smart previews / proxies', color: CHART_PAINTS.archive.fill },
+    catalog: { label: 'Catalog and edit data', color: CHART_PAINTS.neutral.fill },
+    edit_profiles: { label: 'Editing profiles and sidecars', color: CHART_PAINTS.audio.fill },
   };
   let section = $state<'games' | 'media'>('games');
   let position = $state<{ identity: string; offset: number } | null>(null);
@@ -208,21 +209,47 @@
                 </dl>
               {/if}
             {:else}
-              <div class="game-name">
-                <button
-                  title={item.path}
-                  onclick={() => onopen(item.folder)}
-                  disabled={loadState === 'loading'}>{item.name}</button
-                >
-                <small
-                  >{providers[item.provider]}{item.partial ? ' · Partial attribution' : ''}</small
-                >
+              {@const total = item.sizes.reduce((sum, row) => sum + BigInt(row.logical_bytes), 0n)}
+              <div class="game-row">
+                <div class="game-name">
+                  <button
+                    title={item.path}
+                    onclick={() => onopen(item.folder)}
+                    disabled={loadState === 'loading'}>{item.name}</button
+                  >
+                  <small
+                    >{providers[item.provider]}{item.partial ? ' · Partial attribution' : ''}</small
+                  >
+                </div>
+                {#if item.sizes.length}
+                  <div class="installation">
+                    <small>{item.partial ? 'Observed subtotal' : 'Observed total'}</small>
+                    <strong title={`${total} bytes`}>{size(total.toString())}</strong>
+                  </div>
+                {/if}
               </div>
               {#if item.sizes.length}
-                <dl>
+                {#if total > 0n}
+                  <div class="media-composition" aria-hidden="true">
+                    {#each item.sizes as bucket (bucket.category)}
+                      <span
+                        style:width={`${(Number(bucket.logical_bytes) / Number(total)) * 100}%`}
+                        style:background={categories[bucket.category].color}
+                      ></span>
+                    {/each}
+                  </div>
+                {/if}
+                <dl class="media-breakdown">
                   {#each item.sizes as bucket (bucket.category)}
                     <div>
-                      <dt>{categories[bucket.category]}</dt>
+                      <dt>
+                        <span
+                          class="category-swatch"
+                          style:background={categories[bucket.category].color}
+                          aria-hidden="true"
+                        ></span>
+                        {categories[bucket.category].label}
+                      </dt>
                       <dd>{size(bucket.logical_bytes)}</dd>
                     </div>
                   {/each}
@@ -365,6 +392,26 @@
   .installation {
     display: grid;
     text-align: right;
+  }
+  .media-composition {
+    display: flex;
+    height: 6px;
+    overflow: hidden;
+    margin-top: 9px;
+    border-radius: 3px;
+  }
+  .media-composition > span {
+    flex: 0 0 auto;
+  }
+  .media-breakdown dt {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .category-swatch {
+    flex: 0 0 7px;
+    height: 7px;
+    border-radius: 2px;
   }
   dl {
     display: flex;

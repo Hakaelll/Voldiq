@@ -263,7 +263,7 @@
     {#if page.partial_index}<p class="application-notice">
         Partial or provisional index. Totals describe observed records, not the whole disk.
       </p>{/if}
-    <div class="application-workspace">
+    <div class="application-workspace analysis-surface analysis-inset">
       <section class="application-chart" aria-labelledby="application-chart-heading">
         <div class="chart-heading">
           <h3 id="application-chart-heading">Indexed size and file count</h3>
