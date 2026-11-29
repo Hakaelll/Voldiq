@@ -145,7 +145,7 @@ fn supported_profile_image(stem: &str, ext: &str, allow_raw: bool) -> bool {
 
 fn sidecar_targets(name: &str) -> Option<(String, Option<String>)> {
     let name = name.to_lowercase();
-    let image = name.strip_suffix(".xmp")?;
+    let (image, _) = name.rsplit_once('.')?;
     let (stem, extension) = image.rsplit_once('.')?;
     if !supported_profile_image(stem, extension, true) {
         return None;
@@ -239,7 +239,7 @@ fn candidate<'a>(index: &'a Index, entry: &'a Entry) -> Option<(&'a Entry, Signa
         return None;
     }
     let (stem, extension) = entry.name.rsplit_once('.')?;
-    if !["lrcat", "db", "pp3", "xmp"]
+    if !["lrcat", "db", "pp3", "xmp", "dtdata"]
         .iter()
         .any(|kind| extension.eq_ignore_ascii_case(kind))
     {
@@ -253,7 +253,7 @@ fn candidate<'a>(index: &'a Index, entry: &'a Entry) -> Option<(&'a Entry, Signa
         && darktable_directory(index, directory)
     {
         Signature::Darktable
-    } else if extension.eq_ignore_ascii_case("xmp") {
+    } else if extension.eq_ignore_ascii_case("xmp") || extension.eq_ignore_ascii_case("dtdata") {
         let (target, alternate) = sidecar_targets(&entry.name)?;
         Signature::Profile {
             target,
@@ -300,7 +300,13 @@ pub(in crate::libraries) fn signatures(
             }
         ) {
             if sidecars.len() < SIGNATURE_LIMIT {
-                sidecars.push(entry.id);
+                sidecars.push((
+                    entry.id,
+                    entry
+                        .name
+                        .rsplit_once('.')
+                        .is_some_and(|(_, ext)| ext.eq_ignore_ascii_case("dtdata")),
+                ));
             }
             continue;
         }
@@ -327,7 +333,7 @@ pub(in crate::libraries) fn signatures(
             break;
         }
     }
-    for id in sidecars {
+    for (id, is_mask_archive) in sidecars {
         if cancel.load(Ordering::Relaxed) {
             return None;
         }
@@ -336,9 +342,13 @@ pub(in crate::libraries) fn signatures(
         }
         if authorize(id) {
             inspected += 1;
-            if read_indexed_prefix(index, id, PROFILE_PREFIX)
-                .is_ok_and(|bytes| darktable_sidecar(&bytes))
-            {
+            if read_indexed_prefix(index, id, PROFILE_PREFIX).is_ok_and(|bytes| {
+                if is_mask_archive {
+                    super::dtdata::matches_header(&bytes)
+                } else {
+                    darktable_sidecar(&bytes)
+                }
+            }) {
                 known.insert(id);
             }
         }

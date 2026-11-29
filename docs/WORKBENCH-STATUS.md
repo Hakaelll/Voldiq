@@ -12,11 +12,17 @@ File types and the map now form a continuous column beside the drive readings an
 
 The city uses a shallow base and places idle labels directly on exposed roofs. The focused label retains its name and size on a panel. Synthetic Canvas and SVG renders covered the 1000 × 700 light view and the 680 × 460 dark view with an active selection. The light fixture hides the Report.pdf label where it would cross onto Video.mp4. The four other map exports retained identical SVG hashes. Native WebView rendering, keyboard interaction and Windows display scaling remain open. [TreeMap Disk City](https://github.com/Prithvi-Web/TreeMap-Disk-Visualizer#readme) · [MapLibre 3D buildings](https://maplibre.org/maplibre-gl-js/docs/examples/display-buildings-in-3d/)
 
+## Darktable mask sidecars
+
+Media libraries includes supported darktable DTDATA mask archives in editing sizes. A bounded header check looks for the version record and an adjacent named image member. It supports stored and DEFLATE version records. The reader never extracts the mask. The same indexed folder, unambiguous source image and capture authorization checks still apply. Missing or unsupported signatures stay unattributed. [darktable DTDATA format](https://github.com/darktable-org/darktable/blob/master/dev-doc/dtdata_sidecar.md)
+
+The Windows history fixture checks recognized mask archives, an unrelated ZIP namesake, a valid archive outside the selected folder, refusal to capture a denied archive and the same recorded total after the original sidecar is removed. An independent probe recognizes the upstream test archive and an owned stored archive and rejects a truncated prefix and a changed version member name. Native interaction remains manual. [Source verification](../benchmarks/workbench-darktable-dtdata-source.json)
+
 ## Darktable editing sidecars
 
 Media libraries lists darktable XMP editing files beside their source images when both appear in the same indexed folder. The bounded signature check uses the darktable version attribute in RDF. The association accepts the base name and numbered edits. When both possible source names are present, the association stays unresolved. Multiple editing files count the same source image once. Recorded captures keep the verified sidecar evidence so they can be read without reopening the files. [darktable sidecar manual](https://docs.darktable.org/usermanual/5.8/en/overview/sidecar-files/sidecar/) · [darktable XMP implementation](https://github.com/darktable-org/darktable/blob/master/src/common/exif.cc)
 
-The retained Windows history fixture exercises exact source and sidecar totals, numbered edits, ambiguous originals, a foreign XMP namespace, folder scope, and reopening after a sidecar is removed. Native interaction and DTDATA support remain pending. [Source and fixture verification](../benchmarks/workbench-darktable-sidecar-source.json)
+The retained Windows history fixture exercises exact source and sidecar totals, numbered edits, ambiguous originals, a foreign XMP namespace, folder scope, and reopening after a sidecar is removed. Native interaction remains pending. [Source and fixture verification](../benchmarks/workbench-darktable-sidecar-source.json)
 
 ## Combined Windows workbench preview
 

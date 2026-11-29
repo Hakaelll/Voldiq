@@ -4,6 +4,8 @@ use serde::Serialize;
 use std::sync::atomic::{AtomicBool, Ordering};
 
 #[cfg(windows)]
+mod dtdata;
+#[cfg(windows)]
 pub(super) mod indexed;
 
 #[derive(Serialize)]

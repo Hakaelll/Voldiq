@@ -1,0 +1,83 @@
+{
+  "checkedUtc": "2026-11-29T22:24:59.8458485Z",
+  "startedUtc": "2026-11-29T22:01:38.9886574Z",
+  "checkoutCommit": "2666b2588fa055632efe9002c28d16674e2500ac",
+  "rustProfile": "release",
+  "cargoOffline": true,
+  "nativeFeature": "voldiq/production",
+  "verificationScriptSha256": "A6BD1001EF7909A25DB87843F74BDF1AB7A24428999F2A0BFBE4B12CC5C37025",
+  "scope": "Source checks, automated behavior tests and frontend build. Native UI, performance targets and installer acceptance are separate.",
+  "checks": [
+    {
+      "name": "Rust formatting",
+      "exitCode": 0,
+      "elapsedSeconds": 3.842
+    },
+    {
+      "name": "Frontend types and accessibility diagnostics",
+      "exitCode": 0,
+      "elapsedSeconds": 23.359
+    },
+    {
+      "name": "Frontend behavior tests",
+      "exitCode": 0,
+      "elapsedSeconds": 0.839
+    },
+    {
+      "name": "Production frontend build",
+      "exitCode": 0,
+      "elapsedSeconds": 8.44
+    },
+    {
+      "name": "Workspace Rust tests",
+      "exitCode": 0,
+      "elapsedSeconds": 1259.306
+    },
+    {
+      "name": "Strict workspace Clippy",
+      "exitCode": 0,
+      "elapsedSeconds": 104.999
+    }
+  ],
+  "sourceInputs": [
+    {
+      "path": "crates/voldiq-core/src/libraries/media.rs",
+      "sha256": "F7FB7949BD23BFBC2146590C63CBB480118342F5EA062D3F0A0D52B3D54D6BE2"
+    },
+    {
+      "path": "crates/voldiq-core/src/libraries/media/indexed.rs",
+      "sha256": "7A1A7C8F8D6DA50C00837964DB5238DA46229872309B47099D9B0F0258BFEF72"
+    },
+    {
+      "path": "crates/voldiq-core/src/libraries/media/dtdata.rs",
+      "sha256": "94EB714D43A4FB241C10E5588BD42F362DF1165D7243C06F529BFBEAEA5B7CFB"
+    },
+    {
+      "path": "crates/voldiq-core/tests/snapshots/darktable_fixture.rs",
+      "sha256": "9D2146CF36AA3D25E4D96A7C5ED3D8239321D870EB4685BF6CBC287C4FC84C1B"
+    },
+    {
+      "path": "docs/WORKBENCH-STATUS.md",
+      "sha256": "5242C370D62BFF817581DBCB1A82EECEF0B1E39D6E774FABF488834FBE4E0498"
+    },
+    {
+      "path": "docs/WORKBENCH-COVERAGE.md",
+      "sha256": "1CA99460A9E9BC90C54CA30918E238163AD8245F25A394D5FB8AA43C404851C4"
+    }
+  ],
+  "formatProbe": {
+    "patchSha256": "05EE73F775C3005FF80EA0A0F1D206D0B7BEE178713C86427873FD5C46F815B5",
+    "moduleSha256": "94EB714D43A4FB241C10E5588BD42F362DF1165D7243C06F529BFBEAEA5B7CFB",
+    "checkedUtc": "2026-11-29T21:02:40.2372408Z",
+    "fixtures": [
+      "official deflated archive with a data descriptor",
+      "owned stored archive"
+    ],
+    "negativeChecks": [
+      "truncated local header",
+      "version member name mismatch"
+    ],
+    "maskPayloadDecoded": false,
+    "reference": "https://github.com/darktable-org/darktable-tests/tree/master/0181-external-raster-mask"
+  }
+}
