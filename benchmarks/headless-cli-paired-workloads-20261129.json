@@ -1,0 +1,443 @@
+{
+  "schemaVersion": 1,
+  "startedUtc": "2026-11-29T15:36:00.6315625Z",
+  "completedUtc": "2026-11-29T15:37:04.5661974Z",
+  "baseline": {
+    "checkoutCommit": "e388d1270f59f2fe597fbef6aa28dacf21d3e874",
+    "cliSha256": "1426C92776F16C858DF02A7AACA092D8A9DA41C00ECF7AB26D8C5BA3025D11CE"
+  },
+  "candidate": {
+    "checkoutCommit": "73510f5d0b5d51266b751d3562f0553ed0c8a239",
+    "cliSha256": "C008F63F5E534B1DC187498974AEF2959194808E19E48FE17711E60B9DA08878"
+  },
+  "environment": {
+    "operatingSystem": "Microsoft Windows NT 10.0.26200.0",
+    "logicalProcessors": 8,
+    "filesystem": "NTFS",
+    "sampledCpuLoadBefore": [
+      7
+    ],
+    "sampledCpuLoadAfter": [
+      35
+    ]
+  },
+  "scope": "Five paired runs per size on synthetic nested folders with one warm-up per side. Process startup and full stdout capture included. New process and agent database on each workload; file fixtures reused. No physical-volume NTFS pause, GUI, cold-cache, device or real-workload claim.",
+  "commandsPerRun": 5,
+  "samples": [
+    {
+      "commands_succeeded": 5,
+      "elapsed_us": {
+        "checked_stats": 168431,
+        "csv_page": 43750,
+        "query_page": 43182,
+        "scan_and_save": 868607,
+        "startup_help": 13257
+      },
+      "files": 1024,
+      "logical_bytes": 262144,
+      "page_items": 100,
+      "run": 1,
+      "side": "candidate"
+    },
+    {
+      "commands_succeeded": 5,
+      "elapsed_us": {
+        "checked_stats": 140325,
+        "csv_page": 52523,
+        "query_page": 50236,
+        "scan_and_save": 1188465,
+        "startup_help": 13310
+      },
+      "files": 1024,
+      "logical_bytes": 262144,
+      "page_items": 100,
+      "run": 1,
+      "side": "baseline"
+    },
+    {
+      "commands_succeeded": 5,
+      "elapsed_us": {
+        "checked_stats": 631391,
+        "csv_page": 49905,
+        "query_page": 41899,
+        "scan_and_save": 1007791,
+        "startup_help": 16863
+      },
+      "files": 1024,
+      "logical_bytes": 262144,
+      "page_items": 100,
+      "run": 2,
+      "side": "baseline"
+    },
+    {
+      "commands_succeeded": 5,
+      "elapsed_us": {
+        "checked_stats": 126955,
+        "csv_page": 38797,
+        "query_page": 36033,
+        "scan_and_save": 916542,
+        "startup_help": 17513
+      },
+      "files": 1024,
+      "logical_bytes": 262144,
+      "page_items": 100,
+      "run": 2,
+      "side": "candidate"
+    },
+    {
+      "commands_succeeded": 5,
+      "elapsed_us": {
+        "checked_stats": 199882,
+        "csv_page": 45735,
+        "query_page": 40561,
+        "scan_and_save": 959421,
+        "startup_help": 12602
+      },
+      "files": 1024,
+      "logical_bytes": 262144,
+      "page_items": 100,
+      "run": 3,
+      "side": "candidate"
+    },
+    {
+      "commands_succeeded": 5,
+      "elapsed_us": {
+        "checked_stats": 140774,
+        "csv_page": 42514,
+        "query_page": 39878,
+        "scan_and_save": 1010922,
+        "startup_help": 16315
+      },
+      "files": 1024,
+      "logical_bytes": 262144,
+      "page_items": 100,
+      "run": 3,
+      "side": "baseline"
+    },
+    {
+      "commands_succeeded": 5,
+      "elapsed_us": {
+        "checked_stats": 30063,
+        "csv_page": 35124,
+        "query_page": 33352,
+        "scan_and_save": 1001067,
+        "startup_help": 16610
+      },
+      "files": 1024,
+      "logical_bytes": 262144,
+      "page_items": 100,
+      "run": 4,
+      "side": "baseline"
+    },
+    {
+      "commands_succeeded": 5,
+      "elapsed_us": {
+        "checked_stats": 124269,
+        "csv_page": 40385,
+        "query_page": 33094,
+        "scan_and_save": 888188,
+        "startup_help": 12546
+      },
+      "files": 1024,
+      "logical_bytes": 262144,
+      "page_items": 100,
+      "run": 4,
+      "side": "candidate"
+    },
+    {
+      "commands_succeeded": 5,
+      "elapsed_us": {
+        "checked_stats": 194981,
+        "csv_page": 38646,
+        "query_page": 37222,
+        "scan_and_save": 995637,
+        "startup_help": 15401
+      },
+      "files": 1024,
+      "logical_bytes": 262144,
+      "page_items": 100,
+      "run": 5,
+      "side": "candidate"
+    },
+    {
+      "commands_succeeded": 5,
+      "elapsed_us": {
+        "checked_stats": 27832,
+        "csv_page": 36997,
+        "query_page": 33891,
+        "scan_and_save": 907038,
+        "startup_help": 18129
+      },
+      "files": 1024,
+      "logical_bytes": 262144,
+      "page_items": 100,
+      "run": 5,
+      "side": "baseline"
+    },
+    {
+      "commands_succeeded": 5,
+      "elapsed_us": {
+        "checked_stats": 202222,
+        "csv_page": 55549,
+        "query_page": 56505,
+        "scan_and_save": 1842295,
+        "startup_help": 16781
+      },
+      "files": 8192,
+      "logical_bytes": 2097152,
+      "page_items": 100,
+      "run": 1,
+      "side": "candidate"
+    },
+    {
+      "commands_succeeded": 5,
+      "elapsed_us": {
+        "checked_stats": 206303,
+        "csv_page": 48455,
+        "query_page": 195234,
+        "scan_and_save": 1788775,
+        "startup_help": 12831
+      },
+      "files": 8192,
+      "logical_bytes": 2097152,
+      "page_items": 100,
+      "run": 1,
+      "side": "baseline"
+    },
+    {
+      "commands_succeeded": 5,
+      "elapsed_us": {
+        "checked_stats": 163799,
+        "csv_page": 48650,
+        "query_page": 48414,
+        "scan_and_save": 2041191,
+        "startup_help": 14421
+      },
+      "files": 8192,
+      "logical_bytes": 2097152,
+      "page_items": 100,
+      "run": 2,
+      "side": "baseline"
+    },
+    {
+      "commands_succeeded": 5,
+      "elapsed_us": {
+        "checked_stats": 201071,
+        "csv_page": 55841,
+        "query_page": 50269,
+        "scan_and_save": 1414531,
+        "startup_help": 15230
+      },
+      "files": 8192,
+      "logical_bytes": 2097152,
+      "page_items": 100,
+      "run": 2,
+      "side": "candidate"
+    },
+    {
+      "commands_succeeded": 5,
+      "elapsed_us": {
+        "checked_stats": 343346,
+        "csv_page": 48636,
+        "query_page": 54284,
+        "scan_and_save": 1648131,
+        "startup_help": 13853
+      },
+      "files": 8192,
+      "logical_bytes": 2097152,
+      "page_items": 100,
+      "run": 3,
+      "side": "candidate"
+    },
+    {
+      "commands_succeeded": 5,
+      "elapsed_us": {
+        "checked_stats": 188658,
+        "csv_page": 59070,
+        "query_page": 60098,
+        "scan_and_save": 1641842,
+        "startup_help": 20007
+      },
+      "files": 8192,
+      "logical_bytes": 2097152,
+      "page_items": 100,
+      "run": 3,
+      "side": "baseline"
+    },
+    {
+      "commands_succeeded": 5,
+      "elapsed_us": {
+        "checked_stats": 292604,
+        "csv_page": 80060,
+        "query_page": 126271,
+        "scan_and_save": 4288395,
+        "startup_help": 11981
+      },
+      "files": 8192,
+      "logical_bytes": 2097152,
+      "page_items": 100,
+      "run": 4,
+      "side": "baseline"
+    },
+    {
+      "commands_succeeded": 5,
+      "elapsed_us": {
+        "checked_stats": 945520,
+        "csv_page": 62804,
+        "query_page": 63275,
+        "scan_and_save": 2008999,
+        "startup_help": 13674
+      },
+      "files": 8192,
+      "logical_bytes": 2097152,
+      "page_items": 100,
+      "run": 4,
+      "side": "candidate"
+    },
+    {
+      "commands_succeeded": 5,
+      "elapsed_us": {
+        "checked_stats": 302006,
+        "csv_page": 64473,
+        "query_page": 52029,
+        "scan_and_save": 1831674,
+        "startup_help": 13450
+      },
+      "files": 8192,
+      "logical_bytes": 2097152,
+      "page_items": 100,
+      "run": 5,
+      "side": "candidate"
+    },
+    {
+      "commands_succeeded": 5,
+      "elapsed_us": {
+        "checked_stats": 174065,
+        "csv_page": 48615,
+        "query_page": 44572,
+        "scan_and_save": 2754995,
+        "startup_help": 12527
+      },
+      "files": 8192,
+      "logical_bytes": 2097152,
+      "page_items": 100,
+      "run": 5,
+      "side": "baseline"
+    }
+  ],
+  "summary": {
+    "1024": {
+      "baseline": {
+        "startup_help": {
+          "median_us": 16610,
+          "min_us": 13310,
+          "max_us": 18129
+        },
+        "scan_and_save": {
+          "median_us": 1007791,
+          "min_us": 907038,
+          "max_us": 1188465
+        },
+        "checked_stats": {
+          "median_us": 140325,
+          "min_us": 27832,
+          "max_us": 631391
+        },
+        "query_page": {
+          "median_us": 39878,
+          "min_us": 33352,
+          "max_us": 50236
+        },
+        "csv_page": {
+          "median_us": 42514,
+          "min_us": 35124,
+          "max_us": 52523
+        }
+      },
+      "candidate": {
+        "startup_help": {
+          "median_us": 13257,
+          "min_us": 12546,
+          "max_us": 17513
+        },
+        "scan_and_save": {
+          "median_us": 916542,
+          "min_us": 868607,
+          "max_us": 995637
+        },
+        "checked_stats": {
+          "median_us": 168431,
+          "min_us": 124269,
+          "max_us": 199882
+        },
+        "query_page": {
+          "median_us": 37222,
+          "min_us": 33094,
+          "max_us": 43182
+        },
+        "csv_page": {
+          "median_us": 40385,
+          "min_us": 38646,
+          "max_us": 45735
+        }
+      }
+    },
+    "8192": {
+      "baseline": {
+        "startup_help": {
+          "median_us": 12831,
+          "min_us": 11981,
+          "max_us": 20007
+        },
+        "scan_and_save": {
+          "median_us": 2041191,
+          "min_us": 1641842,
+          "max_us": 4288395
+        },
+        "checked_stats": {
+          "median_us": 188658,
+          "min_us": 163799,
+          "max_us": 292604
+        },
+        "query_page": {
+          "median_us": 60098,
+          "min_us": 44572,
+          "max_us": 195234
+        },
+        "csv_page": {
+          "median_us": 48650,
+          "min_us": 48455,
+          "max_us": 80060
+        }
+      },
+      "candidate": {
+        "startup_help": {
+          "median_us": 13853,
+          "min_us": 13450,
+          "max_us": 16781
+        },
+        "scan_and_save": {
+          "median_us": 1831674,
+          "min_us": 1414531,
+          "max_us": 2008999
+        },
+        "checked_stats": {
+          "median_us": 302006,
+          "min_us": 201071,
+          "max_us": 945520
+        },
+        "query_page": {
+          "median_us": 54284,
+          "min_us": 50269,
+          "max_us": 63275
+        },
+        "csv_page": {
+          "median_us": 55841,
+          "min_us": 48636,
+          "max_us": 64473
+        }
+      }
+    }
+  },
+  "interpretation": "All per-command ranges overlap across the five paired runs at each size. No consistent speed change was established. CPU load readings before and after are instantaneous samples."
+}
