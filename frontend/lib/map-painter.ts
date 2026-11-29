@@ -1,6 +1,7 @@
 import type { PaintSurface } from './paint-surface.ts';
 import {
   project,
+  screenToWorld,
   worldToScreen,
   createPicker,
   type Camera,
@@ -144,7 +145,7 @@ function label(
   box: Box,
   options: PaintOptions,
   occupied: Box[],
-  flat = false,
+  visibleRoof?: (point: Point) => boolean,
 ): void {
   const { width, height, selected, hovered, matches } = options;
   const active = rect.id === selected || rect.id === hovered;
@@ -153,6 +154,7 @@ function label(
   const text = `${rect.name}${rect.id < 0 ? ' · group' : ''}`;
   ctx.font = '600 12px "Segoe UI", sans-serif';
   const textWidth = ctx.measureText(text).width;
+  const onRoof = visibleRoof !== undefined && !active;
   if (!active && (box.width < textWidth + 18 || box.height < 38)) return;
   const x = Math.max(
     6,
@@ -163,16 +165,22 @@ function label(
   );
   const y = Math.max(6, Math.min(height - 44, box.y + box.height / 2 - 19));
   const area = { x, y, width: Math.min(textWidth + 20, 240), height: 38 };
+  if (visibleRoof && onRoof) {
+    for (const edge of [x + 8, x + area.width - 8]) {
+      if (!visibleRoof({ x: edge, y: y + 4 }) || !visibleRoof({ x: edge, y: y + 31 }))
+        return;
+    }
+  }
   if (!active && occupied.some((other) => intersects(area, other))) return;
   occupied.push(area);
   const onTile =
-    flat &&
+    !visibleRoof &&
     !dimmed &&
     x >= box.x &&
     y >= box.y &&
     x + area.width <= box.x + box.width &&
     y + area.height <= box.y + box.height;
-  if (!onTile) {
+  if (!onTile && !onRoof) {
     ctx.fillStyle = options.style.surface;
     ctx.fillRect(x, y, area.width, area.height);
     ctx.strokeStyle = active ? options.style.text : options.style.border;
@@ -183,7 +191,7 @@ function label(
   ctx.beginPath();
   ctx.rect(x + 8, y, area.width - 16, 38);
   ctx.clip();
-  ctx.fillStyle = onTile
+  ctx.fillStyle = onTile || onRoof
     ? visualPaint(rect, options.color, options.maximum, options.now).ink
     : options.style.text;
   ctx.fillText(text, x + 8, y + 15);
@@ -227,7 +235,7 @@ export function paintFlat(ctx: PaintSurface, options: PaintOptions): number {
       Number(b.rect.id === options.selected || b.rect.id === options.hovered) -
       Number(a.rect.id === options.selected || a.rect.id === options.hovered),
   ))
-    label(ctx, rect, box, options, occupied, true);
+    label(ctx, rect, box, options, occupied);
   return visible.length;
 }
 
@@ -283,9 +291,28 @@ export function paintCity(
     project({ x: 1000, y: 700, z: 0 }),
     project({ x: 0, y: 700, z: 0 }),
   ].map(screen);
+  const edgeDepth = Math.min(12, Math.max(4, options.camera.scale * 12));
+  ctx.save();
+  for (const edge of [1, 2]) {
+    const start = floor[edge];
+    const end = floor[edge + 1];
+    path(ctx, [
+      start,
+      end,
+      { x: end.x, y: end.y + edgeDepth },
+      { x: start.x, y: start.y + edgeDepth },
+    ]);
+    ctx.fillStyle = options.style.text;
+    ctx.globalAlpha = edge === 1 ? 0.18 : 0.1;
+    ctx.fill();
+  }
+  ctx.restore();
   path(ctx, floor);
   ctx.fillStyle = options.style.surface;
   ctx.fill();
+  ctx.strokeStyle = options.style.border;
+  ctx.lineWidth = 1;
+  ctx.stroke();
   ctx.save();
   path(ctx, floor);
   ctx.clip();
@@ -469,11 +496,8 @@ export function paintCity(
       roofBoxes.set(rect.id, bounds(face.original.map((v) => screen(project(v)))));
   }
   const occupied: Box[] = [];
-  let pick = pickers.get(scene);
-  if (!pick) {
-    pick = createPicker(scene.faces);
-    pickers.set(scene, pick);
-  }
+  const pick = pickers.get(scene) ?? createPicker(scene.faces);
+  pickers.set(scene, pick);
   for (const rect of [...options.rects].sort(
     (a, b) =>
       Number(b.id === options.selected || b.id === options.hovered) -
@@ -489,8 +513,12 @@ export function paintCity(
         z: roof.original[0].z,
       });
       const front = pick(center);
-      if (front?.node.id === rect.id && front.kind === 'roof')
-        label(ctx, rect, box, options, occupied);
+      if (front?.node.id === rect.id && front.kind === 'roof') {
+        label(ctx, rect, box, options, occupied, (point) => {
+          const face = pick(screenToWorld(point, options.camera));
+          return face?.node.id === rect.id && face.kind === 'roof';
+        });
+      }
     }
   }
   return visible.size;

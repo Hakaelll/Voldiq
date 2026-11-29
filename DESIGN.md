@@ -501,6 +501,8 @@ Skyline extends the existing storage explorer with a Canvas 2D architectural vie
 
 Storage representations use a compact segmented control, with camera controls on the viewport. The visual explorer keeps the heading, scan status and breadcrumb compact. The integrated rail collapses, and the 300px inspector becomes an overlay below 1200px. The paged file list remains available below the map or as a full view.
 
+Skyline sits on a thin, neutral base that follows the map theme. Labels sit directly on roofs when the text fits the exposed surface. The selected or hovered roof keeps a bordered label with its name and size.
+
 The canonical implementation is frontend/styles.css, frontend/components/StorageMap.svelte and frontend/lib/storage-map.ts. Technical details and evidence are documented in docs/SKYLINE.md; that file does not define a second visual system.
 
 ## Historical visual comparison
