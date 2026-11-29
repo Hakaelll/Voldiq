@@ -30,6 +30,12 @@ Start Live appears in Overview, Explorer and Large files when a live index is av
 
 Seven static markup cases verify idle, starting, watching, stopping and error presentations. The shared lifecycle and ownership tests remain in the source gate. Native interaction and keyboard focus still require acceptance. [Source verification](../benchmarks/workbench-contextual-live-controls-source.json)
 
+## Tracked-source Windows workload
+
+Five alternating pairs used the same archived revision of Voldiq's crates, desktop frontend and Tauri sources. The owned copy contained 423 regular files and 5125703 logical bytes. The query and CSV export checked the first 100 of 246 Rust files. No private files or repository internals were included.
+
+Windows process-lifetime scan-and-save medians were 1370.0008 ms (1139.6369–1581.2747) and 1204.5101 ms (922.9639–1522.1706). CPU and peak working set are recorded for each of the 50 validated commands. Cache state and other desktop work were uncontrolled. This is one real source-tree workload. It does not represent system-drive coverage or larger deployments. [Samples and provenance](../benchmarks/workbench-tracked-source-workload.json)
+
 ## Native report publication baseline
 
 Seven measured rounds per size rotate CSV, XLSX and PDF order after one warm-up per format. The Windows desktop publisher wrote 42 reports from generated indexes of 1,024 and 10,005 files. For 10,005 input rows, median publication was 75.59 ms for CSV, 428.25 ms for XLSX and 60.62 ms for PDF. The timings include flush and checked publication. CSV and XLSX output all matches. PDF ranks every match and prints the largest 50. Each full export was checked for row count and representative names, and independent PDF extraction verified both summary limits and order. This is a baseline for the local export pipeline. It excludes dialog interaction, real-volume scan time and multi-sheet inputs. [Samples and ranges](../benchmarks/workbench-native-export-baseline.json)
