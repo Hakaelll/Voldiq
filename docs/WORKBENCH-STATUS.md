@@ -12,6 +12,12 @@ The directory list shows Largest first and Name as visible text controls. The se
 
 The Windows checks exercised the five named Cargo locations under an owned Cargo home, parent and child junctions and absent roots. An owned indexed tree and reopened captures verified byte totals, nested scope and interpretation of older aggregate records. Local link counts, current use and recoverable bytes are separate measurements. Four static markup cases checked both order states, disabled controls and the zero-size legend. Native Developer Storage interaction and scaling remain unverified. [Verification record](../benchmarks/workbench-shared-build-stores-source.json)
 
+## Portable Windows startup and idle resources
+
+Five alternating pairs used production Windows images, a fresh copy of the same three-capture database on every launch and one warm-up per image. The application trace gave a first-page-finished median of 3128 ms (range 2776–3490) and 3555 ms (range 2959–4292). The first-page timing ranges overlap. The trace can record process-ready before the first WebView page completes.
+
+The sampled native host working-set medians were 45899776 and 45809664 bytes. During the approximately 3.5-second host idle sample, CPU medians were 15.625 and 15.625 ms. The stable attributed WebView2 set had a private-byte median of 192495616 and 190963712 bytes respectively. OS caching and unrelated desktop load were uncontrolled. The browser samples bracket the host interval and summed working sets may count shared pages repeatedly. This experiment measures the portable production startup path and does not establish interactive latency or a speedup from code splitting alone. [Samples and ranges](../benchmarks/workbench-native-resource-comparison.json)
+
 ## On-demand desktop views
 
 History, Developer Storage, Transfers and Cloud Accounts load when opened. The active destination shows a loading state and explains how to recover if its files cannot load. The plan approval view remains part of the startup graph so its existing keyboard focus handoff is synchronous.

@@ -1,0 +1,354 @@
+{
+  "schemaVersion": 1,
+  "startUtc": "2026-11-29T17:24:27.5349993Z",
+  "completedUtc": "2026-11-29T17:26:48.9750816Z",
+  "baselineOnly": false,
+  "hostLogicalProcessors": 8,
+  "images": {
+    "baseline": {
+      "commit": "704a144e378fa3b4488e56bb85ec793d851382d9",
+      "hash": "7C824270B9C449FE237F61F6D0F964572D4E0BAAC52E4297AC385D62D6C89D31"
+    },
+    "candidate": {
+      "commit": "7895e2014d62c03929637182ee21e343205f06f0",
+      "hash": "CE3BD7D020CC4A0E4C73A14313DA4844A5D2A820EE32273AC644909F77BAA5C5"
+    }
+  },
+  "seedSha256": "62A3C2526203FFFD907021CB009BF697B3E911FE193D07E9A994969D8A9796D8",
+  "seedCaptures": 3,
+  "scope": "Portable production launches on Windows with fresh copies of the same owned database. Startup uses internal process-start, ready and first page-finished markers. Native host counters are independent. Browser counters cover only a stable, attributed WebView2 descendant set, when observed. Summed working sets can count shared pages multiple times. WebView2 snapshots bracket the host sample and include the CIM collection overhead. Interactive readiness and other workloads are outside these counters. OS caches and other desktop work are uncontrolled.",
+  "settleMs": 2200,
+  "idleRequestedMs": 3500,
+  "measuredSamples": 10,
+  "samples": [
+    {
+      "side": "baseline",
+      "round": 0,
+      "warmup": true,
+      "startToReadyMs": 919,
+      "startToFirstPageFinishedMs": 3152,
+      "hostWorkingSetBeforeBytes": 45944832,
+      "hostWorkingSetAfterBytes": 45944832,
+      "hostPeakWorkingSetBytes": 51335168,
+      "hostPrivateBytes": 6467584,
+      "sampleWallMs": 3513.444,
+      "hostCpuMs": 0.0,
+      "attributedWebViewProcesses": 6,
+      "webViewIdleCpuMs": 31.25,
+      "webViewSummedWorkingSetBytes": 389603328.0,
+      "webViewPrivateBytes": 193347584.0
+    },
+    {
+      "side": "candidate",
+      "round": 0,
+      "warmup": true,
+      "startToReadyMs": 860,
+      "startToFirstPageFinishedMs": 3019,
+      "hostWorkingSetBeforeBytes": 45867008,
+      "hostWorkingSetAfterBytes": 45867008,
+      "hostPeakWorkingSetBytes": 50524160,
+      "hostPrivateBytes": 6635520,
+      "sampleWallMs": 3508.288,
+      "hostCpuMs": 15.625,
+      "attributedWebViewProcesses": 6,
+      "webViewIdleCpuMs": 62.5,
+      "webViewSummedWorkingSetBytes": 389128192.0,
+      "webViewPrivateBytes": 193204224.0
+    },
+    {
+      "side": "baseline",
+      "round": 1,
+      "warmup": false,
+      "startToReadyMs": 764,
+      "startToFirstPageFinishedMs": 2918,
+      "hostWorkingSetBeforeBytes": 45948928,
+      "hostWorkingSetAfterBytes": 45948928,
+      "hostPeakWorkingSetBytes": 52908032,
+      "hostPrivateBytes": 6856704,
+      "sampleWallMs": 3512.751,
+      "hostCpuMs": 15.625,
+      "attributedWebViewProcesses": 6,
+      "webViewIdleCpuMs": 31.25,
+      "webViewSummedWorkingSetBytes": 386494464.0,
+      "webViewPrivateBytes": 189714432.0
+    },
+    {
+      "side": "candidate",
+      "round": 1,
+      "warmup": false,
+      "startToReadyMs": 1399,
+      "startToFirstPageFinishedMs": 3970,
+      "hostWorkingSetBeforeBytes": 45985792,
+      "hostWorkingSetAfterBytes": 45985792,
+      "hostPeakWorkingSetBytes": 50331648,
+      "hostPrivateBytes": 8003584,
+      "sampleWallMs": 3513.153,
+      "hostCpuMs": 15.625,
+      "attributedWebViewProcesses": 6,
+      "webViewIdleCpuMs": 31.25,
+      "webViewSummedWorkingSetBytes": 386904064.0,
+      "webViewPrivateBytes": 189743104.0
+    },
+    {
+      "side": "candidate",
+      "round": 2,
+      "warmup": false,
+      "startToReadyMs": 847,
+      "startToFirstPageFinishedMs": 2959,
+      "hostWorkingSetBeforeBytes": 45809664,
+      "hostWorkingSetAfterBytes": 45809664,
+      "hostPeakWorkingSetBytes": 50352128,
+      "hostPrivateBytes": 6459392,
+      "sampleWallMs": 3508.404,
+      "hostCpuMs": 15.625,
+      "attributedWebViewProcesses": 6,
+      "webViewIdleCpuMs": 62.5,
+      "webViewSummedWorkingSetBytes": 386883584.0,
+      "webViewPrivateBytes": 190963712.0
+    },
+    {
+      "side": "baseline",
+      "round": 2,
+      "warmup": false,
+      "startToReadyMs": 739,
+      "startToFirstPageFinishedMs": 2776,
+      "hostWorkingSetBeforeBytes": 45789184,
+      "hostWorkingSetAfterBytes": 45789184,
+      "hostPeakWorkingSetBytes": 52744192,
+      "hostPrivateBytes": 6303744,
+      "sampleWallMs": 3509.597,
+      "hostCpuMs": 31.25,
+      "attributedWebViewProcesses": 6,
+      "webViewIdleCpuMs": 46.875,
+      "webViewSummedWorkingSetBytes": 389378048.0,
+      "webViewPrivateBytes": 194744320.0
+    },
+    {
+      "side": "baseline",
+      "round": 3,
+      "warmup": false,
+      "startToReadyMs": 951,
+      "startToFirstPageFinishedMs": 3490,
+      "hostWorkingSetBeforeBytes": 45899776,
+      "hostWorkingSetAfterBytes": 45899776,
+      "hostPeakWorkingSetBytes": 51331072,
+      "hostPrivateBytes": 6430720,
+      "sampleWallMs": 3513.342,
+      "hostCpuMs": 31.25,
+      "attributedWebViewProcesses": 6,
+      "webViewIdleCpuMs": 31.25,
+      "webViewSummedWorkingSetBytes": 389701632.0,
+      "webViewPrivateBytes": 192495616.0
+    },
+    {
+      "side": "candidate",
+      "round": 3,
+      "warmup": false,
+      "startToReadyMs": 854,
+      "startToFirstPageFinishedMs": 3555,
+      "hostWorkingSetBeforeBytes": 45809664,
+      "hostWorkingSetAfterBytes": 45809664,
+      "hostPeakWorkingSetBytes": 50233344,
+      "hostPrivateBytes": 6279168,
+      "sampleWallMs": 3510.694,
+      "hostCpuMs": 15.625,
+      "attributedWebViewProcesses": 6,
+      "webViewIdleCpuMs": 31.25,
+      "webViewSummedWorkingSetBytes": 389472256.0,
+      "webViewPrivateBytes": 192753664.0
+    },
+    {
+      "side": "candidate",
+      "round": 4,
+      "warmup": false,
+      "startToReadyMs": 880,
+      "startToFirstPageFinishedMs": 3554,
+      "hostWorkingSetBeforeBytes": 45862912,
+      "hostWorkingSetAfterBytes": 45862912,
+      "hostPeakWorkingSetBytes": 50319360,
+      "hostPrivateBytes": 7241728,
+      "sampleWallMs": 3513.947,
+      "hostCpuMs": 15.625,
+      "attributedWebViewProcesses": 6,
+      "webViewIdleCpuMs": 62.5,
+      "webViewSummedWorkingSetBytes": 388206592.0,
+      "webViewPrivateBytes": 190963712.0
+    },
+    {
+      "side": "baseline",
+      "round": 4,
+      "warmup": false,
+      "startToReadyMs": 870,
+      "startToFirstPageFinishedMs": 3128,
+      "hostWorkingSetBeforeBytes": 46026752,
+      "hostWorkingSetAfterBytes": 46026752,
+      "hostPeakWorkingSetBytes": 51326976,
+      "hostPrivateBytes": 6541312,
+      "sampleWallMs": 3515.616,
+      "hostCpuMs": 15.625,
+      "attributedWebViewProcesses": 6,
+      "webViewIdleCpuMs": 62.5,
+      "webViewSummedWorkingSetBytes": 390103040.0,
+      "webViewPrivateBytes": 195149824.0
+    },
+    {
+      "side": "baseline",
+      "round": 5,
+      "warmup": false,
+      "startToReadyMs": 958,
+      "startToFirstPageFinishedMs": 3368,
+      "hostWorkingSetBeforeBytes": 45694976,
+      "hostWorkingSetAfterBytes": 45699072,
+      "hostPeakWorkingSetBytes": 52129792,
+      "hostPrivateBytes": 7213056,
+      "sampleWallMs": 3510.73,
+      "hostCpuMs": 15.625,
+      "attributedWebViewProcesses": 6,
+      "webViewIdleCpuMs": 156.25,
+      "webViewSummedWorkingSetBytes": 386813952.0,
+      "webViewPrivateBytes": 190488576.0
+    },
+    {
+      "side": "candidate",
+      "round": 5,
+      "warmup": false,
+      "startToReadyMs": 1133,
+      "startToFirstPageFinishedMs": 4292,
+      "hostWorkingSetBeforeBytes": 45760512,
+      "hostWorkingSetAfterBytes": 45760512,
+      "hostPeakWorkingSetBytes": 50241536,
+      "hostPrivateBytes": 6901760,
+      "sampleWallMs": 3505.965,
+      "hostCpuMs": 15.625,
+      "attributedWebViewProcesses": 6,
+      "webViewIdleCpuMs": 46.875,
+      "webViewSummedWorkingSetBytes": 389578752.0,
+      "webViewPrivateBytes": 190943232.0
+    }
+  ],
+  "fixtureRemoved": true,
+  "trackedBrowserProcessesStillRunning": 0,
+  "summary": {
+    "startToReadyMs": {
+      "baseline": {
+        "samples": 5,
+        "low": 739,
+        "median": 870,
+        "high": 958
+      },
+      "candidate": {
+        "samples": 5,
+        "low": 847,
+        "median": 880,
+        "high": 1399
+      },
+      "rangesOverlap": true
+    },
+    "startToFirstPageFinishedMs": {
+      "baseline": {
+        "samples": 5,
+        "low": 2776,
+        "median": 3128,
+        "high": 3490
+      },
+      "candidate": {
+        "samples": 5,
+        "low": 2959,
+        "median": 3555,
+        "high": 4292
+      },
+      "rangesOverlap": true
+    },
+    "hostWorkingSetAfterBytes": {
+      "baseline": {
+        "samples": 5,
+        "low": 45699072,
+        "median": 45899776,
+        "high": 46026752
+      },
+      "candidate": {
+        "samples": 5,
+        "low": 45760512,
+        "median": 45809664,
+        "high": 45985792
+      },
+      "rangesOverlap": true
+    },
+    "hostPrivateBytes": {
+      "baseline": {
+        "samples": 5,
+        "low": 6303744,
+        "median": 6541312,
+        "high": 7213056
+      },
+      "candidate": {
+        "samples": 5,
+        "low": 6279168,
+        "median": 6901760,
+        "high": 8003584
+      },
+      "rangesOverlap": true
+    },
+    "hostCpuMs": {
+      "baseline": {
+        "samples": 5,
+        "low": 15.625,
+        "median": 15.625,
+        "high": 31.25
+      },
+      "candidate": {
+        "samples": 5,
+        "low": 15.625,
+        "median": 15.625,
+        "high": 15.625
+      },
+      "rangesOverlap": true
+    },
+    "webViewIdleCpuMs": {
+      "baseline": {
+        "samples": 5,
+        "low": 31.25,
+        "median": 46.875,
+        "high": 156.25
+      },
+      "candidate": {
+        "samples": 5,
+        "low": 31.25,
+        "median": 46.875,
+        "high": 62.5
+      },
+      "rangesOverlap": true
+    },
+    "webViewSummedWorkingSetBytes": {
+      "baseline": {
+        "samples": 5,
+        "low": 386494464.0,
+        "median": 389378048.0,
+        "high": 390103040.0
+      },
+      "candidate": {
+        "samples": 5,
+        "low": 386883584.0,
+        "median": 388206592.0,
+        "high": 389578752.0
+      },
+      "rangesOverlap": true
+    },
+    "webViewPrivateBytes": {
+      "baseline": {
+        "samples": 5,
+        "low": 189714432.0,
+        "median": 192495616.0,
+        "high": 195149824.0
+      },
+      "candidate": {
+        "samples": 5,
+        "low": 189743104.0,
+        "median": 190963712.0,
+        "high": 192753664.0
+      },
+      "rangesOverlap": true
+    }
+  },
+  "driverSha256": "795ECBB05579912DF958729B7DB1B52C5E8F040D10BEAFA665FB8DB9344FF055"
+}
