@@ -10,7 +10,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
-    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "check": "svelte-check --tsconfig ./tsconfig.json --config ./vite.config.ts",
     "tauri": "tauri",
     "test:core": "cargo test -p voldiq-core",
     "test": "node --experimental-strip-types --test frontend/lib/*.test.ts"

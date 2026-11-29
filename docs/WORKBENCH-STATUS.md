@@ -4,6 +4,10 @@
 
 The portable preview reached ready with its own sample captures, a Windows handle and no default TCP listener. It embeds the optional History, Developer Storage, Transfers and Cloud Accounts chunks. The NSIS installer contains the Microsoft WebView2 bootstrapper. It measures 12206600 bytes. Post-package cleanup removed 3106658143 logical bytes from the release cache. The executable, CLI, installer and running preview were checked after cleanup. Installed behavior and populated native interaction remain open. [Build, startup and distribution evidence](../benchmarks/workbench-combined-windows-preview.json)
 
+## Svelte production configuration
+
+The source check now uses the repository's Vite configuration explicitly. A disposable nested configuration reproduced an error that automatic discovery reported with exit code zero. The explicit check used the production configuration and reported zero errors or warnings. [Source gate and configuration fixture](../benchmarks/workbench-svelte-config-source.json)
+
 ## Inspector measurement evidence
 
 Item details identify the current index or the saved snapshot and report the original analysis time when present. The inspector keeps the scan time beside the path and labels partial coverage. Folder share uses the displayed ancestor's indexed logical bytes. Without a positive in-scope total it is unavailable. The descendant modification row shows the observed date count only when the current unfiltered map projection contains that folder.
