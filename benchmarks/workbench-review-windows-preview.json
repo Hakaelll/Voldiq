@@ -1,0 +1,369 @@
+{
+  "sourceCommit": "36158508dc286a74c5789c1e1d0b5042911a6b69",
+  "checkedUtc": "2026-11-29T20:24:23.2095645Z",
+  "startup": {
+    "checkedUtc": "2026-11-29T20:23:25.571654Z",
+    "sourceCommit": "36158508dc286a74c5789c1e1d0b5042911a6b69",
+    "executableSha256": "E5CD1B964061A3CF99753B5BAEE43CE407B0D2A5188F319A90F8A63453716183",
+    "executableBytes": 33984512,
+    "preview": "C:\\Users\\yagol\\Documents\\GitHub\\Voldiq\\target\\preview\\E5CD1B964061A3CF99753B5BAEE43CE407B0D2A5188F319A90F8A63453716183\\voldiq.exe",
+    "processId": 11644,
+    "mainWindowHandle": 8455594,
+    "observation": "ready",
+    "startupEvents": [
+      {
+        "event": "process-start",
+        "pid": 11644,
+        "unixMs": 1795983800988
+      },
+      {
+        "event": "setup-start",
+        "pid": 11644,
+        "unixMs": 1795983800994
+      },
+      {
+        "event": "snapshot-open-start",
+        "pid": 11644,
+        "unixMs": 1795983800999
+      },
+      {
+        "event": "snapshot-open-end",
+        "pid": 11644,
+        "unixMs": 1795983801003
+      },
+      {
+        "event": "profile-portable",
+        "pid": 11644,
+        "unixMs": 1795983802400
+      },
+      {
+        "event": "setup-end",
+        "pid": 11644,
+        "unixMs": 1795983802400
+      },
+      {
+        "event": "ready",
+        "pid": 11644,
+        "unixMs": 1795983802400
+      },
+      {
+        "event": "page-finished",
+        "pid": 11644,
+        "unixMs": 1795983805354
+      }
+    ],
+    "storageMode": "portable",
+    "sampleCaptures": 3,
+    "fixture": {
+      "captures": 3,
+      "newest": 3,
+      "logicalChange": "186000"
+    },
+    "embeddedUi": {
+      "probe": "VOLDIQ_EMBEDDED_UI_V1",
+      "development": false,
+      "assets": [
+        {
+          "path": "assets/index-CO6uPl-e.js",
+          "bytes": 579284,
+          "sha256": "5CAC629915332985E7BD4885346DD5CA447A4AB030D493AC742FE3157270A630"
+        },
+        {
+          "path": "assets/256x256-BkkuVpWj.png",
+          "bytes": 69723,
+          "sha256": "BE1C9BFF0E4D3E5E88FDFAA71B0A97A9C99EFA625CD062DB6A3F74DB633B0974"
+        },
+        {
+          "path": "assets/CloudAccounts-CKl9InOR.css",
+          "bytes": 3485,
+          "sha256": "E510AFFC50B6B5DB6E97B64FE987E2A2663D208D478F4BE1EDC4669CA9C8A9A5"
+        },
+        {
+          "path": "assets/history-export-DW9hMRsC.js",
+          "bytes": 4096,
+          "sha256": "C155021C62A819827E49987FB4746939550868E7C9F8C4E5EC8059544E4C9CD4"
+        },
+        {
+          "path": "assets/svg-surface-D3Yw6xZb.js",
+          "bytes": 6995,
+          "sha256": "16031B0D00F7998ED47803E71C5F769269D4295083881302DD52A7B7F3A450AA"
+        },
+        {
+          "path": "assets/CloudAccounts-D20A7qFR.js",
+          "bytes": 19426,
+          "sha256": "F7033257CF44813AE49D4C2A0AEA547D2489E4BECBD424D135056312CD87F737"
+        },
+        {
+          "path": "assets/DeveloperStorage-DPt6AcPz.css",
+          "bytes": 9170,
+          "sha256": "B80AC97AB32E9DF2804FA0ACB682992886DDE0F1D6E699BB2E30319ADC65FBA2"
+        },
+        {
+          "path": "assets/voronoi.worker-DwJ2QmrW.js",
+          "bytes": 5606,
+          "sha256": "C6FC25FEE9277AE80BD385E23D8D8F1813C042C71F52B46BB878A8C088947014"
+        },
+        {
+          "path": "assets/TransferCatalogue-BugqEeIa.css",
+          "bytes": 5392,
+          "sha256": "C3765CA9A8B15A391CC0C0BCC79F855589E509361A5B4381F655CBB85DE3E6DD"
+        },
+        {
+          "path": "assets/history-video-BTDr-n38.js",
+          "bytes": 2895,
+          "sha256": "C3FB03909DA044AD227C869D9BA4BED2B3B9BD230CF4FA2262FE4C12DD12A34C"
+        },
+        {
+          "path": "assets/index-DhKD-1Pd.css",
+          "bytes": 127952,
+          "sha256": "3584220753013BEFF449D8DB9B3F0E3FA510E2B26D3FB42C4C6E4DB267117652"
+        },
+        {
+          "path": "assets/History-BrliN_hN.js",
+          "bytes": 100856,
+          "sha256": "B5CB8CCE56CEB7C70EA81558C5169DA6EB90ED9DC86B08C1656D8F5E65491150"
+        },
+        {
+          "path": "assets/city.worker-DLxzT0Wm.js",
+          "bytes": 2879,
+          "sha256": "97CCEB4C907C9A84374A7687A0D59B33B777C1701DE77989BBBA60FED3AD177B"
+        },
+        {
+          "path": "assets/DeveloperStorage-DBVxNZT6.js",
+          "bytes": 18019,
+          "sha256": "85A7D0FF73A64EFEAF35FFBF38B5234B278DBC6867B6E72D50459F624E43DDBE"
+        },
+        {
+          "path": "wordmark.png",
+          "bytes": 362444,
+          "sha256": "B60CA1CC83C1A3A0EEF166CC31B833FC0D95E0DACF5D3C1CF09D7F63A411A0D1"
+        },
+        {
+          "path": "symbol.png",
+          "bytes": 22602,
+          "sha256": "5FB3AC0B0DF1C1E3375E30763E3852A748C9014C24E89B5D0E8E2D07FD60F256"
+        },
+        {
+          "path": "assets/TransferCatalogue-Dl6cBTfp.js",
+          "bytes": 21885,
+          "sha256": "AECFF24DEF5EC750EBC2729AB04FFF984BA1ABFDDCFB8D980887EBD4F1D94F8B"
+        },
+        {
+          "path": "index.html",
+          "bytes": 438,
+          "sha256": "66240C9944ED745EF79B78003EA1873ABF45A4ADAAE56403627E7BD300C08797"
+        },
+        {
+          "path": "assets/History-D7Rf1vRv.css",
+          "bytes": 3578,
+          "sha256": "0B0E70D7FD1BFD59F2C2749C5F8C34F3553E07EABC2C6487CF962A566E55BCE5"
+        }
+      ]
+    },
+    "scope": "Production native startup and embedded payload/reference checks. Windows visual inspection, pointer and keyboard interaction, and scaling remain manual."
+  },
+  "defaultTcpListeners": 0,
+  "embeddedOnDemandViews": [
+    "History",
+    "DeveloperStorage",
+    "TransferCatalogue",
+    "CloudAccounts"
+  ],
+  "distribution": {
+    "checkedUtc": "2026-11-29T20:24:06.846992Z",
+    "checkoutCommit": "36158508dc286a74c5789c1e1d0b5042911a6b69",
+    "buildCommitVerified": false,
+    "scope": "Native embedded-UI probe and static artifact/generated-source checks; installation and installer payload extraction are not verified.",
+    "embeddedUi": {
+      "probe": "VOLDIQ_EMBEDDED_UI_V1",
+      "development": false,
+      "assets": [
+        {
+          "path": "assets/index-CO6uPl-e.js",
+          "bytes": 579284,
+          "sha256": "5CAC629915332985E7BD4885346DD5CA447A4AB030D493AC742FE3157270A630"
+        },
+        {
+          "path": "assets/256x256-BkkuVpWj.png",
+          "bytes": 69723,
+          "sha256": "BE1C9BFF0E4D3E5E88FDFAA71B0A97A9C99EFA625CD062DB6A3F74DB633B0974"
+        },
+        {
+          "path": "assets/CloudAccounts-CKl9InOR.css",
+          "bytes": 3485,
+          "sha256": "E510AFFC50B6B5DB6E97B64FE987E2A2663D208D478F4BE1EDC4669CA9C8A9A5"
+        },
+        {
+          "path": "assets/history-export-DW9hMRsC.js",
+          "bytes": 4096,
+          "sha256": "C155021C62A819827E49987FB4746939550868E7C9F8C4E5EC8059544E4C9CD4"
+        },
+        {
+          "path": "assets/svg-surface-D3Yw6xZb.js",
+          "bytes": 6995,
+          "sha256": "16031B0D00F7998ED47803E71C5F769269D4295083881302DD52A7B7F3A450AA"
+        },
+        {
+          "path": "assets/CloudAccounts-D20A7qFR.js",
+          "bytes": 19426,
+          "sha256": "F7033257CF44813AE49D4C2A0AEA547D2489E4BECBD424D135056312CD87F737"
+        },
+        {
+          "path": "assets/DeveloperStorage-DPt6AcPz.css",
+          "bytes": 9170,
+          "sha256": "B80AC97AB32E9DF2804FA0ACB682992886DDE0F1D6E699BB2E30319ADC65FBA2"
+        },
+        {
+          "path": "assets/voronoi.worker-DwJ2QmrW.js",
+          "bytes": 5606,
+          "sha256": "C6FC25FEE9277AE80BD385E23D8D8F1813C042C71F52B46BB878A8C088947014"
+        },
+        {
+          "path": "assets/TransferCatalogue-BugqEeIa.css",
+          "bytes": 5392,
+          "sha256": "C3765CA9A8B15A391CC0C0BCC79F855589E509361A5B4381F655CBB85DE3E6DD"
+        },
+        {
+          "path": "assets/history-video-BTDr-n38.js",
+          "bytes": 2895,
+          "sha256": "C3FB03909DA044AD227C869D9BA4BED2B3B9BD230CF4FA2262FE4C12DD12A34C"
+        },
+        {
+          "path": "assets/index-DhKD-1Pd.css",
+          "bytes": 127952,
+          "sha256": "3584220753013BEFF449D8DB9B3F0E3FA510E2B26D3FB42C4C6E4DB267117652"
+        },
+        {
+          "path": "assets/History-BrliN_hN.js",
+          "bytes": 100856,
+          "sha256": "B5CB8CCE56CEB7C70EA81558C5169DA6EB90ED9DC86B08C1656D8F5E65491150"
+        },
+        {
+          "path": "assets/city.worker-DLxzT0Wm.js",
+          "bytes": 2879,
+          "sha256": "97CCEB4C907C9A84374A7687A0D59B33B777C1701DE77989BBBA60FED3AD177B"
+        },
+        {
+          "path": "assets/DeveloperStorage-DBVxNZT6.js",
+          "bytes": 18019,
+          "sha256": "85A7D0FF73A64EFEAF35FFBF38B5234B278DBC6867B6E72D50459F624E43DDBE"
+        },
+        {
+          "path": "wordmark.png",
+          "bytes": 362444,
+          "sha256": "B60CA1CC83C1A3A0EEF166CC31B833FC0D95E0DACF5D3C1CF09D7F63A411A0D1"
+        },
+        {
+          "path": "symbol.png",
+          "bytes": 22602,
+          "sha256": "5FB3AC0B0DF1C1E3375E30763E3852A748C9014C24E89B5D0E8E2D07FD60F256"
+        },
+        {
+          "path": "assets/TransferCatalogue-Dl6cBTfp.js",
+          "bytes": 21885,
+          "sha256": "AECFF24DEF5EC750EBC2729AB04FFF984BA1ABFDDCFB8D980887EBD4F1D94F8B"
+        },
+        {
+          "path": "index.html",
+          "bytes": 438,
+          "sha256": "66240C9944ED745EF79B78003EA1873ABF45A4ADAAE56403627E7BD300C08797"
+        },
+        {
+          "path": "assets/History-D7Rf1vRv.css",
+          "bytes": 3578,
+          "sha256": "0B0E70D7FD1BFD59F2C2749C5F8C34F3553E07EABC2C6487CF962A566E55BCE5"
+        }
+      ]
+    },
+    "native": {
+      "name": "voldiq.exe",
+      "bytes": 33984512,
+      "sha256": "E5CD1B964061A3CF99753B5BAEE43CE407B0D2A5188F319A90F8A63453716183",
+      "peMachine": "0x8664",
+      "productVersion": "0.2.0",
+      "signature": "NotSigned",
+      "signer": null
+    },
+    "installer": {
+      "name": "Voldiq_0.2.0_x64-setup.exe",
+      "bytes": 12211321,
+      "sha256": "12FF67440CD39DCA8D4F5E5F0E095559A591E1442601EBD66DF6D081F5001B6B",
+      "peMachine": "0x014C",
+      "productVersion": "0.2.0",
+      "signature": "NotSigned",
+      "signer": null
+    },
+    "runtime": {
+      "name": "MicrosoftEdgeWebview2Setup.exe",
+      "bytes": 1897688,
+      "sha256": "CF2F2445FEF0C5C14E372045F84998771EEB8BB01D59BE4AFD00692FA160082E",
+      "peMachine": "0x014C",
+      "productVersion": "1.3.315.17",
+      "signature": "Valid",
+      "signer": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    },
+    "installMode": "currentUser",
+    "startMenuNotificationIdentity": "io.voldiq.desktop",
+    "startupEntryRemovedOnUninstall": true,
+    "webviewMode": "embedBootstrapper",
+    "runtimeDownloadIfMissing": true,
+    "iconSizes": [
+      16,
+      24,
+      32,
+      48,
+      64,
+      128,
+      256
+    ]
+  },
+  "releaseCache": {
+    "checkedUtc": "2026-11-29T20:24:23.1116156Z",
+    "applied": true,
+    "scope": "Cargo release artifacts in this workspace only. Logical file bytes, not physical allocation or observed volume free-space change.",
+    "target": "C:\\Users\\yagol\\Documents\\GitHub\\Voldiq\\target\\release",
+    "before": {
+      "bytes": 3201896471,
+      "files": 6617
+    },
+    "after": {
+      "bytes": 93206833,
+      "files": 13
+    },
+    "removedBytes": 3108689638,
+    "preserved": [
+      {
+        "path": "voldiq.exe",
+        "bytes": 33984512,
+        "sha256": "E5CD1B964061A3CF99753B5BAEE43CE407B0D2A5188F319A90F8A63453716183"
+      },
+      {
+        "path": "voldiq-cli.exe",
+        "bytes": 8038400,
+        "sha256": "3BDB1DE0737C14962BE042ECB96B7E9A9B4264734295DB03CB72EF1EFE983587"
+      },
+      {
+        "path": "bundle/nsis/Voldiq_0.2.0_x64-setup.exe",
+        "bytes": 12211321,
+        "sha256": "12FF67440CD39DCA8D4F5E5F0E095559A591E1442601EBD66DF6D081F5001B6B"
+      },
+      {
+        "path": "nsis/x64/installer.nsi",
+        "bytes": 31049,
+        "sha256": "C446632058ADCEC685A7E7D7C5710393FD8322D614ED009FE83E2678C02EAF38"
+      }
+    ],
+    "removedPaths": [
+      ".fingerprint",
+      "build",
+      "deps",
+      "examples",
+      "incremental",
+      "voldiq.d",
+      "voldiq.pdb",
+      "voldiq_cli.pdb"
+    ],
+    "otherCachesTouched": false
+  },
+  "previewRunningAfterCleanup": true
+}

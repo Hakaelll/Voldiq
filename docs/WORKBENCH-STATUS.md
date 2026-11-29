@@ -4,6 +4,10 @@
 
 The portable preview reached ready with its own sample captures, a Windows handle and no default TCP listener. It embeds the optional History, Developer Storage, Transfers and Cloud Accounts chunks. The NSIS installer contains the Microsoft WebView2 bootstrapper. It measures 12206600 bytes. Post-package cleanup removed 3106658143 logical bytes from the release cache. The executable, CLI, installer and running preview were checked after cleanup. Installed behavior and populated native interaction remain open. [Build, startup and distribution evidence](../benchmarks/workbench-combined-windows-preview.json)
 
+## Windows cleanup and inspector preview
+
+The portable preview includes Go module and compiler storage, original analysis times in the inspector, Firefox cache guidance, a Windows file-use check in expanded cleanup results and verified allocation in reopened snapshots. It reached ready with its own sample captures, a Windows handle and no default TCP listener. It embeds the optional History, Developer Storage, Transfers and Cloud Accounts chunks. The NSIS installer contains the Microsoft WebView2 bootstrapper. It measures 12211321 bytes. Post-package cleanup removed 3108689638 logical bytes from the release cache. The executable, CLI, installer and running preview were checked after cleanup. Installed behavior and populated native interaction remain open. [Build, startup and distribution evidence](../benchmarks/workbench-review-windows-preview.json)
+
 ## Recorded snapshot allocation
 
 Opening a detailed snapshot retains the allocation counts supported by its recorded file evidence. Ordinary historical indexes still discard file identities. The Space account distinguishes current and saved allocation and labels an incomplete allocation separately from scan coverage.
