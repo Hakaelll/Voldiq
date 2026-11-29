@@ -1,5 +1,11 @@
 # Storage workbench status
 
+## Darktable editing sidecars
+
+Media libraries lists darktable XMP editing files beside their source images when both appear in the same indexed folder. The bounded signature check uses the darktable version attribute in RDF. The association accepts the base name and numbered edits. When both possible source names are present, the association stays unresolved. Multiple editing files count the same source image once. Recorded captures keep the verified sidecar evidence so they can be read without reopening the files. [darktable sidecar manual](https://docs.darktable.org/usermanual/5.8/en/overview/sidecar-files/sidecar/) · [darktable XMP implementation](https://github.com/darktable-org/darktable/blob/master/src/common/exif.cc)
+
+The retained Windows history fixture exercises exact source and sidecar totals, numbered edits, ambiguous originals, a foreign XMP namespace, folder scope, and reopening after a sidecar is removed. Native interaction and DTDATA support remain pending. [Source and fixture verification](../benchmarks/workbench-darktable-sidecar-source.json)
+
 ## Combined Windows workbench preview
 
 The portable preview reached ready with its own sample captures, a Windows handle and no default TCP listener. It embeds the optional History, Developer Storage, Transfers and Cloud Accounts chunks. The NSIS installer contains the Microsoft WebView2 bootstrapper. It measures 12206600 bytes. Post-package cleanup removed 3106658143 logical bytes from the release cache. The executable, CLI, installer and running preview were checked after cleanup. Installed behavior and populated native interaction remain open. [Build, startup and distribution evidence](../benchmarks/workbench-combined-windows-preview.json)

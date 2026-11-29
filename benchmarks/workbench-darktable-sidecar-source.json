@@ -1,0 +1,81 @@
+{
+  "checkedUtc": "2026-11-29T20:52:35.9660608Z",
+  "startedUtc": "2026-11-29T20:29:26.6563225Z",
+  "checkoutCommit": "1dc1d35451b726e5894fca08738e77c2ba835e69",
+  "rustProfile": "release",
+  "cargoOffline": true,
+  "nativeFeature": "voldiq/production",
+  "verificationScriptSha256": "A6BD1001EF7909A25DB87843F74BDF1AB7A24428999F2A0BFBE4B12CC5C37025",
+  "scope": "Source checks, automated behavior tests and frontend build. Native UI, performance targets and installer acceptance are separate.",
+  "checks": [
+    {
+      "name": "Rust formatting",
+      "exitCode": 0,
+      "elapsedSeconds": 2.417
+    },
+    {
+      "name": "Frontend types and accessibility diagnostics",
+      "exitCode": 0,
+      "elapsedSeconds": 41.263
+    },
+    {
+      "name": "Frontend behavior tests",
+      "exitCode": 0,
+      "elapsedSeconds": 1.784
+    },
+    {
+      "name": "Production frontend build",
+      "exitCode": 0,
+      "elapsedSeconds": 15.184
+    },
+    {
+      "name": "Workspace Rust tests",
+      "exitCode": 0,
+      "elapsedSeconds": 1220.735
+    },
+    {
+      "name": "Strict workspace Clippy",
+      "exitCode": 0,
+      "elapsedSeconds": 107.815
+    }
+  ],
+  "sourceInputs": [
+    {
+      "path": "crates/voldiq-core/src/libraries/media.rs",
+      "sha256": "4EE5272E7845EBFE55BA10BD93257A9AA87B1D58544CC9D64DA6953B7CB61F1C"
+    },
+    {
+      "path": "crates/voldiq-core/src/libraries/media/indexed.rs",
+      "sha256": "710DC9F96F1EC5C6E3F15B17D6E848AB9318E785B9752BE247186CA9AAB4093B"
+    },
+    {
+      "path": "crates/voldiq-core/tests/snapshots.rs",
+      "sha256": "F8490098B39FD00AC8E08E74E04C76EC7F8C0F9BD98546A7300B24AC2E0251FD"
+    },
+    {
+      "path": "crates/voldiq-core/tests/snapshots/darktable_fixture.rs",
+      "sha256": "1DA6A9BBC9ABC053CF482F51CB7AD87CA69AF482E5A26FEF17118EF49C16CC2F"
+    },
+    {
+      "path": "frontend/components/Libraries.svelte",
+      "sha256": "E250FF893E42BFF4D1CA00E31FC614FAC69CCFC432F19DBAC29E0E8FF77D5C77"
+    },
+    {
+      "path": "docs/WORKBENCH-COVERAGE.md",
+      "sha256": "70C407618B54142CE134F3FE69BA802E23927E22FCD49CDD38F54E0DA11ED3CB"
+    },
+    {
+      "path": "docs/WORKBENCH-STATUS.md",
+      "sha256": "CD01060B369A3155434391A8FF1058274A69ABAB5ED11522549A7A68B2D12A7E"
+    }
+  ],
+  "parserProbe": {
+    "assertions": 8,
+    "sha256": "378D4FE6FFE78BE6A3B47D974F4CA29D22DB5B181FDF5F3E11784FC6D185CD66",
+    "inputCorrectedUtc": "2026-11-29T20:32:18.1068082Z",
+    "coreBuiltUtc": "2026-11-29T20:38:28.7076760Z",
+    "snapshotFixtureBuiltUtc": "2026-11-29T20:49:34.8767784Z",
+    "focusedNativeFixturePassed": true,
+    "fixtureInputCorrectedUtc": "2026-11-29T20:40:21.3709007Z"
+  }
+}

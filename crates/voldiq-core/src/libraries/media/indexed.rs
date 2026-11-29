@@ -7,6 +7,11 @@ use crate::{
         Locations, OUTSIDE, UNRESOLVED, measure_manual, observe, ownership, path_key,
     },
 };
+use quick_xml::{
+    NsReader,
+    events::Event,
+    name::{Namespace, ResolveResult},
+};
 use std::{
     cmp::Reverse,
     collections::{HashMap, HashSet},
@@ -63,6 +68,8 @@ enum Relation {
     Profile {
         id: NodeId,
         category: Category,
+        provider: Provider,
+        alternate: Option<String>,
     },
 }
 
@@ -123,13 +130,66 @@ fn profile_target(name: &str) -> Option<(String, Category)> {
             (image, Category::Derivatives)
         });
     let (stem, ext) = image.rsplit_once('.')?;
+    supported_profile_image(stem, ext, category == Category::SourceImages)
+        .then(|| (image.to_owned(), category))
+}
+
+fn supported_profile_image(stem: &str, ext: &str, allow_raw: bool) -> bool {
     let image_format = matches!(ext, "jpg" | "jpeg" | "png" | "tif" | "tiff");
     let raw_format = matches!(
         ext,
         "dng" | "nef" | "cr2" | "cr3" | "arw" | "raf" | "rw2" | "orf" | "pef" | "srw" | "raw"
     );
-    (!stem.is_empty() && (image_format || (category == Category::SourceImages && raw_format)))
-        .then(|| (image.to_owned(), category))
+    !stem.is_empty() && (image_format || (allow_raw && raw_format))
+}
+
+fn sidecar_targets(name: &str) -> Option<(String, Option<String>)> {
+    let name = name.to_lowercase();
+    let image = name.strip_suffix(".xmp")?;
+    let (stem, extension) = image.rsplit_once('.')?;
+    if !supported_profile_image(stem, extension, true) {
+        return None;
+    }
+    let alternate = stem.rsplit_once('_').and_then(|(base, version)| {
+        if base.is_empty() || !version.bytes().all(|byte| byte.is_ascii_digit()) {
+            return None;
+        }
+        version.parse::<u32>().ok().filter(|&value| value > 0)?;
+        Some(format!("{base}.{extension}"))
+    });
+    Some((image.to_owned(), alternate))
+}
+
+fn darktable_sidecar(bytes: &[u8]) -> bool {
+    let mut reader = NsReader::from_reader(bytes);
+    while let Ok(event) = reader.read_event() {
+        let element = match event {
+            Event::Start(element) | Event::Empty(element) => element,
+            Event::DocType(_) | Event::Eof => return false,
+            _ => continue,
+        };
+        let (namespace, local) = reader.resolver().resolve_element(element.name());
+        if namespace
+            != ResolveResult::Bound(Namespace("http://www.w3.org/1999/02/22-rdf-syntax-ns#"))
+            || local.as_ref() != "Description"
+        {
+            continue;
+        }
+        for attribute in element.attributes() {
+            let Ok(attribute) = attribute else {
+                return false;
+            };
+            let (namespace, local) = reader.resolver().resolve_attribute(attribute.key);
+            if namespace == ResolveResult::Bound(Namespace("http://darktable.sf.net/"))
+                && local.as_ref() == "xmp_version"
+            {
+                let version = attribute.value.as_ref();
+                return version.bytes().all(|byte| byte.is_ascii_digit())
+                    && version.parse::<u32>().is_ok_and(|value| value > 0);
+            }
+        }
+    }
+    false
 }
 
 fn profile_header(bytes: &[u8]) -> bool {
@@ -166,7 +226,12 @@ fn profile_header(bytes: &[u8]) -> bool {
 enum Signature<'a> {
     Lightroom(&'a str),
     Darktable,
-    Profile(String, Category),
+    Profile {
+        target: String,
+        category: Category,
+        provider: Provider,
+        alternate: Option<String>,
+    },
 }
 
 fn candidate<'a>(index: &'a Index, entry: &'a Entry) -> Option<(&'a Entry, Signature<'a>)> {
@@ -174,7 +239,7 @@ fn candidate<'a>(index: &'a Index, entry: &'a Entry) -> Option<(&'a Entry, Signa
         return None;
     }
     let (stem, extension) = entry.name.rsplit_once('.')?;
-    if !["lrcat", "db", "pp3"]
+    if !["lrcat", "db", "pp3", "xmp"]
         .iter()
         .any(|kind| extension.eq_ignore_ascii_case(kind))
     {
@@ -188,9 +253,22 @@ fn candidate<'a>(index: &'a Index, entry: &'a Entry) -> Option<(&'a Entry, Signa
         && darktable_directory(index, directory)
     {
         Signature::Darktable
+    } else if extension.eq_ignore_ascii_case("xmp") {
+        let (target, alternate) = sidecar_targets(&entry.name)?;
+        Signature::Profile {
+            target,
+            category: Category::SourceImages,
+            provider: Provider::Darktable,
+            alternate,
+        }
     } else {
         let (target, category) = profile_target(&entry.name)?;
-        Signature::Profile(target, category)
+        Signature::Profile {
+            target,
+            category,
+            provider: Provider::RawTherapee,
+            alternate: None,
+        }
     };
     Some((directory, kind))
 }
@@ -203,6 +281,7 @@ pub(in crate::libraries) fn signatures(
 ) -> Option<HashSet<NodeId>> {
     let mut known = HashSet::new();
     let mut inspected = 0;
+    let mut sidecars = Vec::new();
     for entry in &index.entries {
         if cancel.load(Ordering::Relaxed) {
             return None;
@@ -210,11 +289,26 @@ pub(in crate::libraries) fn signatures(
         let Some((_, kind)) = candidate(index, entry) else {
             continue;
         };
-        if !index.in_scope(entry.id, scope) || !authorize(entry.id) {
+        if !index.in_scope(entry.id, scope) {
+            continue;
+        }
+        if matches!(
+            kind,
+            Signature::Profile {
+                provider: Provider::Darktable,
+                ..
+            }
+        ) {
+            if sidecars.len() < SIGNATURE_LIMIT {
+                sidecars.push(entry.id);
+            }
+            continue;
+        }
+        if !authorize(entry.id) {
             continue;
         }
         inspected += 1;
-        let is_profile = matches!(kind, Signature::Profile(..));
+        let is_profile = matches!(kind, Signature::Profile { .. });
         let prefix = if is_profile {
             PROFILE_PREFIX
         } else {
@@ -231,6 +325,22 @@ pub(in crate::libraries) fn signatures(
         }
         if inspected == SIGNATURE_LIMIT {
             break;
+        }
+    }
+    for id in sidecars {
+        if cancel.load(Ordering::Relaxed) {
+            return None;
+        }
+        if inspected == SIGNATURE_LIMIT {
+            break;
+        }
+        if authorize(id) {
+            inspected += 1;
+            if read_indexed_prefix(index, id, PROFILE_PREFIX)
+                .is_ok_and(|bytes| darktable_sidecar(&bytes))
+            {
+                known.insert(id);
+            }
         }
     }
     (!cancel.load(Ordering::Relaxed)).then_some(known)
@@ -268,12 +378,20 @@ pub(super) fn query(index: &Index, query: &Query, cancel: &AtomicBool) -> Result
             omitted += 1;
             continue;
         }
-        if let Signature::Profile(target, category) = signature {
+        if let Signature::Profile {
+            target,
+            category,
+            provider,
+            alternate,
+        } = signature
+        {
             lookup.push((
                 (directory.id, target),
                 Relation::Profile {
                     id: entry.id,
                     category,
+                    provider,
+                    alternate,
                 },
             ));
         } else if let Signature::Lightroom(stem) = signature {
@@ -336,7 +454,13 @@ pub(super) fn query(index: &Index, query: &Query, cancel: &AtomicBool) -> Result
         .collect();
     let wanted: HashSet<_> = lookup
         .iter()
-        .map(|((parent, name), _)| (*parent, name.as_str()))
+        .flat_map(|((parent, name), relation)| {
+            let alternate = match relation {
+                Relation::Profile { alternate, .. } => alternate.as_deref(),
+                _ => None,
+            };
+            std::iter::once((*parent, name.as_str())).chain(alternate.map(|name| (*parent, name)))
+        })
         .collect();
     let parents: HashSet<_> = wanted.iter().map(|(id, _)| *id).collect();
     let mut siblings = Locations::new();
@@ -367,7 +491,7 @@ pub(super) fn query(index: &Index, query: &Query, cancel: &AtomicBool) -> Result
         }
     }
 
-    let mut rawtherapee = HashMap::new();
+    let mut profiles = HashMap::new();
     for (key, relation) in lookup {
         if stopped() {
             return Ok(None);
@@ -392,23 +516,32 @@ pub(super) fn query(index: &Index, query: &Query, cancel: &AtomicBool) -> Result
                     omitted += 1;
                 }
             }
-            Relation::Profile { id, category } => {
-                let Some(target) = target.filter(|entry| entry.is_metadata_file()) else {
+            Relation::Profile {
+                id,
+                category,
+                provider,
+                alternate,
+            } => {
+                let alternate = alternate.and_then(|name| siblings.get(&(key.0, name)).copied());
+                let target = match (siblings.get(&key).copied(), alternate) {
+                    (Some(Some(id)), None) | (None, Some(Some(id))) => index.entry(id).ok(),
+                    _ => None,
+                };
+                let Some(target) = target.filter(|entry| {
+                    entry.is_metadata_file()
+                        && (provider != Provider::Darktable
+                            || (entry.kind == Kind::File && !entry.incomplete))
+                }) else {
                     omitted += 1;
                     continue;
                 };
-                let group = if let Some(&group) = rawtherapee.get(&key.0) {
+                let group = if let Some(&group) = profiles.get(&(key.0, provider)) {
                     group
                 } else {
                     let folder = index.entry(key.0)?;
                     let group = groups.len();
-                    groups.push(Group::new(
-                        folder.id,
-                        folder,
-                        Provider::RawTherapee,
-                        folder.name.clone(),
-                    ));
-                    rawtherapee.insert(folder.id, group);
+                    groups.push(Group::new(folder.id, folder, provider, folder.name.clone()));
+                    profiles.insert((folder.id, provider), group);
                     group
                 };
                 claim(&mut claims, target.id, (group, category), &mut groups);

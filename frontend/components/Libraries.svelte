@@ -37,7 +37,7 @@
     previews: 'Previews',
     proxies: 'Smart previews / proxies',
     catalog: 'Catalog and edit data',
-    edit_profiles: 'Editing profiles',
+    edit_profiles: 'Editing profiles and sidecars',
   };
   let section = $state<'games' | 'media'>('games');
   let position = $state<{ identity: string; offset: number } | null>(null);
