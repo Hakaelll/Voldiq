@@ -39,6 +39,7 @@ impl Context {
     pub(super) fn shared(tool: &str) -> Self {
         let evidence = match tool {
             "Cargo" => "Indexed files in a shared Cargo registry source or Git checkout directory.",
+            "Go" => "Indexed files in the shared Go module store.",
             "pnpm" => "Indexed files in the shared links directory of a pnpm store.",
             "NuGet" => "Falls within the recorded configuration for NuGet global packages.",
             _ => "Indexed files in a configured dependency store.",

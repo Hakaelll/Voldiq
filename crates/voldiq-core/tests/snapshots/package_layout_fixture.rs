@@ -193,4 +193,99 @@ pub fn classify_install_markers_with_scoped_package_evidence() {
             .iter()
             .all(|item| item.category == Category::Cache && item.package_context.is_none())
     );
+
+    #[cfg(windows)]
+    verify_go_storage(fixture.path(), state.path());
+}
+
+#[cfg(windows)]
+fn verify_go_storage(root: &Path, state: &Path) {
+    use voldiq_core::developer::go_cache_locations;
+
+    for (relative, bytes) in [
+        ("go/pkg/mod/example.org/mod@v1.0.0/source.go", 11),
+        ("local/go-build/binary", 23),
+        ("first/pkg/mod/module.go", 13),
+        ("second/pkg/mod/module.go", 17),
+        ("configured/modules/library.go", 19),
+        ("unrelated/go/pkg/mod/module.go", 29),
+    ] {
+        let path = root.join(relative);
+        fs::create_dir_all(path.parent().unwrap()).unwrap();
+        fs::write(path, vec![0; bytes]).unwrap();
+    }
+    let local = root.join("local");
+    let roaming = state.join("roaming");
+    let defaults = || go_cache_locations(Some(root), Some(&local), Some(&roaming), |_| None);
+    let locations = defaults();
+    assert_eq!(locations.len(), 2);
+    assert!(locations[0].path.ends_with("go/pkg/mod"));
+    assert!(locations[1].path.ends_with("local/go-build"));
+    let index = scanner::scan(
+        root,
+        &ScanOptions::default(),
+        &AtomicBool::new(false),
+        |_| {},
+    )
+    .unwrap();
+    let cancel = AtomicBool::new(false);
+    let mut history = snapshots::Store::open(&state.join("go-history.sqlite")).unwrap();
+    let saved = history.save(&index, &cancel, &locations).unwrap();
+    let reopened = history.load(saved, &cancel).unwrap();
+    for (analysis, caches) in [(&index, locations.as_slice()), (&reopened, &[][..])] {
+        let page = query_with_protections(analysis, &Query::default(), caches, None).unwrap();
+        let mut go = page.items.iter().filter(|item| item.tool == "Go");
+        let cache = go.next().unwrap();
+        let modules = go.next().unwrap();
+        assert!(go.next().is_none());
+        assert_eq!((cache.category, cache.logical), (Category::Cache, 23));
+        assert_eq!(
+            (modules.category, modules.logical),
+            (Category::Dependencies, 11)
+        );
+        assert_eq!(
+            modules.package_context.as_ref().unwrap().status,
+            PackageStatus::SharedStore
+        );
+    }
+    let go_env = roaming.join("go/env");
+    fs::create_dir_all(go_env.parent().unwrap()).unwrap();
+    fs::write(
+        &go_env,
+        format!(
+            "GOPATH={};{}\nGOCACHE=off\n",
+            root.join("first").display(),
+            root.join("second").display()
+        ),
+    )
+    .unwrap();
+    let persisted = defaults();
+    assert_eq!(persisted.len(), 1);
+    assert!(persisted[0].path.ends_with("first/pkg/mod"));
+    let overridden =
+        go_cache_locations(Some(root), Some(&local), Some(&roaming), |key| match key {
+            "GOENV" => Some(go_env.clone().into_os_string()),
+            "GOMODCACHE" => Some(root.join("configured/modules").into_os_string()),
+            _ => None,
+        });
+    assert_eq!(overridden.len(), 1);
+    assert!(overridden[0].path.ends_with("configured/modules"));
+
+    fs::write(&go_env, vec![b'x'; 65_537]).unwrap();
+    assert!(defaults().is_empty());
+    assert_eq!(
+        go_cache_locations(Some(root), Some(&local), Some(&roaming), |key| {
+            (key == "GOENV").then(|| "off".into())
+        })
+        .len(),
+        2
+    );
+    assert!(
+        go_cache_locations(Some(root), Some(&local), Some(&roaming), |key| match key {
+            "GOENV" => Some("off".into()),
+            "GOCACHE" => Some(root.join("go").into_os_string()),
+            _ => None,
+        })
+        .is_empty()
+    );
 }

@@ -10,12 +10,24 @@ pub(super) fn cache_locations(app: &tauri::AppHandle) -> Vec<CacheLocation> {
     let pip_directories = voldiq_core::windows::pip_configuration_directories().ok();
     #[cfg(not(windows))]
     let pip_directories = None;
-    resolve_cache_locations_with_pip(
-        app.path().home_dir().ok(),
-        app.path().local_data_dir().ok(),
-        pip_directories,
-        |name| std::env::var_os(name),
-    )
+    let home = app.path().home_dir().ok();
+    let local = app.path().local_data_dir().ok();
+    let locations =
+        resolve_cache_locations_with_pip(home.clone(), local.clone(), pip_directories, |name| {
+            std::env::var_os(name)
+        });
+    #[cfg(windows)]
+    let locations = {
+        let mut locations = locations;
+        locations.extend(voldiq_core::developer::go_cache_locations(
+            home.as_deref(),
+            local.as_deref(),
+            app.path().data_dir().ok().as_deref(),
+            |name| std::env::var_os(name),
+        ));
+        locations
+    };
+    locations
 }
 
 fn resolve_cache_locations_with_pip(

@@ -6,6 +6,10 @@ use std::path::PathBuf;
 use std::sync::atomic::AtomicBool;
 
 pub mod git;
+#[cfg(windows)]
+mod go;
+#[cfg(windows)]
+pub use go::go_cache_locations;
 mod package_context;
 pub use package_context::{Context as PackageContext, Status as PackageStatus};
 
@@ -21,7 +25,7 @@ pub struct CacheEvidence {
     pub category: Category,
 }
 
-pub(crate) const CACHE_TOOLS: [&str; 6] = ["Cargo", "npm", "pnpm", "pip", "Gradle", "NuGet"];
+pub(crate) const CACHE_TOOLS: [&str; 7] = ["Cargo", "Go", "npm", "pnpm", "pip", "Gradle", "NuGet"];
 
 pub(crate) fn capture_caches(
     index: &Index,

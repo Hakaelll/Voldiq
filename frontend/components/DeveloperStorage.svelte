@@ -196,7 +196,7 @@
             <table>
               <thead
                 ><tr
-                  ><th>Path</th><th>Category</th><th class="number">Logical size</th><th
+                  ><th>Path</th><th>Category and tool</th><th class="number">Logical size</th><th
                     class="number">Allocated</th
                   ></tr
                 ></thead
@@ -212,12 +212,15 @@
                         }}><Icon name="folder" /><span>{item.path}</span></button
                       >{#if item.incomplete}<span class="partial">Partial</span>{/if}</td
                     >
-                    <td
-                      ><span class="category-swatch" style:background={colors[item.category]}
-                      ></span>{item.package_context
-                        ? packageLabels[item.package_context.status]
-                        : labels[item.category]}</td
-                    ><td class="number">{bytes(item.logical)}</td><td class="number"
+                    <td>
+                      <span class="developer-item-category">
+                        <span class="category-swatch" style:background={colors[item.category]}></span>
+                        {item.package_context
+                          ? packageLabels[item.package_context.status]
+                          : labels[item.category]}
+                      </span>
+                      <span class="developer-item-tool">{item.tool}</span>
+                    </td><td class="number">{bytes(item.logical)}</td><td class="number"
                       >{item.allocation_known ? bytes(item.allocated) : 'Unknown'}</td
                     >
                   </tr>{/each}</tbody
@@ -354,7 +357,7 @@
     color: var(--muted);
   }
   th:nth-child(2) {
-    width: 145px;
+    width: 156px;
   }
   th:nth-child(n + 3) {
     width: 105px;
@@ -367,6 +370,23 @@
   }
   tbody tr:last-child td {
     border-bottom: 0;
+  }
+  td {
+    padding-block: 7px;
+  }
+  .developer-item-category {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .developer-item-category .category-swatch {
+    margin: 0;
+  }
+  .developer-item-tool {
+    display: block;
+    margin: 2px 0 0 22px;
+    color: var(--muted);
+    font-size: 11px;
   }
   .developer-path {
     min-width: 0;

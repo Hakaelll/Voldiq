@@ -1,0 +1,87 @@
+{
+  "checkedUtc": "2026-11-29T19:01:29.3906635Z",
+  "startedUtc": "2026-11-29T18:40:32.5519466Z",
+  "checkoutCommit": "5c86aa3f0106376e2be33ac62692938f941ef31c",
+  "rustProfile": "release",
+  "cargoOffline": true,
+  "nativeFeature": "voldiq/production",
+  "verificationScriptSha256": "A6BD1001EF7909A25DB87843F74BDF1AB7A24428999F2A0BFBE4B12CC5C37025",
+  "scope": "Source checks, automated behavior tests and frontend build. Native UI, performance targets and installer acceptance are separate.",
+  "checks": [
+    {
+      "name": "Rust formatting",
+      "exitCode": 0,
+      "elapsedSeconds": 1.857
+    },
+    {
+      "name": "Frontend types and accessibility diagnostics",
+      "exitCode": 0,
+      "elapsedSeconds": 13.766
+    },
+    {
+      "name": "Frontend behavior tests",
+      "exitCode": 0,
+      "elapsedSeconds": 0.751
+    },
+    {
+      "name": "Production frontend build",
+      "exitCode": 0,
+      "elapsedSeconds": 9.119
+    },
+    {
+      "name": "Workspace Rust tests",
+      "exitCode": 0,
+      "elapsedSeconds": 1089.183
+    },
+    {
+      "name": "Strict workspace Clippy",
+      "exitCode": 0,
+      "elapsedSeconds": 142.118
+    }
+  ],
+  "sourceInputs": [
+    {
+      "path": "crates/voldiq-core/src/developer/go.rs",
+      "draft": "go.rs",
+      "baseline": null,
+      "candidate": "26DD964DF221775EAEA8A4C316B3BC7E000453AB3D485C162253A1ED9B7937FA"
+    },
+    {
+      "path": "crates/voldiq-core/src/developer.rs",
+      "draft": "developer.rs",
+      "baseline": "7898BE0C8BFAA3478D045629CB1F68BE3E15D1645272E3B18CB4655F8D6885EA",
+      "candidate": "A80FA892836B4A777FE4E90C9EAE4700760051354D7969B80150D0FD9F6B77AB"
+    },
+    {
+      "path": "crates/voldiq-core/src/developer/package_context.rs",
+      "draft": "package_context.rs",
+      "baseline": "1A3AE061279E935A2BBA78C23798611F8C3DDB76C5ACF9483C60FCC43B574F16",
+      "candidate": "F1D52068D0A8167BCEF9C821957937DEBFD738BDD3F218AC0E350B0D2597F143"
+    },
+    {
+      "path": "src-tauri/src/developer_commands.rs",
+      "draft": "developer_commands.rs",
+      "baseline": "A5CDDD7004A30955B2BADCBABAAA04B8752E068C43D417D729C21617EAB2EEC9",
+      "candidate": "CF1EB872CBFAE8A01B36D51A5184928610F9D7E48B4259B48BA01A17F01734CF"
+    },
+    {
+      "path": "crates/voldiq-core/tests/snapshots/package_layout_fixture.rs",
+      "draft": "package_layout_fixture.rs",
+      "baseline": "B3D5016FC5C5C9AF352B30F9A95CE5CBE4090D5C2E2F19E3992462AC140DA8D4",
+      "candidate": "9A1C70E1EE9D7C13F33F43A86DC18F9F625ABE8EF06961A3E063E46F2CCA1D8F"
+    },
+    {
+      "path": "frontend/components/DeveloperStorage.svelte",
+      "draft": "DeveloperStorage.svelte",
+      "baseline": "0965D60D8F017CDB20731E8BFE45EC68DA8E6BB583EA2C3AF1D024CBF10442C9",
+      "candidate": "14F1D2B21B4E8E3A107A6BAF0DAABC0602716F42D32F55BAA48E6EB5AB0521D5"
+    }
+  ],
+  "staticMarkupCases": 3,
+  "nativeFixture": {
+    "fixture": "Go configuration precedence, bounded reads, live and recorded storage",
+    "junctionRejected": true,
+    "goSourceHash": "26DD964DF221775EAEA8A4C316B3BC7E000453AB3D485C162253A1ED9B7937FA",
+    "testSourceHash": "9A1C70E1EE9D7C13F33F43A86DC18F9F625ABE8EF06961A3E063E46F2CCA1D8F"
+  }
+}
