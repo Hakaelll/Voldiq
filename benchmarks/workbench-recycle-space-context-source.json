@@ -1,0 +1,117 @@
+{
+  "checkedUtc": "2026-11-29T18:27:31.2981227Z",
+  "startedUtc": "2026-11-29T18:12:55.7814315Z",
+  "checkoutCommit": "87ea8f9cc4ab0fbf33a1cfda66287c98e055ce11",
+  "rustProfile": "release",
+  "cargoOffline": true,
+  "nativeFeature": "voldiq/production",
+  "verificationScriptSha256": "A6BD1001EF7909A25DB87843F74BDF1AB7A24428999F2A0BFBE4B12CC5C37025",
+  "scope": "Source checks, automated behavior tests and frontend build. Native UI, performance targets and installer acceptance are separate.",
+  "checks": [
+    {
+      "name": "Rust formatting",
+      "exitCode": 0,
+      "elapsedSeconds": 1.972
+    },
+    {
+      "name": "Frontend types and accessibility diagnostics",
+      "exitCode": 0,
+      "elapsedSeconds": 19.577
+    },
+    {
+      "name": "Frontend behavior tests",
+      "exitCode": 0,
+      "elapsedSeconds": 0.745
+    },
+    {
+      "name": "Production frontend build",
+      "exitCode": 0,
+      "elapsedSeconds": 8.492
+    },
+    {
+      "name": "Workspace Rust tests",
+      "exitCode": 0,
+      "elapsedSeconds": 814.409
+    },
+    {
+      "name": "Strict workspace Clippy",
+      "exitCode": 0,
+      "elapsedSeconds": 30.287
+    }
+  ],
+  "sourceInputs": [
+    {
+      "path": "crates/voldiq-core/src/windows/recycle_bin.rs",
+      "sha256": "9B2674185F5E7BE8F22F33A447129E43B9361F6F17A9D02C6315E6EE21AF57A8"
+    },
+    {
+      "path": "crates/voldiq-core/src/space/reconcile.rs",
+      "sha256": "7B0476987389E3BA9B74FBA7A60E9F1C4E337D731E227EE147F1A71A7BA04B1D"
+    },
+    {
+      "path": "frontend/lib/space-account.ts",
+      "sha256": "EF8419BB23CF8023407A04946DB2440A74CBBE604DC1EFBB1FBABF69A8416862"
+    },
+    {
+      "path": "frontend/components/SpaceAccount.svelte",
+      "sha256": "603EDF6BEBFE10D6404B55E86D773767C810171A67DADB2D04DD1BE1FD605793"
+    },
+    {
+      "path": "crates/voldiq-core/tests/snapshots/space_comparison_fixture.rs",
+      "sha256": "7F3C81B3E438F8252C08BC41F7B9F8CA0CBB06B897E949571B53BCA5C6D6E3EF"
+    },
+    {
+      "path": "docs/WORKBENCH-STATUS.md",
+      "sha256": "7085BC1B364006AF275EB7044F05CEEE7D0A4C34FE8EF625897AE1A0EDE7AC02"
+    },
+    {
+      "path": "DESIGN.md",
+      "sha256": "F9CE35F90EEBEA273C306EC60B98CCECBFC734A64BA55E0DB2C1AFA7408BE436"
+    },
+    {
+      "path": "docs/WORKBENCH-COVERAGE.md",
+      "sha256": "83C0A6969716712D3C73D3ECE9F4D4214761FC28C9A0A3CBBE0A0F90DFC00BC3"
+    }
+  ],
+  "isolatedContext": {
+    "staticMarkupCases": 4,
+    "svelteErrors": 0,
+    "svelteWarnings": 0,
+    "productionBuild": true,
+    "removedIsolatedWebFixtureBytes": 14503910.0,
+    "sources": [
+      {
+        "path": "crates/voldiq-core/src/windows/recycle_bin.rs",
+        "baseline": "E3E46B87CE473E0877993A36F25E9101C511D5F9C36150E88C6DF0F409482DEC",
+        "candidate": "9B2674185F5E7BE8F22F33A447129E43B9361F6F17A9D02C6315E6EE21AF57A8"
+      },
+      {
+        "path": "crates/voldiq-core/src/space/reconcile.rs",
+        "baseline": "75846B86BDBC3255AB553360315E27371ADD82D208EDBECC5B2DA44D921CD05E",
+        "candidate": "7B0476987389E3BA9B74FBA7A60E9F1C4E337D731E227EE147F1A71A7BA04B1D"
+      },
+      {
+        "path": "frontend/lib/space-account.ts",
+        "baseline": "779C93817F0CE52D5C97F179A87C022A176C34F9C22D9CD22C4256B25DA67307",
+        "candidate": "EF8419BB23CF8023407A04946DB2440A74CBBE604DC1EFBB1FBABF69A8416862"
+      },
+      {
+        "path": "frontend/components/SpaceAccount.svelte",
+        "baseline": "373CF8AFBF4F80856BB47DA7FC9C21C6DADFBE0AD59920D70580F089BD9F368F",
+        "candidate": "603EDF6BEBFE10D6404B55E86D773767C810171A67DADB2D04DD1BE1FD605793"
+      },
+      {
+        "path": "crates/voldiq-core/tests/snapshots/space_comparison_fixture.rs",
+        "baseline": "305BC55FCF086766A964E961CA1997913FA7643007CD9162094566AC3BB90E61",
+        "candidate": "7F3C81B3E438F8252C08BC41F7B9F8CA0CBB06B897E949571B53BCA5C6D6E3EF"
+      }
+    ],
+    "fixtureDriverSha256": "EB60ED22CEB20D42C52EA0B50E57CD408C4B3842AFBF94EFDE3053C352180C3C",
+    "removedIsolatedNativeFixtureBytes": 919093280.0,
+    "nativeRootReplacementVerified": true,
+    "recycleBinState": "observed",
+    "sandboxRecycleBinState": "unavailable",
+    "scope": "Owned temporary analysis root and replacement; read-only drive counters. Scoped serialization and cancelled read checked. No items or user paths were disclosed.",
+    "checkedUtc": "2026-11-29T17:36:41.8810865Z"
+  }
+}

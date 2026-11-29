@@ -122,10 +122,24 @@ pub enum ResidualReason {
 }
 
 #[derive(Clone, Debug, Serialize)]
+#[serde(tag = "kind", rename_all = "snake_case")]
+pub enum RecycleContext {
+    Observed {
+        drive: String,
+        items: u64,
+        size: Bytes,
+        observed_at: Option<u64>,
+    },
+    Unavailable,
+}
+
+#[derive(Clone, Debug, Serialize)]
 pub struct Report {
     pub indexed: Indexed,
     pub volume: VolumeContext,
     pub residual: Residual,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub recycle_bin: Option<RecycleContext>,
 }
 impl Report {
     /// Arithmetic on supplied metadata, never authority to read a volume or modify a file.
@@ -190,6 +204,7 @@ impl Report {
             indexed,
             volume,
             residual,
+            recycle_bin: None,
         }
     }
 }
@@ -324,19 +339,36 @@ pub fn read_desktop(index: &Index, cancelled: &AtomicBool) -> Result<Option<Repo
     let Some(indexed) = summarize(index, cancelled)? else {
         return Ok(None);
     };
-    let volume = match index.pin_folder(NodeId(0)) {
+    let (volume, recycle_bin) = match index.pin_folder(NodeId(0)) {
         Ok(pin) => {
             let observation = observe_volume(pin.path());
+            if cancelled.load(Ordering::Relaxed) {
+                return Ok(None);
+            }
+            let recycle_bin = crate::windows::recycle_bin::query_for_pinned_root(&pin).map_or(
+                RecycleContext::Unavailable,
+                |totals| RecycleContext::Observed {
+                    drive: totals.drive,
+                    items: totals.items,
+                    size: Bytes(totals.size),
+                    observed_at: std::time::SystemTime::now()
+                        .duration_since(std::time::UNIX_EPOCH)
+                        .ok()
+                        .map(|elapsed| elapsed.as_secs()),
+                },
+            );
             if index.pin_folder(NodeId(0)).is_err() {
-                VolumeContext::RootUnavailable
+                (VolumeContext::RootUnavailable, RecycleContext::Unavailable)
             } else {
-                VolumeContext::Observed { observation }
+                (VolumeContext::Observed { observation }, recycle_bin)
             }
         }
-        Err(_) => VolumeContext::RootUnavailable,
+        Err(_) => (VolumeContext::RootUnavailable, RecycleContext::Unavailable),
     };
     if cancelled.load(Ordering::Relaxed) {
         return Ok(None);
     }
-    Ok(Some(Report::compare(indexed, volume)))
+    let mut report = Report::compare(indexed, volume);
+    report.recycle_bin = Some(recycle_bin);
+    Ok(Some(report))
 }

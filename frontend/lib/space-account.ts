@@ -63,6 +63,9 @@ export interface SpaceReport {
   indexed: IndexedSpace;
   volume: SpaceVolume;
   residual: SpaceResidual;
+  recycle_bin?:
+    | { kind: 'observed'; drive: string; items: number; size: string; observed_at: number | null }
+    | { kind: 'unavailable' };
 }
 export function spaceMeasurement(report: SpaceReport | null) {
   return report?.volume.kind === 'observed' && report.volume.observation.kind === 'measured'

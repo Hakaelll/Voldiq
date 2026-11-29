@@ -64,6 +64,12 @@ pub fn preserve_space_comparison_scope_and_dates() {
     };
     let complete_comparison = |input: &Indexed, measurement: &Measurement, scope, time| {
         let report = Report::compare(input.clone(), current(measurement));
+        assert!(
+            serde_json::to_value(&report)
+                .unwrap()
+                .get("recycle_bin")
+                .is_none()
+        );
         assert!(matches!(
             report.residual,
             Residual::Compared { ref bytes, against_complete_scope: true, basis } if

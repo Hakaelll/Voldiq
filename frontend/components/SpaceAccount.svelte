@@ -178,6 +178,20 @@
         <details>
           <summary>Context and possible contributors</summary>
           <dl class="space-context">
+            {#if report.recycle_bin}
+              <div>
+                <dt>Recycle Bin for the containing drive</dt>
+                {#if report.recycle_bin.kind === 'observed'}
+                  <dd title={`${report.recycle_bin.size} bytes reported by Windows`}>
+                    {report.recycle_bin.items.toLocaleString()} {report.recycle_bin.items === 1 ? 'item' : 'items'}
+                    · {bytes(Number(report.recycle_bin.size))}
+                    <small>{report.recycle_bin.drive} · {report.recycle_bin.observed_at === null
+                      ? 'Observation date unavailable'
+                      : utcDate(report.recycle_bin.observed_at)}</small>
+                  </dd>
+                {:else}<dd>Unavailable</dd>{/if}
+              </div>
+            {/if}
             <div>
               <dt>Indexed paths reporting multiple links</dt>
               <dd>{report.indexed.hardlink_paths.toLocaleString()}</dd>
@@ -243,9 +257,9 @@
           <p>
             Possible contributors include files outside this scope, excluded or inaccessible areas,
             filesystem metadata, shared extents, sparse or compressed data, system copies and files
-            retained by processes. These causes are not measured here. Recycle Bin and recovery
-            copies may already be included in indexed allocation. Context values are not additional
-            deductions or promised reclaimable space.
+            retained by processes. Recycle Bin totals are a separate Windows reading for the
+            containing drive. Those items and recovery copies may already be included in indexed
+            allocation. The difference uses only volume-used bytes and known indexed allocation.
           </p>
           <p>For a live file, open Inspect file and choose Check file use for a Windows observation.</p>
         </details>
@@ -305,6 +319,10 @@
     justify-content: space-between;
     gap: 16px;
     padding: 5px 0;
+  }
+  .space-context small {
+    display: block;
+    margin-top: 4px;
   }
   .space-context dd {
     margin: 0;

@@ -30,6 +30,12 @@ Start Live appears in Overview, Explorer and Large files when a live index is av
 
 Seven static markup cases verify idle, starting, watching, stopping and error presentations. The shared lifecycle and ownership tests remain in the source gate. Native interaction and keyboard focus still require acceptance. [Source verification](../benchmarks/workbench-contextual-live-controls-source.json)
 
+## Recycle Bin context for space measurements
+
+The desktop space report can display the current Windows Recycle Bin counters for the analyzed folder's containing local drive. The drive must match the captured root's native volume and pass the identity check before and after the query. Unavailable counters stay explicit. The report keeps the drive and its independent observation time visible. The signed difference uses only volume-used bytes and known indexed allocation. Scoped CLI and MCP reports omit the Recycle Bin context.
+
+The Windows fixture verified a local owned folder, cancellation, scoped serialization and a replaced root. The native shell status in that run was observed. Four markup cases checked reported values, measured zero, unavailable and omitted context. Populated UI interaction remains manual. [Source verification](../benchmarks/workbench-recycle-space-context-source.json)
+
 ## Tracked-source Windows workload
 
 Five alternating pairs used the same archived revision of Voldiq's crates, desktop frontend and Tauri sources. The owned copy contained 423 regular files and 5125703 logical bytes. The query and CSV export checked the first 100 of 246 Rust files. No private files or repository internals were included.
