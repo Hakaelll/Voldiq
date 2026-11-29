@@ -1,0 +1,76 @@
+{
+  "checkedUtc": "2026-11-29T19:58:21.8821326Z",
+  "integratedInputs": [
+    {
+      "path": "crates/voldiq-core/src/index.rs",
+      "sha256": "86462A8C2054DF021EE2D87B71144D1CC441B11FE642082146D7659A8FA5C30B"
+    },
+    {
+      "path": "crates/voldiq-core/src/scanner.rs",
+      "sha256": "A78FA50CA38CC34156F364FEDF0047EA3B9F4C3214085259286EDEC318BF21BC"
+    },
+    {
+      "path": "crates/voldiq-core/src/snapshots.rs",
+      "sha256": "2D5B5FF3D79F0137A5933D835EDA404EA65792FF82DD6E7B6019C14DCA0DA84E"
+    },
+    {
+      "path": "crates/voldiq-core/src/space.rs",
+      "sha256": "AD56302B683E447F80B821B0EA1B596D85003DC4B63B01E844369AAE1F68380C"
+    },
+    {
+      "path": "crates/voldiq-core/src/ntfs/replay.rs",
+      "sha256": "D4047F234D87F5733DB0FCBA59CBBB4C4F95B0BC484F908FA09CDFBF65B664D4"
+    },
+    {
+      "path": "crates/voldiq-core/src/plans/restoration.rs",
+      "sha256": "1E54C84867C8AA1FFCE870ED8EC022A78ED645B98C9E01E74F0841C78A4E1960"
+    },
+    {
+      "path": "crates/voldiq-core/src/space/reconcile.rs",
+      "sha256": "ED17C88393CAA1C757FF809F3943DF483130E0E0F8E5D639E725281E2AE46DA1"
+    }
+  ],
+  "releaseLibrarySha256": "3A8DC6D9A5A54192CD05B53F77AEF22DD97765787430F2A64C46D3701C6D5267",
+  "libraryUtc": "2026-11-29T19:57:48.9376768Z",
+  "probeSha256": "4D01DF8CAEC5581E600483136F26E8FD09EF83F799EEC741F2131FE2274309DA",
+  "filesystem": "NTFS",
+  "entries": {
+    "ordinary": {
+      "logical": 2097152,
+      "standardAllocation": 2097152,
+      "compressionBytes": 2097152,
+      "compressionFormat": 0,
+      "diskSize": 2097152,
+      "attributes": "Archive, NotContentIndexed",
+      "aliasCount": 1
+    },
+    "sparse": {
+      "logical": 67108864,
+      "standardAllocation": 131072,
+      "compressionBytes": 131072,
+      "compressionFormat": 0,
+      "diskSize": 131072,
+      "attributes": "Archive, SparseFile, NotContentIndexed",
+      "aliasCount": 2
+    },
+    "compressed": {
+      "logical": 2097152,
+      "standardAllocation": 131072,
+      "compressionBytes": 131072,
+      "compressionFormat": 2,
+      "diskSize": 131072,
+      "attributes": "Archive, Compressed, NotContentIndexed",
+      "aliasCount": 1
+    },
+    "sparse-alias": {
+      "logical": 67108864,
+      "standardAllocation": 131072,
+      "compressionBytes": 131072,
+      "compressionFormat": 0,
+      "diskSize": 131072,
+      "attributes": "Archive, SparseFile, NotContentIndexed",
+      "aliasCount": 2
+    }
+  },
+  "inspectorProvenanceAndDesktopAllocation": true
+}

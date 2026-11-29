@@ -8,7 +8,7 @@ This record follows the 20 verification classes in the [workbench requirements](
 
 | # | Acceptance class | Evidence and remaining scope |
 |---|---|---|
-| 1 | Accounting and unknowns | The history fixture covers hard links, placeholders, signed differences, quota, reserve, overflow and unknown allocation. The desktop space report keeps path, allocation and volume counters separate. [Space evidence](../benchmarks/workbench-space-account-source-20261103.json) |
+| 1 | Accounting and unknowns | The history fixture covers hard links, placeholders, signed differences, quota, reserve, overflow and unknown allocation. The desktop space report keeps path, allocation and volume counters separate. [Space evidence](../benchmarks/workbench-space-account-source-20261103.json) · [Integrated NTFS fixture](../benchmarks/workbench-ntfs-capture-runtime.json) |
 | 2 | Agreement across views | Retained source checks exercise shared scoped search, category and geometry inputs. Manual rendering and keyboard checks remain pending. [Coverage matrix](WORKBENCH-COVERAGE.md) |
 | 3 | Shared search and filters | The same query parser governs custom rules, indexed file queries and plan preparation. Retained CLI and SDK fixtures exercise normal adapter calls and authorization. [Rule filters](../benchmarks/workbench-custom-rule-search-source.json) |
 | 4 | Snapshots with different coverage | The retained history fixture exercises full and partial captures, bounded comparison, and unavailable deltas for incompatible observations. Manual interaction with the comparison is pending. [Historical comparison](../benchmarks/workbench-historical-change-source.json) |
@@ -30,6 +30,17 @@ This record follows the 20 verification classes in the [workbench requirements](
 | 20 | Keyboard and Windows scaling | Frontend source, ownership and static markup checks exist. The light and dark CSS passed 28 measured contrast pairs for labels, selection and focus indicators. [Source contrast results](../benchmarks/workbench-theme-contrast.json). Native keyboard, focus and layout at 1366×768 and 1920×1080 with 125% and 150% scaling remain pending. [Coverage matrix](WORKBENCH-COVERAGE.md) |
 
 Run the repository source gate against its owned fixtures with `./scripts/verify_project.ps1`. Use the portable preview and a scratch folder for manual UI checks. Cross-volume and raw NTFS verification require disposable data and a separate test volume. Current provider and LAN verification require explicitly configured test accounts or paired machines. Use the [coverage matrix](WORKBENCH-COVERAGE.md) and [workbench status](WORKBENCH-STATUS.md) for the ongoing implementation record.
+
+### Review the portable preview with disposable data
+
+Use the portable workbench preview labeled with the build under review. Its sample captures belong to its own profile. Keep any new scans and cleanup previews inside a folder you created for this review.
+
+1. In **History**, choose **Open** on the latest **Detailed** capture of **Sample project storage**. Confirm **Overview** shows the saved analysis, then open **Explorer** to inspect its files. Return to **History** and compare two detailed captures of the same folder. Move the divider and check that each side keeps its own date and map.
+2. With the saved capture open, open **Overview**, then **Space & drive diagnostics**. In **Space account**, choose **Explain space**. Check **Files measured** and **Volume measured** separately. Where allocation is available, the allocation description must identify the saved snapshot. Select a file in **Explorer** and check the inspector for the original scan date.
+3. Scan a new disposable folder containing a file you created. Select the file in Explorer and open **Inspect file**, then choose **Check file use**. If a cleanup rule already matches this same file, expand **Review priority** in **Cleanup** and run the check there too. Close the row during a check and confirm that reopening it has no old response and leaves the file checkbox unchanged. End at the review tray if you prepare a cleanup plan.
+4. In **Settings**, switch **Appearance** from **Light** to **Dark** and back. Check the Windows title bar, sidebar, and charts. Use `Ctrl+K` to open **Commands**. Repeat keyboard navigation at 1366×768 and 1920×1080 with 125% and 150% scaling. Check for visible focus, clipped labels, and inaccessible controls. Restore your original display settings when done.
+
+Record the build, display settings, outcome, and any reproducible problem against the corresponding acceptance row.
 
 ## Original 0.1.0 acceptance record
 
