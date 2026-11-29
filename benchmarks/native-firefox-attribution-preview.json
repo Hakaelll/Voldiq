@@ -1,0 +1,121 @@
+{
+  "checkedUtc": "2026-11-29T16:19:18.0341348Z",
+  "sourceCommit": "704a144e378fa3b4488e56bb85ec793d851382d9",
+  "executableSha256": "7C824270B9C449FE237F61F6D0F964572D4E0BAAC52E4297AC385D62D6C89D31",
+  "executableBytes": 33934336,
+  "preview": "C:\\Users\\yagol\\Documents\\GitHub\\Voldiq\\target\\preview\\7C824270B9C449FE237F61F6D0F964572D4E0BAAC52E4297AC385D62D6C89D31\\voldiq.exe",
+  "processId": 8028,
+  "mainWindowHandle": 2033116,
+  "observation": "ready",
+  "startupEvents": [
+    {
+      "event": "process-start",
+      "pid": 8028,
+      "unixMs": 1795969153182
+    },
+    {
+      "event": "setup-start",
+      "pid": 8028,
+      "unixMs": 1795969153186
+    },
+    {
+      "event": "snapshot-open-start",
+      "pid": 8028,
+      "unixMs": 1795969153190
+    },
+    {
+      "event": "snapshot-open-end",
+      "pid": 8028,
+      "unixMs": 1795969153195
+    },
+    {
+      "event": "profile-portable",
+      "pid": 8028,
+      "unixMs": 1795969154117
+    },
+    {
+      "event": "setup-end",
+      "pid": 8028,
+      "unixMs": 1795969154117
+    },
+    {
+      "event": "ready",
+      "pid": 8028,
+      "unixMs": 1795969154118
+    },
+    {
+      "event": "page-finished",
+      "pid": 8028,
+      "unixMs": 1795969157919
+    }
+  ],
+  "storageMode": "portable",
+  "sampleCaptures": 3,
+  "fixture": {
+    "captures": 3,
+    "newest": 3,
+    "logicalChange": "186000"
+  },
+  "embeddedUi": {
+    "probe": "VOLDIQ_EMBEDDED_UI_V1",
+    "development": false,
+    "assets": [
+      {
+        "path": "index.html",
+        "bytes": 438,
+        "sha256": "6196F4CF18029199EFCAA73E074A8740D1EC3B212066CB53B7B971BD45C06C99"
+      },
+      {
+        "path": "wordmark.png",
+        "bytes": 362444,
+        "sha256": "B60CA1CC83C1A3A0EEF166CC31B833FC0D95E0DACF5D3C1CF09D7F63A411A0D1"
+      },
+      {
+        "path": "assets/index-FHE-j7Ut.css",
+        "bytes": 147642,
+        "sha256": "EFC10163DCF51447C49E74FF29A4362F395ED8E5DEF6677FBB4C7283385506B0"
+      },
+      {
+        "path": "assets/history-export-BNp3JoD0.js",
+        "bytes": 4059,
+        "sha256": "AED22D63DC2275B7498A4E4A8AB3F8A0E6DCA549C191B8DC60A7DBF1C4D629B9"
+      },
+      {
+        "path": "assets/256x256-BkkuVpWj.png",
+        "bytes": 69723,
+        "sha256": "BE1C9BFF0E4D3E5E88FDFAA71B0A97A9C99EFA625CD062DB6A3F74DB633B0974"
+      },
+      {
+        "path": "assets/voronoi.worker-DwJ2QmrW.js",
+        "bytes": 5606,
+        "sha256": "C6FC25FEE9277AE80BD385E23D8D8F1813C042C71F52B46BB878A8C088947014"
+      },
+      {
+        "path": "assets/history-video-DzOdHOMV.js",
+        "bytes": 2865,
+        "sha256": "685D10E33E9993BBF55AF8DC6FB8F47584FD867E51B8EAD284467275A2264ED3"
+      },
+      {
+        "path": "assets/svg-surface-D3Yw6xZb.js",
+        "bytes": 6995,
+        "sha256": "16031B0D00F7998ED47803E71C5F769269D4295083881302DD52A7B7F3A450AA"
+      },
+      {
+        "path": "assets/index-C7pnGo_7.js",
+        "bytes": 728493,
+        "sha256": "747191A2FDFE66C29D14EBA7C41052F40A6ED5B90A4634139EE5C81B39A8406C"
+      },
+      {
+        "path": "symbol.png",
+        "bytes": 22602,
+        "sha256": "5FB3AC0B0DF1C1E3375E30763E3852A748C9014C24E89B5D0E8E2D07FD60F256"
+      },
+      {
+        "path": "assets/city.worker-DLxzT0Wm.js",
+        "bytes": 2879,
+        "sha256": "97CCEB4C907C9A84374A7687A0D59B33B777C1701DE77989BBBA60FED3AD177B"
+      }
+    ]
+  },
+  "scope": "Production native startup and embedded payload/reference checks. Windows rendering, pointer and keyboard interaction, and scaling for the application attribution remain manual."
+}

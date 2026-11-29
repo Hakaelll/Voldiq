@@ -1,0 +1,203 @@
+{
+  "checkedUtc": "2026-11-29T16:20:10.9276181Z",
+  "sourceCommit": "704a144e378fa3b4488e56bb85ec793d851382d9",
+  "scope": "Logical regular-file workspace bytes with reparse points skipped. Native startup/resources, static distribution and CLI help are checked. Windows rendering, pointer and keyboard interaction, scaling and clean-machine installation remain manual.",
+  "before": {
+    "checkedUnix": 1795969199.2150173,
+    "elapsedSeconds": 1.328,
+    "scope": "Logical regular-file bytes inside the workspace; reparse points skipped. No files were modified. These are not measured physical allocated bytes.",
+    "totalBytes": 4155641040,
+    "skippedReparsePoints": 119,
+    "directories": [
+      {
+        "path": "target",
+        "bytes": 3969211369,
+        "files": 13306
+      },
+      {
+        "path": "node_modules",
+        "bytes": 88016326,
+        "files": 1794
+      },
+      {
+        "path": ".git",
+        "bytes": 43405782,
+        "files": 331
+      },
+      {
+        "path": "output",
+        "bytes": 16801568,
+        "files": 16
+      },
+      {
+        "path": "interface",
+        "bytes": 12841789,
+        "files": 11
+      },
+      {
+        "path": "assets",
+        "bytes": 7903038,
+        "files": 5
+      },
+      {
+        "path": "benchmarks",
+        "bytes": 7309201,
+        "files": 917
+      },
+      {
+        "path": "crates",
+        "bytes": 2981293,
+        "files": 222
+      },
+      {
+        "path": "frontend",
+        "bytes": 2883449,
+        "files": 216
+      },
+      {
+        "path": "dist",
+        "bytes": 1353750,
+        "files": 11
+      },
+      {
+        "path": "docs",
+        "bytes": 1128192,
+        "files": 38
+      },
+      {
+        "path": "src-tauri",
+        "bytes": 825602,
+        "files": 53
+      },
+      {
+        "path": ".impeccable",
+        "bytes": 501734,
+        "files": 17
+      },
+      {
+        "path": ".",
+        "bytes": 354924,
+        "files": 18
+      },
+      {
+        "path": "scripts",
+        "bytes": 99927,
+        "files": 19
+      },
+      {
+        "path": "vscode-extension",
+        "bytes": 23096,
+        "files": 6
+      }
+    ]
+  },
+  "after": {
+    "checkedUnix": 1795969208.7526045,
+    "elapsedSeconds": 0.218,
+    "scope": "Logical regular-file bytes inside the workspace; reparse points skipped. No files were modified. These are not measured physical allocated bytes.",
+    "totalBytes": 1049996509,
+    "skippedReparsePoints": 119,
+    "directories": [
+      {
+        "path": "target",
+        "bytes": 863565437,
+        "files": 6780
+      },
+      {
+        "path": "node_modules",
+        "bytes": 88016326,
+        "files": 1794
+      },
+      {
+        "path": ".git",
+        "bytes": 43405782,
+        "files": 331
+      },
+      {
+        "path": "output",
+        "bytes": 16801568,
+        "files": 16
+      },
+      {
+        "path": "interface",
+        "bytes": 12841789,
+        "files": 11
+      },
+      {
+        "path": "assets",
+        "bytes": 7903038,
+        "files": 5
+      },
+      {
+        "path": "benchmarks",
+        "bytes": 7310602,
+        "files": 919
+      },
+      {
+        "path": "crates",
+        "bytes": 2981293,
+        "files": 222
+      },
+      {
+        "path": "frontend",
+        "bytes": 2883449,
+        "files": 216
+      },
+      {
+        "path": "dist",
+        "bytes": 1353750,
+        "files": 11
+      },
+      {
+        "path": "docs",
+        "bytes": 1128192,
+        "files": 38
+      },
+      {
+        "path": "src-tauri",
+        "bytes": 825602,
+        "files": 53
+      },
+      {
+        "path": ".impeccable",
+        "bytes": 501734,
+        "files": 17
+      },
+      {
+        "path": ".",
+        "bytes": 354924,
+        "files": 18
+      },
+      {
+        "path": "scripts",
+        "bytes": 99927,
+        "files": 19
+      },
+      {
+        "path": "vscode-extension",
+        "bytes": 23096,
+        "files": 6
+      }
+    ]
+  },
+  "sourceInputsVerified": 8,
+  "preservedDeliverablesVerified": 4,
+  "nativeResourceCount": 11,
+  "exactPayloadHashMatches": 10,
+  "htmlVerification": "Tauri-processed HTML references pass the native probe; raw dist HTML byte identity is not claimed.",
+  "cliHelpExitCode": 0,
+  "debugArtifactsPresent": false,
+  "preview": {
+    "processId": 8028,
+    "running": true,
+    "mainWindowHandle": 2033116,
+    "sha256": "7C824270B9C449FE237F61F6D0F964572D4E0BAAC52E4297AC385D62D6C89D31",
+    "closeObserved": false,
+    "exitObserved": false
+  },
+  "cleanup": {
+    "release": 3105647710,
+    "previews": 0,
+    "markupFixture": 0
+  }
+}
