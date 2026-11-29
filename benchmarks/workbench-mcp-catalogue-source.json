@@ -1,0 +1,58 @@
+{
+  "checkedUtc": "2026-11-29T19:48:33.3302738Z",
+  "startedUtc": "2026-11-29T19:43:24.8408814Z",
+  "checkoutCommit": "847c0e18368bdf013a76f343d4ff4e01395e3e86",
+  "rustProfile": "release",
+  "cargoOffline": true,
+  "nativeFeature": "voldiq/production",
+  "verificationScriptSha256": "A6BD1001EF7909A25DB87843F74BDF1AB7A24428999F2A0BFBE4B12CC5C37025",
+  "scope": "Source checks, automated behavior tests and frontend build. Native UI, performance targets and installer acceptance are separate.",
+  "checks": [
+    {
+      "name": "Rust formatting",
+      "exitCode": 0,
+      "elapsedSeconds": 1.59
+    },
+    {
+      "name": "Frontend types and accessibility diagnostics",
+      "exitCode": 0,
+      "elapsedSeconds": 15.452
+    },
+    {
+      "name": "Frontend behavior tests",
+      "exitCode": 0,
+      "elapsedSeconds": 0.845
+    },
+    {
+      "name": "Production frontend build",
+      "exitCode": 0,
+      "elapsedSeconds": 9.276
+    },
+    {
+      "name": "Workspace Rust tests",
+      "exitCode": 0,
+      "elapsedSeconds": 273.287
+    },
+    {
+      "name": "Strict workspace Clippy",
+      "exitCode": 0,
+      "elapsedSeconds": 7.998
+    }
+  ],
+  "sourceInputs": [
+    {
+      "path": "docs/MCP.md",
+      "sha256": "B13E91D66E17541F9908D09B781ECB0EB0580B78A01D9D56E9591E1955EA27AD"
+    },
+    {
+      "path": "crates/voldiq-headless/tests/mcp.rs",
+      "sha256": "48255DE8AAD980DF646414A16914EDD26631146BE16E4F8B45530C2702025BAE"
+    }
+  ],
+  "catalogue": {
+    "sourceCatalogueTools": 37,
+    "allRoutesDocumented": true,
+    "tomlExampleParsed": true,
+    "codexHelpChecked": "2026-11-29"
+  }
+}

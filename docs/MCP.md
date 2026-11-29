@@ -53,7 +53,7 @@ environment: forward VOLDIQ_AGENT_TOKEN securely from the local environment
 
 Default state is the desktop's `%LOCALAPPDATA%/io.voldiq.desktop` directory. Tests and portable deployments can supply `--state <directory>` before the command. Separate state has separate credentials, jobs and snapshots; it does not inherit access from another registry.
 
-For Codex, merge a new entry into existing configuration after reviewing it. The [official stdio documentation](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) and [configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference) were checked on 2026-10-31, together with the installed `codex mcp add --help`.
+For Codex, merge this entry into your existing MCP configuration. The example was checked against the guide, configuration reference and installed `codex mcp add --help` on 2026-11-29. [Codex stdio guide](https://learn.chatgpt.com/docs/extend/mcp?surface=cli) · [Configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference)
 
 ```toml
 [mcp_servers.voldiq]
@@ -62,7 +62,7 @@ args = ["mcp", "serve", "--stdio"]
 env_vars = ["VOLDIQ_AGENT_TOKEN"]
 ```
 
-This example forwards an environment variable by name, without embedding its value. The launching Codex process must have that variable. Existing client approvals and other server settings remain intact. This task has not modified the user's Codex configuration or connected this chat to Voldiq.
+The Codex process that launches the server must already have `VOLDIQ_AGENT_TOKEN` in its environment. Use `env_vars` to forward its name. Keep the credential value outside the configuration file and command arguments. Review the new entry without changing other servers or approval settings.
 
 ## Tools and limits
 
@@ -76,15 +76,17 @@ This example forwards an environment variable by name, without embedding its val
 | `voldiq_space_account` | Metadata | Scoped indexed allocation, logical path bytes, cloud/reparse metadata, accounting and coverage; whole-volume context and residual withheld |
 | `voldiq_volumes` | Metadata | Page of granted whole Windows volumes with timestamped space measurements and explicit unavailable values |
 | `voldiq_query` | Metadata | Bounded page with shared structured filters and advanced expression |
-| `voldiq_applications` | Metadata | Current authorized Windows installation claims over scoped indexed files; capped page, dated provenance and exact logical-byte partition |
+| `voldiq_applications` | Metadata | Recorded Windows application claims over scoped indexed files, paged with dates and exact logical-byte totals |
 | `voldiq_duplicate_candidates` | Metadata | Recorded equal-size groups of distinct file identities and paged member names |
 | `voldiq_verify_duplicates` | Metadata and ReadContent | Matching content groups from selected file IDs in an authorized snapshot, verified against current local files |
 | `voldiq_duplicate_analysis_start` | Metadata and ReadContent | Start an authorized snapshot folder analysis and return its job ID |
 | `voldiq_duplicate_analysis_results` | Metadata and ReadContent | Page a completed job's groups or the member IDs of one group |
+| `voldiq_cleanup_candidates` | Metadata | Ranked, paged candidates for a supported built-in rule with recorded and current protection evidence |
+| `voldiq_empty_folders` | Metadata | Paged indexed candidates whose current directory identity and membership could be checked |
 | `voldiq_libraries` | Metadata and ReadContent | Recorded game or media evidence and logical sizes from an authorized snapshot and indexed folder |
 | `voldiq_export_csv` | Metadata + Export | Bounded files/folders CSV page and scope/filter/coverage metadata; full paths require explicit opt-in |
 | `voldiq_query_translate` | Metadata | Offline expression proposal and exact unparsed input spans; no snapshot/query execution |
-| `voldiq_details` | Metadata | One indexed entry, path and ancestor metadata |
+| `voldiq_details` | Metadata | One indexed entry, path, ancestor metadata and original snapshot observation when recorded |
 | `voldiq_folder_metadata` | Metadata; ReadContent to include note text | Current protection status and optional plain-text note for the exact indexed directory identity |
 | `voldiq_folder_budget` | Metadata | Current native-identity limit, indexed logical usage, coverage, measured image-file equivalent and qualified limit forecast |
 | `voldiq_history` | Metadata | Paged compatible snapshots, including desktop captures |
@@ -93,6 +95,8 @@ This example forwards an environment variable by name, without embedding its val
 | `voldiq_compare` | Metadata | Recorded logical-size differences between two independently authorized compatible captures, with paged entries and coverage/accounting qualification |
 | `voldiq_trend` | Metadata | Paged logical folder measurements and a qualified projection through an authorized snapshot |
 | `voldiq_plan_prepare` | PreparePlans + Metadata | Immutable manifest from exact snapshot node IDs, freshly checked against disk |
+| `voldiq_plan_prepare_offload` | PreparePlans + Metadata | Exact source files, verified destination identity and chosen original handling in an owned transfer draft |
+| `voldiq_plan_prepare_restore` | PreparePlans + Metadata | Owned archived copies, verified destination evidence and collision handling in an exact restore draft |
 | `voldiq_plan_get` | Metadata | Owned manifest, lifecycle state and bounded result summary |
 | `voldiq_transfers` | Metadata | Paged recorded transfers and restores for the current connection and plan binding |
 | `voldiq_transfer_files` | Metadata, plus ReadContent for optional hashes | Paged file phases, publication dates and recorded destination context |
@@ -286,7 +290,9 @@ Metadata and explicitly permitted note content stay local until the client recei
 
 These checks control operations through Voldiq. They do not sandbox an agent that independently has filesystem access under the same Windows account. Local SQLite state and hashes are not claimed tamper-proof against such a process. No tool treats file names, notes or other indexed text as instructions.
 
-Verification status: transport, sixteen analysis tools and six plan tools are implemented. Real CLI and official SDK clients check shared space-account/budget/comparison reads, exact-hash execution/cancellation intents, absence of a human channel, rejected approval injection, replay and unchanged owned source files. A core dispatch fixture exercises independent human approval, helper refusal, persisted result and closed-session denial. Native provisioning, review, event presentation and the full elevated/Shell route await manual acceptance. User clients are not configured.
+The tools table is checked against the catalogue returned by the Windows executable to the official SDK client. The retained CLI and SDK fixtures exercise scoped reads, exact-hash execution and cancellation requests, absent human approval, rejected approval injection and replay. The core dispatch fixture covers independent approval, helper refusal, the persisted result and a closed review session.
+
+The verification client was configured and connected with temporary credentials and disposable files. Native provisioning, review, event presentation and the full elevated Shell route still need manual acceptance. User clients still need their own configuration and connection.
 
 ## Authorized volumes
 

@@ -4,6 +4,10 @@
 
 The portable preview reached ready with its own sample captures, a Windows handle and no default TCP listener. It embeds the optional History, Developer Storage, Transfers and Cloud Accounts chunks. The NSIS installer contains the Microsoft WebView2 bootstrapper. It measures 12206600 bytes. Post-package cleanup removed 3106658143 logical bytes from the release cache. The executable, CLI, installer and running preview were checked after cleanup. Installed behavior and populated native interaction remain open. [Build, startup and distribution evidence](../benchmarks/workbench-combined-windows-preview.json)
 
+## MCP catalogue verification
+
+The reference includes transfer and restore proposals, cleanup candidates and empty-folder verification. The existing Windows SDK fixture compares the complete advertised list with the tool table. All 37 registered routes match the documentation. The local Codex example forwards a credential by its environment-variable name. The documentation and local CLI syntax were checked on 2026-11-29. The user configuration and credentials were left untouched. [Source verification](../benchmarks/workbench-mcp-catalogue-source.json) · [Codex configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference)
+
 ## Svelte production configuration
 
 The source check now uses the repository's Vite configuration explicitly. A disposable nested configuration reproduced an error that automatic discovery reported with exit code zero. The explicit check used the production configuration and reported zero errors or warnings. [Source gate and configuration fixture](../benchmarks/workbench-svelte-config-source.json)

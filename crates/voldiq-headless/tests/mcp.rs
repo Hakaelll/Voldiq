@@ -63,6 +63,17 @@ async fn official_sdk_client_negotiates_stdio_and_checks_authorization_on_every_
         .env("VOLDIQ_AGENT_TOKEN", provisioned.credential.expose());
     let client = ().serve(TokioChildProcess::new(command).unwrap()).await.unwrap();
     let tools = client.list_all_tools().await.unwrap();
+    let mut documented: Vec<_> = include_str!("../../../docs/MCP.md")
+        .lines()
+        .filter_map(|line| {
+            let (name, _) = line.strip_prefix("| `")?.split_once("` |")?;
+            name.starts_with("voldiq_").then_some(name)
+        })
+        .collect();
+    documented.sort_unstable();
+    let mut registered: Vec<_> = tools.iter().map(|tool| tool.name.as_ref()).collect();
+    registered.sort_unstable();
+    assert_eq!(registered, documented);
     assert!(tools.iter().any(|tool| tool.name == "voldiq_scan_start"));
     assert!(
         tools
