@@ -1,0 +1,383 @@
+{
+  "pilot": false,
+  "root_excluded_from_output": true,
+  "samples": [
+    {
+      "elapsed_us": 64870,
+      "format": "xlsx",
+      "round": 1,
+      "rows": 1024,
+      "verified_output_bytes": 36380
+    },
+    {
+      "elapsed_us": 56819,
+      "format": "pdf",
+      "round": 1,
+      "rows": 1024,
+      "verified_output_bytes": 27034
+    },
+    {
+      "elapsed_us": 38847,
+      "format": "csv",
+      "round": 1,
+      "rows": 1024,
+      "verified_output_bytes": 62248
+    },
+    {
+      "elapsed_us": 50550,
+      "format": "pdf",
+      "round": 2,
+      "rows": 1024,
+      "verified_output_bytes": 27034
+    },
+    {
+      "elapsed_us": 38635,
+      "format": "csv",
+      "round": 2,
+      "rows": 1024,
+      "verified_output_bytes": 62248
+    },
+    {
+      "elapsed_us": 70295,
+      "format": "xlsx",
+      "round": 2,
+      "rows": 1024,
+      "verified_output_bytes": 36380
+    },
+    {
+      "elapsed_us": 34162,
+      "format": "csv",
+      "round": 3,
+      "rows": 1024,
+      "verified_output_bytes": 62248
+    },
+    {
+      "elapsed_us": 66624,
+      "format": "xlsx",
+      "round": 3,
+      "rows": 1024,
+      "verified_output_bytes": 36380
+    },
+    {
+      "elapsed_us": 30039,
+      "format": "pdf",
+      "round": 3,
+      "rows": 1024,
+      "verified_output_bytes": 27035
+    },
+    {
+      "elapsed_us": 74940,
+      "format": "xlsx",
+      "round": 4,
+      "rows": 1024,
+      "verified_output_bytes": 36380
+    },
+    {
+      "elapsed_us": 30550,
+      "format": "pdf",
+      "round": 4,
+      "rows": 1024,
+      "verified_output_bytes": 27035
+    },
+    {
+      "elapsed_us": 39580,
+      "format": "csv",
+      "round": 4,
+      "rows": 1024,
+      "verified_output_bytes": 62248
+    },
+    {
+      "elapsed_us": 47760,
+      "format": "pdf",
+      "round": 5,
+      "rows": 1024,
+      "verified_output_bytes": 27035
+    },
+    {
+      "elapsed_us": 25526,
+      "format": "csv",
+      "round": 5,
+      "rows": 1024,
+      "verified_output_bytes": 62248
+    },
+    {
+      "elapsed_us": 58422,
+      "format": "xlsx",
+      "round": 5,
+      "rows": 1024,
+      "verified_output_bytes": 36380
+    },
+    {
+      "elapsed_us": 23590,
+      "format": "csv",
+      "round": 6,
+      "rows": 1024,
+      "verified_output_bytes": 62248
+    },
+    {
+      "elapsed_us": 57683,
+      "format": "xlsx",
+      "round": 6,
+      "rows": 1024,
+      "verified_output_bytes": 36380
+    },
+    {
+      "elapsed_us": 35514,
+      "format": "pdf",
+      "round": 6,
+      "rows": 1024,
+      "verified_output_bytes": 27035
+    },
+    {
+      "elapsed_us": 63452,
+      "format": "xlsx",
+      "round": 7,
+      "rows": 1024,
+      "verified_output_bytes": 36380
+    },
+    {
+      "elapsed_us": 56660,
+      "format": "pdf",
+      "round": 7,
+      "rows": 1024,
+      "verified_output_bytes": 27035
+    },
+    {
+      "elapsed_us": 38313,
+      "format": "csv",
+      "round": 7,
+      "rows": 1024,
+      "verified_output_bytes": 62248
+    },
+    {
+      "elapsed_us": 237314,
+      "format": "xlsx",
+      "round": 1,
+      "rows": 10005,
+      "verified_output_bytes": 320373
+    },
+    {
+      "elapsed_us": 51145,
+      "format": "pdf",
+      "round": 1,
+      "rows": 10005,
+      "verified_output_bytes": 27005
+    },
+    {
+      "elapsed_us": 73137,
+      "format": "csv",
+      "round": 1,
+      "rows": 10005,
+      "verified_output_bytes": 616972
+    },
+    {
+      "elapsed_us": 52273,
+      "format": "pdf",
+      "round": 2,
+      "rows": 10005,
+      "verified_output_bytes": 26993
+    },
+    {
+      "elapsed_us": 80560,
+      "format": "csv",
+      "round": 2,
+      "rows": 10005,
+      "verified_output_bytes": 616972
+    },
+    {
+      "elapsed_us": 440345,
+      "format": "xlsx",
+      "round": 2,
+      "rows": 10005,
+      "verified_output_bytes": 320373
+    },
+    {
+      "elapsed_us": 57796,
+      "format": "csv",
+      "round": 3,
+      "rows": 10005,
+      "verified_output_bytes": 616972
+    },
+    {
+      "elapsed_us": 529265,
+      "format": "xlsx",
+      "round": 3,
+      "rows": 10005,
+      "verified_output_bytes": 320373
+    },
+    {
+      "elapsed_us": 69140,
+      "format": "pdf",
+      "round": 3,
+      "rows": 10005,
+      "verified_output_bytes": 27014
+    },
+    {
+      "elapsed_us": 425887,
+      "format": "xlsx",
+      "round": 4,
+      "rows": 10005,
+      "verified_output_bytes": 320372
+    },
+    {
+      "elapsed_us": 60619,
+      "format": "pdf",
+      "round": 4,
+      "rows": 10005,
+      "verified_output_bytes": 26982
+    },
+    {
+      "elapsed_us": 82615,
+      "format": "csv",
+      "round": 4,
+      "rows": 10005,
+      "verified_output_bytes": 616972
+    },
+    {
+      "elapsed_us": 43012,
+      "format": "pdf",
+      "round": 5,
+      "rows": 10005,
+      "verified_output_bytes": 26982
+    },
+    {
+      "elapsed_us": 75592,
+      "format": "csv",
+      "round": 5,
+      "rows": 10005,
+      "verified_output_bytes": 616972
+    },
+    {
+      "elapsed_us": 428248,
+      "format": "xlsx",
+      "round": 5,
+      "rows": 10005,
+      "verified_output_bytes": 320373
+    },
+    {
+      "elapsed_us": 76920,
+      "format": "csv",
+      "round": 6,
+      "rows": 10005,
+      "verified_output_bytes": 616972
+    },
+    {
+      "elapsed_us": 527120,
+      "format": "xlsx",
+      "round": 6,
+      "rows": 10005,
+      "verified_output_bytes": 320373
+    },
+    {
+      "elapsed_us": 62961,
+      "format": "pdf",
+      "round": 6,
+      "rows": 10005,
+      "verified_output_bytes": 27015
+    },
+    {
+      "elapsed_us": 399801,
+      "format": "xlsx",
+      "round": 7,
+      "rows": 10005,
+      "verified_output_bytes": 320373
+    },
+    {
+      "elapsed_us": 62013,
+      "format": "pdf",
+      "round": 7,
+      "rows": 10005,
+      "verified_output_bytes": 27015
+    },
+    {
+      "elapsed_us": 67853,
+      "format": "csv",
+      "round": 7,
+      "rows": 10005,
+      "verified_output_bytes": 616972
+    }
+  ],
+  "schema_version": 1,
+  "warmup_per_case": 1,
+  "sourceCommit": "7895e2014d62c03929637182ee21e343205f06f0",
+  "driverSha256": "EFBDF041699B25CC7B011A99F1B6145F39BC898B08E74723078CEDE0616C166A",
+  "startedUtc": "2026-11-29T18:06:20.4148853Z",
+  "completedUtc": "2026-11-29T18:06:29.0570517Z",
+  "scope": "Complete local report publication in an owned NTFS directory. Timers include approved-output validations, encoding, flush and atomic publication. Generated in-memory indexes and output parsing are outside the timers. Formats have different row contracts. Cache state and background desktop load are uncontrolled.",
+  "independentPdf": [
+    {
+      "rows": 1024,
+      "shown": 50,
+      "pages": 6,
+      "sha256": "91141B7ACBB5B25DFB1B6E106ED8BACDF18C73B9EDF31B93AF3F15C953CA3F69",
+      "bytes": 27034
+    },
+    {
+      "rows": 10005,
+      "shown": 50,
+      "pages": 6,
+      "sha256": "DF1A6F232C93B50645B2C929ED83346BD628593131DD020207D0051BE251D5CE",
+      "bytes": 27005
+    }
+  ],
+  "summary": {
+    "1024": {
+      "csv": {
+        "minimumMs": 23.59,
+        "medianMs": 38.313,
+        "maximumMs": 39.58,
+        "outputBytes": [
+          62248
+        ]
+      },
+      "xlsx": {
+        "minimumMs": 57.683,
+        "medianMs": 64.87,
+        "maximumMs": 74.94,
+        "outputBytes": [
+          36380
+        ]
+      },
+      "pdf": {
+        "minimumMs": 30.039,
+        "medianMs": 47.76,
+        "maximumMs": 56.819,
+        "outputBytes": [
+          27034,
+          27035
+        ]
+      }
+    },
+    "10005": {
+      "csv": {
+        "minimumMs": 57.796,
+        "medianMs": 75.592,
+        "maximumMs": 82.615,
+        "outputBytes": [
+          616972
+        ]
+      },
+      "xlsx": {
+        "minimumMs": 237.314,
+        "medianMs": 428.248,
+        "maximumMs": 529.265,
+        "outputBytes": [
+          320373,
+          320372
+        ]
+      },
+      "pdf": {
+        "minimumMs": 43.012,
+        "medianMs": 60.619,
+        "maximumMs": 69.14,
+        "outputBytes": [
+          27005,
+          26993,
+          27014,
+          26982,
+          27015
+        ]
+      }
+    }
+  }
+}

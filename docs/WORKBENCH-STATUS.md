@@ -24,6 +24,10 @@ Each file-type row draws its share of indexed logical bytes beside the existing 
 
 Three static markup cases check a 40% named type, a 10% remainder, a zero-byte group and an empty index. The native appearance and scaling remain manual. [Source verification](../benchmarks/workbench-overview-file-type-shares-source.json)
 
+## Native report publication baseline
+
+Seven measured rounds per size rotate CSV, XLSX and PDF order after one warm-up per format. The Windows desktop publisher wrote 42 reports from generated indexes of 1,024 and 10,005 files. For 10,005 input rows, median publication was 75.59 ms for CSV, 428.25 ms for XLSX and 60.62 ms for PDF. The timings include flush and checked publication. CSV and XLSX output all matches. PDF ranks every match and prints the largest 50. Each full export was checked for row count and representative names, and independent PDF extraction verified both summary limits and order. This is a baseline for the local export pipeline. It excludes dialog interaction, real-volume scan time and multi-sheet inputs. [Samples and ranges](../benchmarks/workbench-native-export-baseline.json)
+
 ## Treemap row placement
 
 The shared layout keeps each row's scaled area sum and its two extrema as entries are appended. The area fit, stable ties and placement keep the same coordinates. Exact parity covered 258 edge, varied and app-layout cases, plus the legacy nested layout and the derived radial and Voronoi representations.
