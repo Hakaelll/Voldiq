@@ -1,0 +1,80 @@
+{
+  "checkedUtc": "2026-11-29T18:12:18.1161618Z",
+  "startedUtc": "2026-11-29T18:06:38.7114132Z",
+  "checkoutCommit": "68b1a952f604cc3e88e65fafc14c2992a4066073",
+  "rustProfile": "release",
+  "cargoOffline": true,
+  "nativeFeature": "voldiq/production",
+  "verificationScriptSha256": "A6BD1001EF7909A25DB87843F74BDF1AB7A24428999F2A0BFBE4B12CC5C37025",
+  "scope": "Source checks, automated behavior tests and frontend build. Native UI, performance targets and installer acceptance are separate.",
+  "checks": [
+    {
+      "name": "Rust formatting",
+      "exitCode": 0,
+      "elapsedSeconds": 1.767
+    },
+    {
+      "name": "Frontend types and accessibility diagnostics",
+      "exitCode": 0,
+      "elapsedSeconds": 15.033
+    },
+    {
+      "name": "Frontend behavior tests",
+      "exitCode": 0,
+      "elapsedSeconds": 0.825
+    },
+    {
+      "name": "Production frontend build",
+      "exitCode": 0,
+      "elapsedSeconds": 10.099
+    },
+    {
+      "name": "Workspace Rust tests",
+      "exitCode": 0,
+      "elapsedSeconds": 298.797
+    },
+    {
+      "name": "Strict workspace Clippy",
+      "exitCode": 0,
+      "elapsedSeconds": 12.829
+    }
+  ],
+  "sourceInputs": [
+    {
+      "path": "frontend/App.svelte",
+      "sha256": "358F37F29834212F4C2C946D06CF0B58C979E42B27B498C5DE0C617F9B25ADBB"
+    },
+    {
+      "path": "frontend/components/LiveControl.svelte",
+      "sha256": "B33B39A0CFDCACD3E33D84E47BF871050C6FD09FCED883C430AE285D562BFEDB"
+    },
+    {
+      "path": "docs/WORKBENCH-STATUS.md",
+      "sha256": "EAD99423D4C9636D1AC2A29537582F8C92C11838114C50B854F7221D8B098946"
+    },
+    {
+      "path": "DESIGN.md",
+      "sha256": "FF5B836E6D0344D96A8724D4D6EE502CF4994EFEEF2A1687A965CB734BA735BC"
+    }
+  ],
+  "isolatedView": {
+    "sources": [
+      {
+        "path": "frontend/App.svelte",
+        "baseline": "D95B18166EB6F1FD23BC8442CAE1A5B69970462661166CB11D67EE51A65A23D7",
+        "candidate": "358F37F29834212F4C2C946D06CF0B58C979E42B27B498C5DE0C617F9B25ADBB"
+      },
+      {
+        "path": "frontend/components/LiveControl.svelte",
+        "baseline": "B9A6854206908FA555D5DCF8F67CAE6238B45FB1C6B9C033A590F2BA3AA408B4",
+        "candidate": "B33B39A0CFDCACD3E33D84E47BF871050C6FD09FCED883C430AE285D562BFEDB"
+      }
+    ],
+    "removedIsolatedFixtureBytes": 8116021.0,
+    "staticMarkupCases": 7,
+    "svelteErrors": 0,
+    "svelteWarnings": 0,
+    "productionBuild": true,
+    "checkedUtc": "2026-11-29T17:17:52.9354402Z"
+  }
+}

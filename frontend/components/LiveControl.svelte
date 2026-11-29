@@ -114,7 +114,7 @@
             disabled={status.kind === 'stopping'}
             onclick={() => void session.stop()}>Stop Live</button
           >
-        {:else}
+        {:else if !hideIdle}
           <button
             class="quiet-action"
             disabled={disabled || hidden || !isTauri()}

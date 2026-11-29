@@ -24,6 +24,12 @@ Each file-type row draws its share of indexed logical bytes beside the existing 
 
 Three static markup cases check a 40% named type, a 10% remainder, a zero-byte group and an empty index. The native appearance and scaling remain manual. [Source verification](../benchmarks/workbench-overview-file-type-shares-source.json)
 
+## Contextual Live controls
+
+Start Live appears in Overview, Explorer and Large files when a live index is available. Expanded charts and active scans stay clear of the idle control. Active Live status and Stop Live remain visible across navigation. A failure stays visible, with restart available from an indexed analysis view. The current Live controller stays mounted across those view changes.
+
+Seven static markup cases verify idle, starting, watching, stopping and error presentations. The shared lifecycle and ownership tests remain in the source gate. Native interaction and keyboard focus still require acceptance. [Source verification](../benchmarks/workbench-contextual-live-controls-source.json)
+
 ## Native report publication baseline
 
 Seven measured rounds per size rotate CSV, XLSX and PDF order after one warm-up per format. The Windows desktop publisher wrote 42 reports from generated indexes of 1,024 and 10,005 files. For 10,005 input rows, median publication was 75.59 ms for CSV, 428.25 ms for XLSX and 60.62 ms for PDF. The timings include flush and checked publication. CSV and XLSX output all matches. PDF ranks every match and prints the largest 50. Each full export was checked for row count and representative names, and independent PDF extraction verified both summary limits and order. This is a baseline for the local export pipeline. It excludes dialog interaction, real-volume scan time and multi-sheet inputs. [Samples and ranges](../benchmarks/workbench-native-export-baseline.json)

@@ -1965,7 +1965,7 @@
               {indexId}
               path={scanPath}
               disabled={busy}
-              hideIdle={operation?.phase === 'scanning' || chartFocused}
+              hideIdle={!indexedView || operation?.phase === 'scanning' || chartFocused}
               concurrency={scanConcurrency}
               profile={scanProfile}
               onbusy={(value) => {
