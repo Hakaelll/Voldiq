@@ -6,6 +6,8 @@ The populated dashboard follows the reference's two-column composition. Drive us
 
 Six Svelte markup fixtures checked dashboard states, panel order and folder picker availability. Canvas and SVG fixtures covered all five visualizations. Text contrast on the five size fills ranged from 5.08:1 to 9.27:1. Native visual equivalence, keyboard interaction and display scaling require manual review.
 
+Source `eee67da` passed all six project checks and eight behavior tests. The portable Windows preview opened with two saved analyses, 256 generated files in the latest capture and zero default TCP listeners. The x64 installer uses the Microsoft WebView2 bootstrapper and measures 12221605 bytes. Cleanup removed 3105281338 logical bytes of inactive build artifacts. The preview remained open after cleanup.
+
 ## Brave profile attribution
 
 Applications recognizes stable Brave installations that have the supported Windows uninstall key, display name and publisher. The default Local AppData profile is bound to its indexed directory identity. Supported cache subtrees and remaining profile files appear under separate totals. A regular file named Cache stays in profile data. Saved analyses retain the attribution. [Windows installer identity](https://github.com/microsoft/winget-pkgs/blob/master/manifests/b/Brave/Brave/131.1.73.97/Brave.Brave.installer.yaml) · [Brave product directory](https://github.com/brave/brave-core/blob/master/build/config.gni)
