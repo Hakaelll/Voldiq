@@ -40,8 +40,6 @@
   import CloudFilterSelect from './components/CloudFilterSelect.svelte';
   import FolderComposition from './components/FolderComposition.svelte';
   import Duplicates from './components/Duplicates.svelte';
-  import History from './components/History.svelte';
-  import DeveloperStorage from './components/DeveloperStorage.svelte';
   import CleanupPreviewDialog from './components/CleanupPreview.svelte';
   import CleanupTray from './components/CleanupTray.svelte';
   import { addToTray, type TrayGroup, type TraySource, type TrayTarget } from './lib/cleanup-tray';
@@ -59,7 +57,6 @@
   import RestorationDialog from './components/RestorationDialog.svelte';
   import AgentConnections from './components/AgentConnections.svelte';
   import AgentPlanReview from './components/AgentPlanReview.svelte';
-  import TransferCatalogue from './components/TransferCatalogue.svelte';
   import TransferSelection from './components/TransferSelection.svelte';
   import FolderNotes from './components/FolderNotes.svelte';
   import FileInspection from './components/FileInspection.svelte';
@@ -75,7 +72,6 @@
   import WindowSettings from './components/WindowSettings.svelte';
   import WindowsUpdates from './components/WindowsUpdates.svelte';
   import LocalNetwork from './components/LocalNetwork.svelte';
-  import CloudAccounts from './components/CloudAccounts.svelte';
   import { readRecentPaths, rememberPath } from './lib/recent-paths';
   import { overviewQueries, detailQueries } from './lib/queries';
   import { createNavigationRefresh } from './lib/navigation-refresh';
@@ -2205,7 +2201,13 @@
             scanBusy={busy}
             onscan={(path, request) => start(path, { kind: 'lan', request })}
           />
-          <CloudAccounts />
+          {#await import('./components/CloudAccounts.svelte')}
+            <p role="status">Opening cloud accounts…</p>
+          {:then { default: CloudAccounts }}
+            <CloudAccounts />
+          {:catch}
+            <p role="alert">Could not open cloud accounts. Reopen Voldiq to try again.</p>
+          {/await}
           <section aria-labelledby="settings-help-heading">
             <h2 id="settings-help-heading">Help</h2>
             <div class="settings-action">
@@ -2302,7 +2304,13 @@
             {#if cleanupSection === 'requests'}
               <AgentPlanReview requestedId={requestedPlanId} />
             {:else if cleanupSection === 'transfers'}
-              <TransferCatalogue onreview={(id) => void reviewAgentPlans(id)} />
+              {#await import('./components/TransferCatalogue.svelte')}
+                <p role="status">Opening transfers…</p>
+              {:then { default: TransferCatalogue }}
+                <TransferCatalogue onreview={(id) => void reviewAgentPlans(id)} />
+              {:catch}
+                <p role="alert">Could not open transfers. Reopen Voldiq to try again.</p>
+              {/await}
             {:else if cleanupSection === 'activity'}
               <CleanupActivity
                 {revision}
@@ -2379,27 +2387,39 @@
           </div>
         </section>
       {:else if view === 'developer'}
-        {#key indexId}<DeveloperStorage
-            enabled={ready && !busy}
-            {revision}
-            onopen={(id) => {
-              view = 'explorer';
-              void open(id);
+        {#await import('./components/DeveloperStorage.svelte')}
+          <p role="status">Opening developer storage…</p>
+        {:then { default: DeveloperStorage }}
+          {#key indexId}<DeveloperStorage
+              enabled={ready && !busy}
+              {revision}
+              onopen={(id) => {
+                view = 'explorer';
+                void open(id);
+              }}
+              onerror={report}
+            />
+          {/key}
+        {:catch}
+          <p role="alert">Could not open developer storage. Reopen Voldiq to try again.</p>
+        {/await}
+      {:else if view === 'history'}
+        {#await import('./components/History.svelte')}
+          <p role="status">Opening history…</p>
+        {:then { default: History }}
+          <History
+            {startingTrend}
+            blocked={busy}
+            enabled={ready && !busy && historical === null}
+            onbusy={(value) => {
+              analysisBusy = value;
             }}
+            onload={loadSnapshot}
             onerror={report}
           />
-        {/key}
-      {:else if view === 'history'}
-        <History
-          {startingTrend}
-          blocked={busy}
-          enabled={ready && !busy && historical === null}
-          onbusy={(value) => {
-            analysisBusy = value;
-          }}
-          onload={loadSnapshot}
-          onerror={report}
-        />
+        {:catch}
+          <p role="alert">Could not open history. Reopen Voldiq to try again.</p>
+        {/await}
       {:else}
         {#key indexId}
           {#if !ready && view !== 'duplicates'}<ScanWelcome

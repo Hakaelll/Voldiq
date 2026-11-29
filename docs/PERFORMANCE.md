@@ -1,5 +1,11 @@
 # Performance measurements
 
+## On-demand desktop views
+
+History, Developer Storage, Transfers and Cloud Accounts load when opened. The active destination shows a loading state and explains how to recover if its files cannot load. The plan approval view remains part of the startup graph so its existing keyboard focus handoff is synchronous.
+
+Two production Vite builds based on the Firefox attribution revision differed only in the application's view imports and mount states. The initial static JavaScript graph decreased from 728,493 to 572,769 bytes (21.4%). Gzip size decreased from 235,017 to 186,643 bytes (20.6%). The production manifests show all four views reachable only through dynamic imports. These are asset sizes. Native startup time, first-open latency and keyboard interaction remain unmeasured. [Build comparison](../benchmarks/workbench-desktop-startup-assets.json)
+
 ## Scan resource profiles
 
 The shared scanner accepts Auto, Eco, Balanced and Fast independently of the Automatic/Directory engine selector. The existing 1–8 concurrency setting is a ceiling. Auto uses one worker for unknown or seek-penalty storage, or up to two for observed storage without a seek penalty. Eco uses one worker and cancellable 2 ms yields before each directory metadata batch. Balanced permits up to two workers; Fast permits up to eight. Without an explicit worker ceiling, Balanced/Fast also respect the reported processor count, capped at eight. Single-worker enumeration measures one entry per batch; parallel queues hold at most 16 entries per worker.

@@ -1,0 +1,105 @@
+{
+  "checkedUtc": "2026-11-29T16:13:41.306Z",
+  "scope": "Same local source and production Vite config. Follow static JavaScript imports from the entry. Record raw and gzip bytes. First-view interaction and runtime startup latency are not measured.",
+  "baseline": {
+    "views": [
+      {
+        "name": "History",
+        "deferred": false
+      },
+      {
+        "name": "DeveloperStorage",
+        "deferred": false
+      },
+      {
+        "name": "CloudAccounts",
+        "deferred": false
+      },
+      {
+        "name": "TransferCatalogue",
+        "deferred": false
+      }
+    ],
+    "assets": [
+      {
+        "filename": "assets/index-C7pnGo_7.js",
+        "bytes": 728493,
+        "gzipBytes": 235017,
+        "sha256": "747191a2fdfe66c29d14eba7c41052f40a6ed5b90a4634139ee5c81b39a8406c"
+      }
+    ],
+    "startupJsBytes": 728493,
+    "startupGzipBytes": 235017
+  },
+  "candidate": {
+    "views": [
+      {
+        "name": "History",
+        "deferred": true
+      },
+      {
+        "name": "DeveloperStorage",
+        "deferred": true
+      },
+      {
+        "name": "CloudAccounts",
+        "deferred": true
+      },
+      {
+        "name": "TransferCatalogue",
+        "deferred": true
+      }
+    ],
+    "assets": [
+      {
+        "filename": "assets/index-C4W-RuSL.js",
+        "bytes": 572769,
+        "gzipBytes": 186643,
+        "sha256": "556614c57dd86a68928aa727c75ebf9e5ad015c6355ae1cd9421e5e00486c031"
+      }
+    ],
+    "startupJsBytes": 572769,
+    "startupGzipBytes": 186643
+  },
+  "baselineCommit": "704a144e378fa3b4488e56bb85ec793d851382d9",
+  "baselineAppSha256": "066E0A4156611A4C0B56CDC2D97B5975BBF092CD3646763959FBAE3E5613F439",
+  "candidateAppSha256": "D95B18166EB6F1FD23BC8442CAE1A5B69970462661166CB11D67EE51A65A23D7",
+  "isolatedSvelteCheck": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "removedIsolatedFixtureBytes": 8626113.0,
+  "integrationChecks": [
+    {
+      "name": "Rust formatting",
+      "exitCode": 0,
+      "elapsedSeconds": 2.475
+    },
+    {
+      "name": "Frontend types and accessibility diagnostics",
+      "exitCode": 0,
+      "elapsedSeconds": 14.023
+    },
+    {
+      "name": "Frontend behavior tests",
+      "exitCode": 0,
+      "elapsedSeconds": 0.986
+    },
+    {
+      "name": "Production frontend build",
+      "exitCode": 0,
+      "elapsedSeconds": 8.255
+    },
+    {
+      "name": "Workspace Rust tests",
+      "exitCode": 0,
+      "elapsedSeconds": 190.058
+    },
+    {
+      "name": "Strict workspace Clippy",
+      "exitCode": 0,
+      "elapsedSeconds": 7.526
+    }
+  ],
+  "integrationParent": "c90ba353da935d796c41e2cb8cec1e96adc3925d"
+}

@@ -1,5 +1,11 @@
 # Storage workbench status
 
+## On-demand desktop views
+
+History, Developer Storage, Transfers and Cloud Accounts load when opened. The active destination shows a loading state and explains how to recover if its files cannot load. The plan approval view remains part of the startup graph so its existing keyboard focus handoff is synchronous.
+
+Two production Vite builds based on the Firefox attribution revision differed only in the application's view imports and mount states. The initial static JavaScript graph decreased from 728,493 to 572,769 bytes (21.4%). Gzip size decreased from 235,017 to 186,643 bytes (20.6%). The production manifests show all four views reachable only through dynamic imports. These are asset sizes. Native startup time, first-open latency and keyboard interaction remain unmeasured. [Build comparison](../benchmarks/workbench-desktop-startup-assets.json)
+
 ## Paired Windows CLI workloads
 
 Two verified release executables ran five alternating pairs at 1,024 and 8,192 synthetic files on Windows NTFS. Each run used a fresh agent database and reused the same dataset after a warm-up. All 120 CLI commands returned validated responses, including the warm-up rounds. The elapsed times include process startup and output capture. The end-to-end scan timing includes snapshot publication. Each query and CSV request returned its first 100 rows and validated the full match count.
