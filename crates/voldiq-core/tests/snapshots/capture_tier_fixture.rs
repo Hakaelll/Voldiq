@@ -1,6 +1,10 @@
 use std::sync::atomic::AtomicBool;
-use voldiq_core::snapshots::{
-    DashboardTrend, DiaryDetail, SnapshotTier, Store, TrendRequest, schedule::time_now,
+use voldiq_core::{
+    NodeId,
+    index::DetailAnalysis,
+    snapshots::{
+        DashboardTrend, DiaryDetail, SnapshotTier, Store, TrendRequest, schedule::time_now,
+    },
 };
 
 pub(super) fn verify() {
@@ -32,7 +36,23 @@ pub(super) fn verify() {
     std::fs::write(folder.join("kept.txt"), [1u8; 2]).unwrap();
     std::fs::write(folder.join("old.txt"), [2u8; 10]).unwrap();
     let mut store = Store::open(&database).unwrap();
-    let first = store.save(&capture(observed), &cancel, &[]).unwrap();
+    let first_scan = capture(observed);
+    let current = first_scan.details(NodeId(0)).unwrap();
+    assert!(matches!(
+        current.analysis,
+        DetailAnalysis::Indexed { observation: Some(observation) }
+            if observation.completed_at == observed && observation.complete
+    ));
+    let first = store.save(&first_scan, &cancel, &[]).unwrap();
+    let mut no_observation = capture(observed);
+    no_observation.observation = None;
+    let mut legacy_store = Store::open(&fixture.path().join("legacy-measurement.db")).unwrap();
+    let undated = legacy_store.save(&no_observation, &cancel, &[]).unwrap();
+    let undated_index = legacy_store.load(undated, &cancel).unwrap();
+    assert!(matches!(
+        undated_index.details(NodeId(0)).unwrap().analysis,
+        DetailAnalysis::Snapshot { snapshot_id, observation: None } if snapshot_id == undated
+    ));
     let stored_rows = path_rows(&store);
     assert_eq!(stored_rows, (3, 3));
     drop(store);
@@ -54,7 +74,14 @@ pub(super) fn verify() {
     let legacy = store.summary(first).unwrap().unwrap();
     assert_eq!(legacy.indexed_depth, None);
     assert_eq!(legacy.allocation_complete, None);
-    assert_eq!(store.load(first, &cancel).unwrap().entries[0].logical, 12);
+    let reopened = store.load(first, &cancel).unwrap();
+    let detail = reopened.details(NodeId(0)).unwrap();
+    assert_eq!(detail.entry.logical, 12);
+    assert!(matches!(
+        detail.analysis,
+        DetailAnalysis::Snapshot { snapshot_id, observation: Some(observation) }
+            if snapshot_id == first && observation.completed_at == observed
+    ));
 
     std::fs::remove_file(folder.join("old.txt")).unwrap();
     std::fs::write(folder.join("summary-source.txt"), [3u8; 13]).unwrap();

@@ -199,7 +199,8 @@ async fn official_sdk_client_negotiates_stdio_and_checks_authorization_on_every_
     assert!(visible.get("owner").is_none() && visible.get("snapshot_id").is_none());
     let history = voldiq_core::snapshots::Store::open(&state.path().join("snapshots.db")).unwrap();
     assert!(history.contains(snapshot).unwrap());
-    assert_eq!(history.summary(snapshot).unwrap().unwrap().logical, 11);
+    let headless_snapshot = history.summary(snapshot).unwrap().unwrap();
+    assert_eq!(headless_snapshot.logical, 11);
     assert!(!history.contains(i64::MAX).unwrap());
     assert!(history.summary(i64::MAX).unwrap().is_none());
     drop(history);
@@ -367,6 +368,21 @@ async fn official_sdk_client_negotiates_stdio_and_checks_authorization_on_every_
     drop(lease);
 
     let stats = call(&client, "voldiq_stats", json!({"snapshot_id":snapshot})).await;
+    let detail = call(
+        &client,
+        "voldiq_details",
+        json!({"snapshot_id":snapshot,"node_id":0}),
+    )
+    .await;
+    assert_ne!(detail.is_error, Some(true));
+    let detail = detail.structured_content.unwrap();
+    assert_eq!(
+        detail["result"]["analysis"],
+        json!({
+            "kind":"snapshot","snapshot_id":snapshot,
+            "observation":headless_snapshot.observation.as_ref().unwrap()
+        })
+    );
     assert!(tools.iter().any(|tool| tool.name == "voldiq_applications"));
     #[cfg(windows)]
     {

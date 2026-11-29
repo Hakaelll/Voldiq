@@ -114,6 +114,19 @@ pub struct Details {
     pub path_exact: bool,
     pub ancestors: Vec<Entry>,
     pub sensitive: Option<crate::security::SensitiveWarning>,
+    pub analysis: DetailAnalysis,
+}
+
+#[derive(Serialize)]
+#[serde(tag = "kind", rename_all = "snake_case")]
+pub enum DetailAnalysis {
+    Indexed {
+        observation: Option<Observation>,
+    },
+    Snapshot {
+        snapshot_id: i64,
+        observation: Option<Observation>,
+    },
 }
 
 #[derive(Serialize)]
@@ -287,12 +300,20 @@ impl Index {
         let Some(path) = self.path_inner(id, &mut cancelled)? else {
             return Ok(None);
         };
+        let observation = self.observation.clone();
         let details = Details {
             sensitive: crate::security::warning(&path),
             entry,
             path: path.to_string_lossy().into_owned(),
             path_exact: path.to_str().is_some(),
             ancestors,
+            analysis: match self.snapshot_id {
+                Some(snapshot_id) => DetailAnalysis::Snapshot {
+                    snapshot_id,
+                    observation,
+                },
+                None => DetailAnalysis::Indexed { observation },
+            },
         };
         if cancelled() {
             return Ok(None);

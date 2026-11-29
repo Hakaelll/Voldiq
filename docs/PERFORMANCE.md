@@ -14,7 +14,7 @@ Seven measured rounds per size rotate CSV, XLSX and PDF order after one warm-up 
 
 The shared layout keeps each row's scaled area sum and its two extrema as entries are appended. The area fit, stable ties and placement keep the same coordinates. Exact parity covered 258 edge, varied and app-layout cases, plus the legacy nested layout and the derived radial and Voronoi representations.
 
-Seven alternating pairs ran sixty complete shared-layout calls per block on four generated shapes. For 350 equal entries in a wide viewport, the batch medians were 443.71 ms (225.58–502.90) and 139.20 ms (119.42–306.54). Remaining work includes the frontier, item metadata and revision serialization. The Node/V8 run compares geometry at the same inputs. Native drawing, search, navigation, exports and UI latency remain separate. [Samples and ranges](../benchmarks/workbench-treemap-row-layout.json)
+Seven alternating pairs ran 600 complete shared-layout calls per block on four generated shapes. For 350 equal entries in a wide viewport, the batch medians were 443.71 ms (225.58–502.90) and 139.20 ms (119.42–306.54). Remaining work includes the frontier, item metadata and revision serialization. The Node/V8 run compares geometry at the same inputs. Native drawing, search, navigation, exports and UI latency remain separate. [Samples and ranges](../benchmarks/workbench-treemap-row-layout.json)
 
 ## Headless Windows process resources
 

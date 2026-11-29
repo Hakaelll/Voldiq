@@ -108,6 +108,14 @@ fn cli_queues_exact_plans_but_never_accepts_agent_approval() {
     )
     .unwrap();
     let node = files["result"]["items"][0]["id"].as_u64().unwrap();
+    let detail = run(&["details", &snapshot.to_string(), &node.to_string()]);
+    assert!(detail.status.success());
+    let detail: Value = serde_json::from_slice(&detail.stdout).unwrap();
+    assert_eq!(detail["result"]["entry"]["logical"], 7);
+    assert_eq!(
+        detail["result"]["analysis"],
+        json!({"kind":"snapshot","snapshot_id":snapshot,"observation":index.observation})
+    );
     #[cfg(windows)]
     {
         let output = run(&["applications", &snapshot.to_string()]);

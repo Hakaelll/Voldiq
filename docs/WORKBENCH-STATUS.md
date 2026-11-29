@@ -4,6 +4,12 @@
 
 The portable preview reached ready with its own sample captures, a Windows handle and no default TCP listener. It embeds the optional History, Developer Storage, Transfers and Cloud Accounts chunks. The NSIS installer contains the Microsoft WebView2 bootstrapper. It measures 12206600 bytes. Post-package cleanup removed 3106658143 logical bytes from the release cache. The executable, CLI, installer and running preview were checked after cleanup. Installed behavior and populated native interaction remain open. [Build, startup and distribution evidence](../benchmarks/workbench-combined-windows-preview.json)
 
+## Inspector measurement evidence
+
+Item details identify the current index or the saved snapshot and report the original analysis time when present. The inspector keeps the scan time beside the path and labels partial coverage. Folder share uses the displayed ancestor's indexed logical bytes. Without a positive in-scope total it is unavailable. The descendant modification row shows the observed date count only when the current unfiltered map projection contains that folder.
+
+The Windows core fixture verifies a measured live index, the original time after saving and reopening, and an undated saved analysis. The routine CLI subprocess and real MCP SDK exercise the same details response. Six static markup cases cover the distinctions including measured zero, missing dates, a different folder and a cloud filter. Native interaction and scaling remain open. [Source and fixture evidence](../benchmarks/workbench-inspector-measurement-source.json)
+
 ## Go module and compiler storage
 
 Developer Storage identifies indexed Go module stores as shared dependencies and shows the Go compiler cache separately. The tool name appears in every directory row. Windows paths come from process settings, the local `go/env` file or standard Go locations. The report uses the indexed directory bytes and retains that classification in new detailed captures. Unreadable settings and overlapping Go roots can leave a directory unclassified. Go is never launched. Configured stores and caches stay outside project build cleanup.
@@ -60,7 +66,7 @@ Seven measured rounds per size rotate CSV, XLSX and PDF order after one warm-up 
 
 The shared layout keeps each row's scaled area sum and its two extrema as entries are appended. The area fit, stable ties and placement keep the same coordinates. Exact parity covered 258 edge, varied and app-layout cases, plus the legacy nested layout and the derived radial and Voronoi representations.
 
-Seven alternating pairs ran sixty complete shared-layout calls per block on four generated shapes. For 350 equal entries in a wide viewport, the batch medians were 443.71 ms (225.58–502.90) and 139.20 ms (119.42–306.54). Remaining work includes the frontier, item metadata and revision serialization. The Node/V8 run compares geometry at the same inputs. Native drawing, search, navigation, exports and UI latency remain separate. [Samples and ranges](../benchmarks/workbench-treemap-row-layout.json)
+Seven alternating pairs ran 600 complete shared-layout calls per block on four generated shapes. For 350 equal entries in a wide viewport, the batch medians were 443.71 ms (225.58–502.90) and 139.20 ms (119.42–306.54). Remaining work includes the frontier, item metadata and revision serialization. The Node/V8 run compares geometry at the same inputs. Native drawing, search, navigation, exports and UI latency remain separate. [Samples and ranges](../benchmarks/workbench-treemap-row-layout.json)
 
 ## Headless Windows process resources
 

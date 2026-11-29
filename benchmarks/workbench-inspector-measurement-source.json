@@ -1,0 +1,125 @@
+{
+  "checkedUtc": "2026-11-29T19:22:09.1921142Z",
+  "startedUtc": "2026-11-29T19:16:24.7052744Z",
+  "checkoutCommit": "6fbd852fd225c9d46b4af3c2212dfad5586fa31c",
+  "rustProfile": "release",
+  "cargoOffline": true,
+  "nativeFeature": "voldiq/production",
+  "verificationScriptSha256": "A6BD1001EF7909A25DB87843F74BDF1AB7A24428999F2A0BFBE4B12CC5C37025",
+  "scope": "Source checks, automated behavior tests and frontend build. Native UI, performance targets and installer acceptance are separate.",
+  "checks": [
+    {
+      "name": "Rust formatting",
+      "exitCode": 0,
+      "elapsedSeconds": 1.348
+    },
+    {
+      "name": "Frontend types and accessibility diagnostics",
+      "exitCode": 0,
+      "elapsedSeconds": 15.484
+    },
+    {
+      "name": "Frontend behavior tests",
+      "exitCode": 0,
+      "elapsedSeconds": 0.882
+    },
+    {
+      "name": "Production frontend build",
+      "exitCode": 0,
+      "elapsedSeconds": 8.386
+    },
+    {
+      "name": "Workspace Rust tests",
+      "exitCode": 0,
+      "elapsedSeconds": 288.615
+    },
+    {
+      "name": "Strict workspace Clippy",
+      "exitCode": 0,
+      "elapsedSeconds": 29.73
+    }
+  ],
+  "sourceInputs": [
+    {
+      "path": "crates/voldiq-core/src/index.rs",
+      "sha256": "4D7FCB31CC286AE88D984775ABE58E985EC76DD18E6461100527356043EF317C"
+    },
+    {
+      "path": "crates/voldiq-core/tests/snapshots/capture_tier_fixture.rs",
+      "sha256": "13AFF5C3DDD1F02DFAAEF93789FA8D165EAF97A1E496F275784FEC7A5ED868FF"
+    },
+    {
+      "path": "crates/voldiq-headless/tests/headless.rs",
+      "sha256": "378D2FCE2FE2E44466BD0730D21F6AFB26B132FBED4D96C4B75EF140F229C2A9"
+    },
+    {
+      "path": "crates/voldiq-headless/tests/mcp.rs",
+      "sha256": "142040884A438538C13FB7E0DF3AD6644BC2BF92674A85DD1A6E8E86FEA4F531"
+    },
+    {
+      "path": "frontend/App.svelte",
+      "sha256": "022344F2C5FF3205FFA5CF61ABC2AFD6AF353ABE62CAFFDB6823CFF26C304BD2"
+    },
+    {
+      "path": "frontend/lib/types.ts",
+      "sha256": "072E67A12EC18383201B812A1B75049CF8CB75EC12059A14D8A7729F7403EDD9"
+    },
+    {
+      "path": "frontend/styles.css",
+      "sha256": "876DFF07C929BCF710CC0D65CA2740E87D66BF1B056B06298062F6FB5CE46BD3"
+    },
+    {
+      "path": "docs/WORKBENCH-STATUS.md",
+      "sha256": "B3464B592308B041D1A868BD3856A5B21E8CBB72293ABD3EC8095BF0D4A5EAF5"
+    },
+    {
+      "path": "docs/WORKBENCH-COVERAGE.md",
+      "sha256": "16694DEFCC49DC0DCB3F10EBD633DB88E4699211610198CFE4CBD76238B9042D"
+    },
+    {
+      "path": "docs/PERFORMANCE.md",
+      "sha256": "4613C7B862EDF212382C8267DE284462AAE1AD190BEF690482D23FA38E6676D4"
+    }
+  ],
+  "isolatedEvidence": {
+    "native": {
+      "cases": 3,
+      "index": "4D7FCB31CC286AE88D984775ABE58E985EC76DD18E6461100527356043EF317C",
+      "fixture": "13AFF5C3DDD1F02DFAAEF93789FA8D165EAF97A1E496F275784FEC7A5ED868FF"
+    },
+    "markup": {
+      "cases": [
+        "measured",
+        "undated snapshot",
+        "outside displayed folder",
+        "cloud filter",
+        "dates missing",
+        "no indexed files"
+      ]
+    },
+    "web": {
+      "check": "passed",
+      "build": "passed",
+      "inputs": [
+        {
+          "path": "App.svelte",
+          "sha256": "C0C0108E9C19264E7418BCCBC089862A22F3FFC070B15D23D85F00B48E4466FC"
+        },
+        {
+          "path": "styles.css",
+          "sha256": "876DFF07C929BCF710CC0D65CA2740E87D66BF1B056B06298062F6FB5CE46BD3"
+        },
+        {
+          "path": "types.ts",
+          "sha256": "072E67A12EC18383201B812A1B75049CF8CB75EC12059A14D8A7729F7403EDD9"
+        }
+      ]
+    },
+    "patchSha256": "12F9FD1193F92F71DEF8CA4582E9A555D89AC2E50BDAFDB78DA9CEA0D44E2221",
+    "sdkFixtureRecovery": {
+      "initialFailure": "The expected observation came from the independent desktop fixture database. Both fixtures issued ID 1.",
+      "expectation": "Read the completed headless snapshot summary from the same fixture profile as the SDK scan.",
+      "firstGateSha256": "93961F33A2E7C42DB60EB4961161A0424B78767AB38F0A23DF3D779516DA50B0"
+    }
+  }
+}

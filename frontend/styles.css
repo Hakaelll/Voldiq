@@ -2069,6 +2069,21 @@ main {
   overflow-wrap: anywhere;
   margin: 8px 0 16px;
 }
+.details-panel .path {
+  margin-bottom: 5px;
+}
+.details-panel .detail-observation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 9px;
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.detail-observation strong {
+  color: var(--text);
+  font-weight: 600;
+}
 .details-panel dl {
   display: flex;
   gap: 30px;

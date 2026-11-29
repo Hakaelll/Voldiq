@@ -160,6 +160,10 @@ export interface Details {
   path: string;
   ancestors: Entry[];
   path_exact: boolean;
+  analysis: (
+    | { kind: 'indexed' }
+    | { kind: 'snapshot'; snapshot_id: number }
+  ) & { observation: AnalysisObservation | null };
   sensitive: {
     kind:
       | 'credential_location'

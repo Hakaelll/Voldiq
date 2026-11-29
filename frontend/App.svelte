@@ -869,6 +869,7 @@
     pendingSearchKey = null;
     searchProblem = null;
     mapCloud = null;
+    mapMetrics = [];
     cloudProblem = '';
     cleanupPreview = null;
     cleanupNeedsRefresh = false;
@@ -2781,7 +2782,20 @@
                     />
                   </div>
                 </section>{/if}
-              {#if details}<section class="details-panel" tabindex="-1" bind:this={detailsPanel}>
+              {#if details}
+                {@const observation = details.analysis.observation}
+                {@const folder = directory?.entry}
+                {@const share =
+                  folder && folder.logical > 0 &&
+                  (folder.id === details.entry.id ||
+                    details.ancestors.some((ancestor) => ancestor.id === folder.id))
+                    ? (details.entry.logical / folder.logical) * 100
+                    : null}
+                {@const dateMetric =
+                  cloudFilter === null && mapCloud === null
+                    ? mapMetrics.find((metric) => metric.id === details?.entry.id)
+                    : undefined}
+                <section class="details-panel" tabindex="-1" bind:this={detailsPanel}>
                   <div>
                     <Icon name={details.entry.kind === 'directory' ? 'folder' : 'file'} />
                     <h2>{details.entry.name}</h2>
@@ -2796,6 +2810,13 @@
                     >
                   </div>
                   <p class="path">{details.path}</p>
+                  <p class="detail-observation">
+                    <strong>{details.analysis.kind === 'snapshot' ? 'Saved analysis' : 'Current analysis'}</strong>
+                    <span>{observation ? date(observation.completed_at) : 'Analysis time unavailable'}</span>
+                    {#if details.entry.incomplete || observation?.complete === false}
+                      <span>Partial scan coverage</span>
+                    {/if}
+                  </p>
                   {#if details.sensitive}
                     <div class="sensitive-notice" role="note">
                       <strong><Icon name="warning" />Potentially sensitive</strong>
@@ -2855,23 +2876,26 @@
                       </dd>
                     </div>
                     <div>
-                      <dt>Share of folder</dt>
+                      <dt>Share of indexed folder</dt>
                       <dd>
-                        {directory?.entry.logical
-                          ? ((details.entry.logical / directory.entry.logical) * 100).toFixed(1)
-                          : '0'}% logical
+                        {share === null ? 'Unavailable' : `${share.toFixed(1)}% logical`}
                       </dd>
                     </div>
                     {#if details.entry.kind === 'directory'}<div>
                         <dt>Descendant modification</dt>
                         <dd>
-                          {date(
-                            mapMetrics.find((m) => m.id === details?.entry.id)?.latest_modified ??
-                              null,
-                          )} · {mapMetrics.find((m) => m.id === details?.entry.id)
-                            ?.modified_known ?? 0} / {mapMetrics.find(
-                            (m) => m.id === details?.entry.id,
-                          )?.modified_total ?? details.entry.files} dates known
+                          {#if dateMetric}
+                            {#if dateMetric.modified_total === 0}
+                              No indexed files
+                            {:else if dateMetric.latest_modified === null}
+                              No dates recorded
+                            {:else}
+                              {date(dateMetric.latest_modified)}
+                              · {dateMetric.modified_known} / {dateMetric.modified_total} dates known
+                            {/if}
+                          {:else}
+                            {cloudFilter === null ? 'Unavailable' : 'Unavailable with cloud filter'}
+                          {/if}
                         </dd>
                       </div>{/if}
                     {#if details.entry.kind === 'directory'}<div>
