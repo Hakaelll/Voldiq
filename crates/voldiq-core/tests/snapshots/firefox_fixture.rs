@@ -50,6 +50,21 @@ pub fn account_for_default_firefox_disk_cache() {
     };
     let query = Query::default();
     let live = applications::query(&index, catalog.clone(), &query, &cancel).unwrap();
+    assert!(live.applications[0].firefox_cache_settings);
+    let installation_only = applications::query(
+        &index,
+        catalog.clone(),
+        &Query {
+            filters: voldiq_core::index::Query {
+                text: "firefox.exe".into(),
+                ..Default::default()
+            },
+            ..Default::default()
+        },
+        &cancel,
+    )
+    .unwrap();
+    assert!(!installation_only.applications[0].firefox_cache_settings);
     let category_totals = |page: &applications::Page| {
         let firefox = &page.applications[0];
         assert_eq!(firefox.profile_scope, None);
@@ -85,4 +100,5 @@ pub fn account_for_default_firefox_disk_cache() {
     let saved = db.load(capture, &cancel).unwrap();
     let recorded = applications::read_desktop(&saved, &query, &cancel).unwrap();
     assert_eq!(category_totals(&recorded), category_totals(&live));
+    assert!(!recorded.applications[0].firefox_cache_settings);
 }

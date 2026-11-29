@@ -474,6 +474,12 @@
           </div>
           {#if canManageCache && reviewSupported}
             <p>Cache review keeps this folder scope and uses its own file criteria.</p>
+          {:else if selected.firefox_cache_settings && page.attribution !== 'captured'}
+            <p>
+              To clear the Firefox cache, open <strong>Settings → Privacy &amp; Security</strong>
+              in Firefox, choose <strong>Clear browsing data</strong>, and select only
+              <strong>Temporary cached files and pages</strong>.
+            </p>
           {:else if measuredCache}
             <p>{page.attribution === 'captured'
                 ? 'Cache sizes were recorded with this snapshot.'

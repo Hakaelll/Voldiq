@@ -22,6 +22,7 @@ export interface ApplicationItem {
   version: string | null;
   root: number;
   profile_scope: number | null;
+  firefox_cache_settings: boolean;
   sources: ApplicationSource[];
   evidence: 'supplied_claim' | 'registered_location_claim' | 'registered_default_profile_claim';
   confidence: 'contextual' | 'supplied' | 'ambiguous';
@@ -257,6 +258,8 @@ function application(value: unknown): ApplicationItem {
     version: nullableText(item.version),
     root: integer(item.root, 0xffffffff),
     profile_scope: item.profile_scope === null ? null : integer(item.profile_scope, 0xffffffff),
+    firefox_cache_settings:
+      item.firefox_cache_settings === undefined ? false : boolean(item.firefox_cache_settings),
     sources,
     exclusive,
     overlapping,

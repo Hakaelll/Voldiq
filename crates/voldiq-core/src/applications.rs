@@ -110,6 +110,7 @@ pub struct Application {
     pub version: Option<String>,
     pub root: NodeId,
     pub profile_scope: Option<NodeId>,
+    pub firefox_cache_settings: bool,
     pub sources: Vec<Source>,
     pub evidence: &'static str,
     pub confidence: Confidence,
@@ -550,6 +551,16 @@ fn aggregate(
             } else {
                 None
             };
+            let firefox_cache_settings = index.snapshot_id.is_none()
+                && app.metadata.source != Source::SuppliedMetadata
+                && app
+                    .locations
+                    .iter()
+                    .any(|location| location.profile == Some(BrowserLayout::FirefoxLocal))
+                && app
+                    .breakdown
+                    .get(&Category::Cache)
+                    .is_some_and(|(exclusive, _)| exclusive.files > 0);
             Application {
                 id: app.id,
                 name: app.metadata.name,
@@ -557,6 +568,7 @@ fn aggregate(
                 version: app.metadata.version,
                 root: app.root,
                 profile_scope,
+                firefox_cache_settings,
                 sources: app.sources,
                 evidence: if app.metadata.source == Source::SuppliedMetadata {
                     "supplied_claim"

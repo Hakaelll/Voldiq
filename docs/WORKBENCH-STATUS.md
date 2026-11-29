@@ -108,6 +108,12 @@ The desktop report identifies a folder index, a partial volume index or a full v
 
 The retained accounting fixture checks the three scopes, four date-availability states, unchanged arithmetic and mismatched-volume refusal. Four static Svelte markup checks cover the visible explanations. Interaction, rendering and scaling in the native window remain manual. [Source verification](../benchmarks/workbench-space-comparison-basis-source.json)
 
+## Firefox cache guidance
+
+When a current registered Firefox profile has measured exclusive cache entries, its detail panel explains how to clear temporary cached files in Firefox. An installation-only result, missing cache evidence or a recorded snapshot does not offer that guidance. Firefox's Clear browsing data action maintains its own entry files and cache index. Voldiq's existing review action remains available for supported Chrome and Edge files.
+
+The owned Firefox fixture covers the current cache, installation-only filtering and reopened history. Static markup and payload checks cover current, recorded and unsupported claims alongside the existing application chart states. Native interaction remains manual. [Source and fixture checks](../benchmarks/workbench-firefox-cache-guidance-source.json) · [Mozilla's cache instructions](https://support.mozilla.org/en-US/kb/how-clear-firefox-cache)
+
 ## Firefox disk-cache attribution
 
 Applications binds the registered installation and the documented default local profile root independently by Windows directory identity. The immediate disk-cache folder cache2 contributes to HTTP cache. Other local profile bytes with no supported category are shown as Unknown. Cache review still requires a supported cleanup recipe. Custom profiles and roaming Firefox profile data remain outside this recipe.

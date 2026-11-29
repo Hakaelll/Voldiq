@@ -1,0 +1,123 @@
+{
+  "checkedUtc": "2026-11-29T19:43:02.4649711Z",
+  "startedUtc": "2026-11-29T19:30:03.6752609Z",
+  "checkoutCommit": "e3d2043ae45822f7d01e486b29c4bf692eab5e86",
+  "rustProfile": "release",
+  "cargoOffline": true,
+  "nativeFeature": "voldiq/production",
+  "verificationScriptSha256": "A6BD1001EF7909A25DB87843F74BDF1AB7A24428999F2A0BFBE4B12CC5C37025",
+  "scope": "Source checks, automated behavior tests and frontend build. Native UI, performance targets and installer acceptance are separate.",
+  "checks": [
+    {
+      "name": "Rust formatting",
+      "exitCode": 0,
+      "elapsedSeconds": 1.355
+    },
+    {
+      "name": "Frontend types and accessibility diagnostics",
+      "exitCode": 0,
+      "elapsedSeconds": 13.807
+    },
+    {
+      "name": "Frontend behavior tests",
+      "exitCode": 0,
+      "elapsedSeconds": 0.807
+    },
+    {
+      "name": "Production frontend build",
+      "exitCode": 0,
+      "elapsedSeconds": 9.722
+    },
+    {
+      "name": "Workspace Rust tests",
+      "exitCode": 0,
+      "elapsedSeconds": 720.142
+    },
+    {
+      "name": "Strict workspace Clippy",
+      "exitCode": 0,
+      "elapsedSeconds": 32.923
+    }
+  ],
+  "sourceInputs": [
+    {
+      "path": "crates/voldiq-core/src/applications.rs",
+      "sha256": "0743D539D1D63917460F1FAA78EDC2DD1904FDD3EED4F5BB008B6605D954DE87"
+    },
+    {
+      "path": "crates/voldiq-core/tests/snapshots/firefox_fixture.rs",
+      "sha256": "6BBD4846044E9F9540D5B424041E7BAB85D1C95F4C1BF6E6405CB240032B1FB7"
+    },
+    {
+      "path": "frontend/lib/applications.ts",
+      "sha256": "9AFF344721DA252C4805BB5085825742B815A6292C38AF52102BFA6FA46CD60F"
+    },
+    {
+      "path": "frontend/components/Applications.svelte",
+      "sha256": "8936B5E9DF710E0F4312B493E773CF21F3DBBAC8D7CFF4AE52FD85347FEE073A"
+    },
+    {
+      "path": "docs/WORKBENCH-STATUS.md",
+      "sha256": "98185EB121BDEE96C21F050EBA41B277AE056F3FEB7301ADA2AC2F0A1B07E4BC"
+    },
+    {
+      "path": "docs/WORKBENCH-COVERAGE.md",
+      "sha256": "4F209207C02AC1ABE6784F2A59A10376E418C8683CF1C7B5D854C38D1278970C"
+    }
+  ],
+  "isolatedEvidence": {
+    "inputs": [
+      {
+        "path": "crates/voldiq-core/src/applications.rs",
+        "draft": "applications.rs",
+        "baseline": "C0B82AFCDF14046774FE6B75D58A8D6E9AEF95F5BADDACF3C93369BE92820732",
+        "candidate": "0743D539D1D63917460F1FAA78EDC2DD1904FDD3EED4F5BB008B6605D954DE87"
+      },
+      {
+        "path": "crates/voldiq-core/tests/snapshots/firefox_fixture.rs",
+        "draft": "firefox_fixture.rs",
+        "baseline": "195DEF6227686811C151ACACCF4598462342FD9D137F7F58CDFCC666DD54414E",
+        "candidate": "6BBD4846044E9F9540D5B424041E7BAB85D1C95F4C1BF6E6405CB240032B1FB7"
+      },
+      {
+        "path": "frontend/lib/applications.ts",
+        "draft": "applications.ts",
+        "baseline": "507FF2AF318C81F40819F2877904C69AAD983F5120F9AD10E925E976B7D53AA9",
+        "candidate": "9AFF344721DA252C4805BB5085825742B815A6292C38AF52102BFA6FA46CD60F"
+      },
+      {
+        "path": "frontend/components/Applications.svelte",
+        "draft": "Applications.svelte",
+        "baseline": "735180264114F65AC5DEF1CEB17CCC624958A9DFE7FFC7D6E3E867A2E2B1198F",
+        "candidate": "8936B5E9DF710E0F4312B493E773CF21F3DBBAC8D7CFF4AE52FD85347FEE073A"
+      }
+    ],
+    "native": {
+      "cases": 3,
+      "source": "0743D539D1D63917460F1FAA78EDC2DD1904FDD3EED4F5BB008B6605D954DE87",
+      "fixture": "6BBD4846044E9F9540D5B424041E7BAB85D1C95F4C1BF6E6405CB240032B1FB7"
+    },
+    "markup": {
+      "measuredFirefox": true,
+      "recordedFirefox": true,
+      "unsupportedFirefox": true,
+      "currentCacheOutsideList": true,
+      "historicalCache": true,
+      "listOutsideChart": true,
+      "missingPositiveMeasurement": true,
+      "narrowChart": true,
+      "largeAxisLabel": true,
+      "changedFilters": true,
+      "changedFolder": true,
+      "changedAnalysis": true,
+      "supersededResponse": true,
+      "cancelled": true
+    },
+    "freshCoreVerification": {
+      "rebuiltUtc": "2026-11-29T19:33:15.7937061Z",
+      "binarySha256": "C976DD96C016DFC6BB702EC44F92AEEF7B76BC49825D77C3F5F5B6937232854B",
+      "overlapFixtureSha256": "FC7136F0017F388CA25291D99C76077D218BCE6BD3FB21ADF74310EDB59C77A9",
+      "overlappingCacheWithoutGuidanceVerified": true
+    }
+  }
+}
