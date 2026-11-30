@@ -4,6 +4,8 @@
 
 Overview groups the folder picker with the drive reading, gives the analytical column more room and adapts to the width left after the sidebar. File types use a compact legend and an explicit empty state. Rankings use shorter rows, while Explorer uses a flat map toolbar. The dark theme uses a quieter workspace background.
 
+Matched before-and-after Svelte fixtures checked the folder picker, empty data and long paths. Eight foreground and background pairs measured at least 6.69:1 across both themes. Source `49971fa` passed six project checks and eight behavior tests. The portable Windows preview opened with two saved samples and 256 generated files in the latest capture. It remained open after cleaning 3105167626 logical bytes of build artifacts. The x64 installer measures 12220863 bytes. Populated visual acceptance, keyboard interaction and Windows scaling remain manual.
+
 ## Provenance in indexed results
 
 The shared index attaches its original observation to search pages, including empty pages, and the agent service returns the same evidence with statistics. CLI and MCP clients get the snapshot ID, recorded observation time, completeness and engine and accounting versions with results. Undated snapshots retain a null observation. The retained history, CLI and MCP flows check the source returned alongside actual indexed results.
