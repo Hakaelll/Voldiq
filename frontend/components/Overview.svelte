@@ -218,6 +218,13 @@
   </span>
 {/snippet}
 
+{#snippet scanControls(path: string)}
+  <div class="overview-scan overview-scan-actions" role="group" aria-label="Scan a folder">
+    <span title={path}><Icon name="folder" size={16} /><span>{path}</span></span>
+    <button class="primary" disabled={!canChooseFolder} onclick={onchoose}>Choose folder</button>
+  </div>
+{/snippet}
+
 {#snippet indexedSummary()}
   <section class="indexed-summary analysis-surface analysis-inset">
     <h2><Icon name="folder" size={16} />{directory && directory.entry.id !== 0 ? directory.entry.name : 'Indexed scope'}</h2>
@@ -376,19 +383,18 @@
               <span>{usedPercent.toFixed(1)}%</span>
             {:else}<span>Usage unavailable</span>{/if}
           </div>
-          {#if callerSpace}<p title={`${callerSpace.available} bytes available to the caller`}>
-              Available to you · {bytes(Number(callerSpace.available))}
-            </p>{/if}
-          <p>{volumeObservationLabel(volume)}</p>
-        </section>
-      {/if}
-      {#if onchoose && directory}
-        <section class="overview-scan analysis-surface analysis-inset">
-          <h2><Icon name="scan" size={16} />Scan a folder</h2>
-          <div class="overview-scan-actions">
-            <span title={directory.path}><Icon name="folder" size={16} />{directory.path}</span>
-            <button class="primary" disabled={!canChooseFolder} onclick={onchoose}>Choose folder</button>
+          <div class="overview-volume-notes">
+            {#if callerSpace}<p title={`${callerSpace.available} bytes available to the caller`}>
+                Available to you · {bytes(Number(callerSpace.available))}
+              </p>{/if}
+            <p>{volumeObservationLabel(volume)}</p>
           </div>
+          {#if onchoose && directory}{@render scanControls(directory.path)}{/if}
+        </section>
+      {:else if onchoose && directory}
+        <section class="analysis-surface analysis-inset">
+          <h2><Icon name="scan" size={16} />Scan a folder</h2>
+          {@render scanControls(directory.path)}
         </section>
       {/if}
       {#if !directory || directory.entry.id === 0}
@@ -417,7 +423,7 @@
             </p>
           </div>
         </div>
-        <div class="type-distribution">
+        {#if types.total_files > 0}<div class="type-distribution">
           <div class="type-ring" aria-hidden="true" style:background={typePaint}>
             <div>
               <strong>{bytes(types.total_bytes)}</strong><span>File logical size</span><small
@@ -448,7 +454,7 @@
                 <em>{types.total_bytes > 0 ? `${typeShare(distribution.otherBytes).toFixed(1)}%` : '—'}</em>
               </div>{/if}
           </div>
-        </div>
+        </div>{:else}<p class="distribution-empty">No file types are available for this scope yet.</p>{/if}
       </section>
       <section class="largest-panel analysis-surface analysis-inset">
         <div class="panel-heading">

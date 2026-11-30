@@ -669,6 +669,8 @@ The navigation rail uses a violet-tinted pearl surface in light mode and an obsi
 
 Overview pairs a compact drive toolbar with a title line above the analytical panels. The title area groups the active path, scan state and scope actions. Scan activity is a compact disclosure inside that area and only requests records while open. Before the first analysis, the Scan profile control sits beside the scan actions. The volume reading uses its own panel and the existing capacity colors.
 
+The folder picker sits below the drive reading with a shared divider. The charts get the wider column, and the column layout follows the available workspace width after the sidebar. File type labels wrap below the ring when the panel is narrow. Empty file-type data is explained in place. The Explorer map controls sit on a single flat surface separated from the map by a rule.
+
 The root summary presents Storage change and Cleanup candidates as operational rows. A compatible history group supplies the latest comparable logical change and a forecast when supported. Open trends carries its saved capture into History, including when that capture falls outside the first page. Cleanup candidates checks Old files on request and presents the current logical total, risk, date and coverage. Its review action opens the existing rule without selecting files.
 
 The header groups location controls and scoped search. Search and its advanced editor appear in indexed-file views, where they apply. Saved views stay globally accessible. The first scan remains a primary action; Rescan is secondary after an index is available. Secondary header actions are quiet, with visible hover and keyboard focus.

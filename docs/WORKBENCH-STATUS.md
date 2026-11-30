@@ -1,5 +1,13 @@
 # Storage workbench status
 
+## Workspace layout refinement
+
+Overview groups the folder picker with the drive reading, gives the analytical column more room and adapts to the width left after the sidebar. File types use a compact legend and an explicit empty state. Rankings use shorter rows, while Explorer uses a flat map toolbar. The dark theme uses a quieter workspace background.
+
+## Provenance in indexed results
+
+The shared index attaches its original observation to search pages, including empty pages, and the agent service returns the same evidence with statistics. CLI and MCP clients get the snapshot ID, recorded observation time, completeness and engine and accounting versions with results. Undated snapshots retain a null observation. The retained history, CLI and MCP flows check the source returned alongside actual indexed results.
+
 ## Units in MCP search and item details
 
 The optional `display_units` field adds labeled sizes to authorized MCP search results and item details. Search labels follow result order and include the indexed ID and largest size. Details label the entry and the returned ancestors. Exact bytes remain available in the existing fields. Unknown allocation is null in the display rows. The retained MCP SDK test covers the opt-in fields and the existing response when the option is omitted.
