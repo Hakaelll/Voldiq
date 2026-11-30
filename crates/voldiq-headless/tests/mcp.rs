@@ -387,6 +387,7 @@ async fn official_sdk_client_negotiates_stdio_and_checks_authorization_on_every_
     .await;
     assert_ne!(detail.is_error, Some(true));
     let detail = detail.structured_content.unwrap();
+    assert!(detail["result"].get("display").is_none());
     assert_eq!(
         detail["result"]["analysis"],
         json!({
@@ -471,6 +472,37 @@ async fn official_sdk_client_negotiates_stdio_and_checks_authorization_on_every_
     assert_eq!(labelled["logical"], 11);
     assert_eq!(labelled["display"]["units"], "decimal");
     assert_eq!(labelled["display"]["logical"], "11 B");
+    let page = call(
+        &client,
+        "voldiq_query",
+        json!({"snapshot_id":snapshot,"query":{"parent":0},"display_units":"decimal"}),
+    )
+    .await;
+    assert_ne!(page.is_error, Some(true));
+    let page = &page.structured_content.unwrap()["result"];
+    let file = &page["items"][0];
+    let file_display = &page["display"]["items"][0];
+    assert_eq!(file["logical"], 11);
+    assert_eq!(file_display["id"], file["id"]);
+    assert_eq!(file_display["logical"], "11 B");
+    assert_eq!(page["display"]["units"], "decimal");
+    assert_eq!(page["display"]["largest"], "11 B");
+    let labelled_detail = call(
+        &client,
+        "voldiq_details",
+        json!({"snapshot_id":snapshot,"node_id":file["id"],"display_units":"binary"}),
+    )
+    .await;
+    assert_ne!(labelled_detail.is_error, Some(true));
+    let labelled_detail = &labelled_detail.structured_content.unwrap()["result"];
+    assert_eq!(labelled_detail["entry"]["logical"], 11);
+    assert_eq!(labelled_detail["display"]["units"], "binary");
+    assert_eq!(labelled_detail["display"]["entry"]["id"], file["id"]);
+    assert_eq!(labelled_detail["display"]["entry"]["logical"], "11 B");
+    assert_eq!(
+        labelled_detail["display"]["ancestors"][0]["logical"],
+        "11 B"
+    );
     let exported = call(
         &client,
         "voldiq_export_csv",

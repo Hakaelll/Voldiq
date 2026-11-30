@@ -1,5 +1,9 @@
 # Storage workbench status
 
+## Units in MCP search and item details
+
+The optional `display_units` field adds labeled sizes to authorized MCP search results and item details. Search labels follow result order and include the indexed ID and largest size. Details label the entry and the returned ancestors. Exact bytes remain available in the existing fields. Unknown allocation is null in the display rows. The retained MCP SDK test covers the opt-in fields and the existing response when the option is omitted.
+
 ## Reference dashboard composition
 
 The populated dashboard follows the reference's two-column composition. Drive usage and the folder picker lead the left column. File types and the largest-item ranking lead the right, with the map below. The ranking aligns the file icon, name and parent path with a proportional bar and size. Applications gives the scatter plot the full panel width. Snapshot comparison uses a taller plot. Treemap puts readable labels in the upper-left corner of their tiles. The default size palette uses green, amber and red in Explorer and Overview. [TreeMap desktop references](https://github.com/Prithvi-Web/TreeMap-Disk-Visualizer#readme)

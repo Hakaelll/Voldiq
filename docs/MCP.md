@@ -108,6 +108,8 @@ The Codex process that launches the server must already have `VOLDIQ_AGENT_TOKEN
 
 All calls authorize in the backend. A client name, root announcement or snapshot ID grants no permission. Query pages use `query.offset` and `query.limit`; `total` and `largest` refer only to the authorized indexed dataset. Unknown fields and unsupported sort names are rejected. `query.text` remains literal name search. Optional `query.expression` uses the bounded core parser below; it intersects with structured filters, parent/scope and pagination rather than replacing them. The same compiler builds all metadata predicates, and a borrowed compiled query retains its exact source query.
 
+`voldiq_stats`, `voldiq_query` and `voldiq_details` accept optional `display_units` with a value of `binary` or `decimal`. They add a `display` object with the selected units and labeled sizes alongside exact bytes. Queries include the largest size and one display row per returned item, in page order. Details include display rows for the item and its returned ancestors. Display rows carry the indexed ID and use null when allocation is unknown. Responses omit `display` when the argument is absent.
+
 An expression combines terms with AND using whitespace. Double quotes group spaces and make a whole quoted term literal. Backslashes are literal, including immediately before a closing quote; no shell expansion or escape processing is performed. Property names, name/path text and glob matching are case insensitive using lowercase Unicode scalar sequences. Expression/text are each limited to 4096 UTF-8 bytes, extension to 128 bytes, and an expression to 64 terms. An empty expression adds no predicate.
 
 | Condition | Meaning/example |
