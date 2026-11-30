@@ -461,7 +461,9 @@ async fn official_sdk_client_negotiates_stdio_and_checks_authorization_on_every_
             )
             .is_err()
     );
-    assert_eq!(stats.structured_content.unwrap()["result"]["logical"], 11);
+    let stats = stats.structured_content.unwrap();
+    assert_eq!(stats["result"]["logical"], 11);
+    assert_eq!(stats["result"]["analysis"], detail["result"]["analysis"]);
     let labelled = call(
         &client,
         "voldiq_stats",
@@ -480,6 +482,7 @@ async fn official_sdk_client_negotiates_stdio_and_checks_authorization_on_every_
     .await;
     assert_ne!(page.is_error, Some(true));
     let page = &page.structured_content.unwrap()["result"];
+    assert_eq!(page["analysis"], detail["result"]["analysis"]);
     let file = &page["items"][0];
     let file_display = &page["display"]["items"][0];
     assert_eq!(file["logical"], 11);

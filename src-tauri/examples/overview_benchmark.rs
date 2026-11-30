@@ -274,6 +274,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 .collect(),
             total: expected_total,
             largest: 0,
+            analysis: index.analysis(),
         };
         for run in 1..=5 {
             if diagnostic {

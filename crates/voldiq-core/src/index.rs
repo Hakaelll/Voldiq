@@ -106,6 +106,7 @@ pub struct Page {
     pub items: Vec<Entry>,
     pub total: usize,
     pub largest: u64,
+    pub analysis: DetailAnalysis,
 }
 
 #[derive(Serialize)]
@@ -118,7 +119,7 @@ pub struct Details {
     pub analysis: DetailAnalysis,
 }
 
-#[derive(Serialize)]
+#[derive(Debug, PartialEq, Eq, Serialize)]
 #[serde(tag = "kind", rename_all = "snake_case")]
 pub enum DetailAnalysis {
     Indexed {
@@ -167,6 +168,17 @@ fn retain_largest<'a>(ranking: &mut Vec<&'a Entry>, entry: &'a Entry) {
 }
 
 impl Index {
+    pub fn analysis(&self) -> DetailAnalysis {
+        let observation = self.observation.clone();
+        match self.snapshot_id {
+            Some(snapshot_id) => DetailAnalysis::Snapshot {
+                snapshot_id,
+                observation,
+            },
+            None => DetailAnalysis::Indexed { observation },
+        }
+    }
+
     pub(crate) fn record_observation(&mut self, cancelled: bool) {
         self.observation = std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
@@ -301,20 +313,13 @@ impl Index {
         let Some(path) = self.path_inner(id, &mut cancelled)? else {
             return Ok(None);
         };
-        let observation = self.observation.clone();
         let details = Details {
             sensitive: crate::security::warning(&path),
             entry,
             path: path.to_string_lossy().into_owned(),
             path_exact: path.to_str().is_some(),
             ancestors,
-            analysis: match self.snapshot_id {
-                Some(snapshot_id) => DetailAnalysis::Snapshot {
-                    snapshot_id,
-                    observation,
-                },
-                None => DetailAnalysis::Indexed { observation },
-            },
+            analysis: self.analysis(),
         };
         if cancelled() {
             return Ok(None);
@@ -461,6 +466,7 @@ impl Index {
                 total,
                 largest,
                 items: Vec::new(),
+                analysis: self.analysis(),
             }));
         }
         let compare = |a: &&Entry, b: &&Entry| match query.sort.as_str() {
@@ -503,6 +509,7 @@ impl Index {
             total,
             largest,
             items: page.iter().map(|entry| (*entry).clone()).collect(),
+            analysis: self.analysis(),
         }))
     }
 

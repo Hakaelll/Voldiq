@@ -110,6 +110,8 @@ All calls authorize in the backend. A client name, root announcement or snapshot
 
 `voldiq_stats`, `voldiq_query` and `voldiq_details` accept optional `display_units` with a value of `binary` or `decimal`. They add a `display` object with the selected units and labeled sizes alongside exact bytes. Queries include the largest size and one display row per returned item, in page order. Details include display rows for the item and its returned ancestors. Display rows carry the indexed ID and use null when allocation is unknown. Responses omit `display` when the argument is absent.
 
+Statistics, search and item details share the `analysis` object in both CLI and MCP. It identifies the saved snapshot and reports the original observation time, measured coverage, engine version and accounting version. Empty search pages still identify their source. Older snapshots without a recorded observation return `analysis.observation: null`.
+
 An expression combines terms with AND using whitespace. Double quotes group spaces and make a whole quoted term literal. Backslashes are literal, including immediately before a closing quote; no shell expansion or escape processing is performed. Property names, name/path text and glob matching are case insensitive using lowercase Unicode scalar sequences. Expression/text are each limited to 4096 UTF-8 bytes, extension to 128 bytes, and an expression to 64 terms. An empty expression adds no predicate.
 
 | Condition | Meaning/example |

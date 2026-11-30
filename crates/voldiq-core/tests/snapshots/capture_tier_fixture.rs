@@ -1,7 +1,7 @@
 use std::sync::atomic::AtomicBool;
 use voldiq_core::{
     NodeId,
-    index::DetailAnalysis,
+    index::{DetailAnalysis, Query},
     snapshots::{
         DashboardTrend, DiaryDetail, SnapshotTier, Store, TrendRequest, schedule::time_now,
     },
@@ -38,6 +38,10 @@ pub(super) fn verify() {
     let mut store = Store::open(&database).unwrap();
     let first_scan = capture(observed);
     let current = first_scan.details(NodeId(0)).unwrap();
+    assert_eq!(
+        first_scan.query(&Query::default()).unwrap().analysis,
+        current.analysis
+    );
     assert!(matches!(
         current.analysis,
         DetailAnalysis::Indexed { observation: Some(observation) }
@@ -49,8 +53,15 @@ pub(super) fn verify() {
     let mut legacy_store = Store::open(&fixture.path().join("legacy-measurement.db")).unwrap();
     let undated = legacy_store.save(&no_observation, &cancel, &[]).unwrap();
     let undated_index = legacy_store.load(undated, &cancel).unwrap();
+    let past_end = undated_index
+        .query(&Query {
+            offset: 3,
+            ..Query::default()
+        })
+        .unwrap();
+    assert!(past_end.items.is_empty());
     assert!(matches!(
-        undated_index.details(NodeId(0)).unwrap().analysis,
+        past_end.analysis,
         DetailAnalysis::Snapshot { snapshot_id, observation: None } if snapshot_id == undated
     ));
     let stored_rows = path_rows(&store);
@@ -76,6 +87,10 @@ pub(super) fn verify() {
     assert_eq!(legacy.allocation_complete, None);
     let reopened = store.load(first, &cancel).unwrap();
     let detail = reopened.details(NodeId(0)).unwrap();
+    assert_eq!(
+        reopened.query(&Query::default()).unwrap().analysis,
+        detail.analysis
+    );
     assert_eq!(detail.entry.logical, 12);
     assert!(matches!(
         detail.analysis,

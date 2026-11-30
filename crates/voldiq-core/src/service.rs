@@ -2,7 +2,7 @@
 use crate::{
     Error, Kind, NodeId, Result, ScanPhase,
     agents::{Capability, Principal, Registry, VolumeCatalogue, VolumeCatalogueRequest, denied},
-    index::{Details, Index, Page, Query},
+    index::{DetailAnalysis, Details, Index, Page, Query},
     jobs::{Job, JobState, Jobs},
     operations::Coordinator,
     scanner,
@@ -54,6 +54,7 @@ pub struct Stats {
     pub folders: usize,
     pub incomplete: bool,
     pub errors: u64,
+    pub analysis: DetailAnalysis,
 }
 
 impl AgentService {
@@ -981,6 +982,7 @@ impl AgentService {
                 .count(),
             incomplete: root.incomplete,
             errors: index.error_count,
+            analysis: index.analysis(),
         })
     }
 }
