@@ -444,7 +444,7 @@ fn history_survives_restart_and_compares_actual_directory_changes() {
             publisher: Some("Fixture publisher".into()),
             version: Some("1".into()),
             install_location: Some(suite.clone()),
-            profile: None,
+            profiles: Vec::new(),
         };
         let mut duplicate = suite_record.clone();
         duplicate.source = Source::CurrentUser32;
@@ -466,7 +466,7 @@ fn history_survives_restart_and_compares_actual_directory_changes() {
                     publisher: None,
                     version: None,
                     install_location: Some(module.clone()),
-                    profile: None,
+                    profiles: Vec::new(),
                 },
                 Registration {
                     source: Source::SuppliedMetadata,
@@ -475,7 +475,7 @@ fn history_survives_restart_and_compares_actual_directory_changes() {
                     publisher: None,
                     version: None,
                     install_location: Some(owned.path().join("missing")),
-                    profile: None,
+                    profiles: Vec::new(),
                 },
             ],
         };
@@ -709,10 +709,10 @@ fn history_survives_restart_and_compares_actual_directory_changes() {
                 publisher: Some("Google LLC".into()),
                 version: Some("1".into()),
                 install_location: Some(profiles.path().to_owned()),
-                profile: Some(ProfileLocation {
+                profiles: vec![ProfileLocation {
                     path: data.clone(),
                     layout: BrowserLayout::ChromeStable,
-                }),
+                }],
             };
             let claims = Catalog {
                 started_at: 1000,
@@ -887,7 +887,7 @@ fn history_survives_restart_and_compares_actual_directory_changes() {
                 publisher: None,
                 version: None,
                 install_location: Some(cache.clone()),
-                profile: None,
+                profiles: Vec::new(),
             });
             assert!(
                 review::query(
@@ -1086,7 +1086,7 @@ fn history_survives_restart_and_compares_actual_directory_changes() {
                     .iter()
                     .any(|row| row.category == Category::Installation)
             );
-            missing.profile.as_mut().unwrap().path = profiles.path().join("unavailable");
+            missing.profiles[0].path = profiles.path().join("unavailable");
             let missing = voldiq_core::applications::query(
                 &indexed,
                 Catalog {
@@ -1103,7 +1103,7 @@ fn history_survives_restart_and_compares_actual_directory_changes() {
                 Category::Installation
             );
             let mut conflict = browser.clone();
-            conflict.profile.as_mut().unwrap().path = profiles.path().to_owned();
+            conflict.profiles[0].path = profiles.path().to_owned();
             let conflict = voldiq_core::applications::query(
                 &indexed,
                 Catalog {
@@ -1125,7 +1125,7 @@ fn history_survives_restart_and_compares_actual_directory_changes() {
             edge.key = "Microsoft Edge".into();
             edge.name = "Microsoft Edge".into();
             edge.publisher = Some("Microsoft Corporation".into());
-            edge.profile.as_mut().unwrap().layout = BrowserLayout::EdgeStable;
+            edge.profiles[0].layout = BrowserLayout::EdgeStable;
             let edge = voldiq_core::applications::query(
                 &indexed,
                 Catalog {
@@ -1264,7 +1264,7 @@ fn history_survives_restart_and_compares_actual_directory_changes() {
                 let mut child = capture(&data);
                 let ancestor_claim = Catalog {
                     registrations: vec![Registration {
-                        profile: None,
+                        profiles: Vec::new(),
                         name: "Outside application claim".into(),
                         ..claims.registrations[0].clone()
                     }],

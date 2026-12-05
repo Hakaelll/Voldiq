@@ -57,7 +57,7 @@ fn cli_queues_exact_plans_but_never_accepts_agent_approval() {
                     publisher: None,
                     version: None,
                     install_location: Some(source.path().to_owned()),
-                    profile: None,
+                    profiles: Vec::new(),
                 }],
             },
             &std::sync::atomic::AtomicBool::new(false),

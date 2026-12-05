@@ -1116,7 +1116,7 @@ async fn official_sdk_client_negotiates_stdio_and_checks_authorization_on_every_
                         publisher: None,
                         version: None,
                         install_location: Some(recorded_root.path().to_owned()),
-                        profile: None,
+                        profiles: Vec::new(),
                     }],
                 },
                 &cancel,

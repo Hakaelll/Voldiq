@@ -1,4 +1,7 @@
-use super::{Catalog, MAX_REGISTRATIONS, Registration, Source, SourceCoverage, check};
+use super::{
+    BrowserLayout, Catalog, MAX_REGISTRATIONS, ProfileLocation, Registration, Source,
+    SourceCoverage, check,
+};
 use crate::{
     Error, Result,
     windows::{self, registry::Key},
@@ -27,6 +30,9 @@ pub(super) fn read(cancel: &AtomicBool) -> Result<Catalog> {
     let mut visited = 0;
     let local =
         windows::known_folder_location(&windows_sys::Win32::UI::Shell::FOLDERID_LocalAppData).ok();
+    let roaming =
+        windows::known_folder_location(&windows_sys::Win32::UI::Shell::FOLDERID_RoamingAppData)
+            .ok();
     for (source, hive, view) in [
         (Source::CurrentUser64, HKEY_CURRENT_USER, KEY_WOW64_64KEY),
         (Source::CurrentUser32, HKEY_CURRENT_USER, KEY_WOW64_32KEY),
@@ -107,7 +113,7 @@ pub(super) fn read(cancel: &AtomicBool) -> Result<Catalog> {
                     continue;
                 }
             };
-            match record(&child, source, name, local.as_deref()) {
+            match record(&child, source, name, local.as_deref(), roaming.as_deref()) {
                 Ok(Record::Application(application)) => {
                     if application.install_location.is_none() {
                         status.missing_location += 1;
@@ -146,6 +152,7 @@ fn record(
     source: Source,
     name: String,
     local: Option<&std::path::Path>,
+    roaming: Option<&std::path::Path>,
 ) -> Result<Record> {
     let before = key.revision()?;
     let Some(display_name) = key.string("DisplayName", 1024)? else {
@@ -157,19 +164,28 @@ fn record(
         key: name,
         name: display_name,
         install_location: location.map(PathBuf::from),
-        profile: None,
+        profiles: Vec::new(),
         publisher: key.string("Publisher", 1024)?,
         version: key.string("DisplayVersion", 1024)?,
     };
-    if let Some(local) = local
-        && let Some(layout) = super::BrowserLayout::registered(&record)
-    {
-        record.profile = Some(super::ProfileLocation {
-            path: layout.default_path(local),
-            layout,
-        });
+    if let Some(layout) = BrowserLayout::registered(&record) {
+        if let Some(base) = local {
+            record.profiles.push(ProfileLocation {
+                path: layout.default_path(base),
+                layout,
+            });
+        }
+        if layout == BrowserLayout::FirefoxLocal
+            && let Some(base) = roaming
+        {
+            let layout = BrowserLayout::FirefoxRoaming;
+            record.profiles.push(ProfileLocation {
+                path: layout.default_path(base),
+                layout,
+            });
+        }
     }
-    if record.install_location.is_none() && record.profile.is_none() {
+    if record.install_location.is_none() && record.profiles.is_empty() {
         return Ok(Record::MissingLocation);
     }
     if !super::valid_registration(&record) {

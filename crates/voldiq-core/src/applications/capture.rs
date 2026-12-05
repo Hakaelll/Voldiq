@@ -312,7 +312,7 @@ impl Capture {
                     .locations
                     .first()
                     .is_none_or(|location| location.root != record.root)
-                || locations > 2 * MAX_REGISTRATIONS
+                || locations > MAX_LOCATIONS_PER_REGISTRATION * MAX_REGISTRATIONS
             {
                 return Err(invalid());
             }

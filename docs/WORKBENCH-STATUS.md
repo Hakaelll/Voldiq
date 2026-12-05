@@ -1,5 +1,11 @@
 # Storage workbench status
 
+## Firefox profile data and cache
+
+Applications associates a recognized Windows Firefox registration with its current-user Roaming profile as Data and with the Local disk-cache subtree as Cache. Both locations require an indexed directory identity. A coincident native identity with conflicting classifications is Unknown. The application detail uses solid category markers for measurements and outlines for unavailable categories. [Mozilla's Windows profile locations](https://support.mozilla.org/en-US/kb/profiles-where-firefox-stores-user-data)
+
+The retained Windows history test exercises owned data and cache files, same-name paths outside the registered profile, coincident directory claims and reopening saved totals. Actual Firefox installations and populated native interaction remain manual.
+
 ## Workspace layout refinement
 
 Overview groups the folder picker with the drive reading, gives the analytical column more room and adapts to the width left after the sidebar. File types use a compact legend and an explicit empty state. Rankings use shorter rows, while Explorer uses a flat map toolbar. The dark theme uses a quieter workspace background.

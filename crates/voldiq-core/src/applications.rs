@@ -17,6 +17,7 @@ pub mod review;
 pub use locations::{BrowserLayout, Category, CategoryMeasurement, ProfileLocation};
 
 pub const MAX_REGISTRATIONS: usize = 1024;
+const MAX_LOCATIONS_PER_REGISTRATION: usize = 3;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -36,7 +37,7 @@ pub struct Registration {
     pub publisher: Option<String>,
     pub version: Option<String>,
     pub install_location: Option<PathBuf>,
-    pub profile: Option<ProfileLocation>,
+    pub profiles: Vec<ProfileLocation>,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -205,7 +206,7 @@ struct Bindings {
 struct Resolved {
     registration: Registration,
     installation: Option<(u64, u64)>,
-    profile: Option<(u64, u64)>,
+    profiles: Vec<(BrowserLayout, (u64, u64))>,
 }
 
 #[derive(Debug, PartialEq, Eq, PartialOrd, Ord)]
@@ -337,19 +338,25 @@ fn bind(
             .install_location
             .as_deref()
             .and_then(&mut observe);
-        let profile = registration
-            .profile
-            .as_ref()
-            .and_then(|profile| observe(&profile.path));
+        let profiles = registration
+            .profiles
+            .iter()
+            .filter_map(|profile| Some((profile.layout, observe(&profile.path)?)))
+            .collect();
         resolved.push(Resolved {
             registration,
             installation,
-            profile,
+            profiles,
         });
     }
     let wanted: HashSet<_> = resolved
         .iter()
-        .flat_map(|record| [record.installation, record.profile].into_iter().flatten())
+        .flat_map(|record| {
+            record
+                .installation
+                .into_iter()
+                .chain(record.profiles.iter().map(|(_, identity)| *identity))
+        })
         .collect();
     let mut indexed_roots = HashMap::new();
     for entry in &index.entries {
@@ -369,7 +376,7 @@ fn bind(
     for Resolved {
         registration,
         installation,
-        profile,
+        profiles,
     } in resolved
     {
         check(cancel)?;
@@ -385,17 +392,16 @@ fn bind(
         {
             locations.push(location);
         }
-        if let Some(identity) = profile
-            && let Some(profile) = &registration.profile
-            && let Some(location) = locations::Location::bind(
+        for (layout, identity) in profiles {
+            if let Some(location) = locations::Location::bind(
                 root_pin.path(),
                 &indexed_roots,
                 &ancestors,
                 identity,
-                Some(profile.layout),
-            )
-        {
-            locations.push(location);
+                Some(layout),
+            ) {
+                locations.push(location);
+            }
         }
         let Some(root) = locations.first().map(|location| location.root) else {
             unbound_records += 1;
@@ -674,9 +680,14 @@ fn valid_registration(record: &Registration) -> bool {
             .install_location
             .as_ref()
             .is_none_or(|path| path.is_absolute())
-        && (record.install_location.is_some() || record.profile.is_some())
-        && record.profile.as_ref().is_none_or(|profile| {
-            profile.path.is_absolute() && BrowserLayout::registered(record) == Some(profile.layout)
+        && (record.install_location.is_some() || !record.profiles.is_empty())
+        && record.profiles.len() < MAX_LOCATIONS_PER_REGISTRATION
+        && record.profiles.iter().enumerate().all(|(at, profile)| {
+            profile.path.is_absolute()
+                && profile.layout.matches_registration(record)
+                && record.profiles[..at]
+                    .iter()
+                    .all(|other| other.layout != profile.layout)
         })
 }
 fn local_install_path(path: &std::path::Path) -> bool {

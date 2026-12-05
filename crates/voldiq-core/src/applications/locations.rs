@@ -27,6 +27,7 @@ pub enum BrowserLayout {
     EdgeStable,
     BraveStable,
     FirefoxLocal,
+    FirefoxRoaming,
 }
 
 #[derive(Clone, Debug)]
@@ -73,13 +74,21 @@ impl BrowserLayout {
         matches!(self, Self::ChromeStable | Self::EdgeStable)
     }
 
+    pub(super) fn matches_registration(self, record: &Registration) -> bool {
+        let registered = match self {
+            Self::FirefoxRoaming => Self::FirefoxLocal,
+            layout => layout,
+        };
+        Self::registered(record) == Some(registered)
+    }
+
     #[cfg(windows)]
-    pub(super) fn default_path(self, local: &Path) -> PathBuf {
+    pub(super) fn default_path(self, base: &Path) -> PathBuf {
         match self {
-            Self::ChromeStable => local.join("Google/Chrome/User Data"),
-            Self::EdgeStable => local.join("Microsoft/Edge/User Data"),
-            Self::BraveStable => local.join("BraveSoftware/Brave-Browser/User Data"),
-            Self::FirefoxLocal => local.join("Mozilla/Firefox/Profiles"),
+            Self::ChromeStable => base.join("Google/Chrome/User Data"),
+            Self::EdgeStable => base.join("Microsoft/Edge/User Data"),
+            Self::BraveStable => base.join("BraveSoftware/Brave-Browser/User Data"),
+            Self::FirefoxLocal | Self::FirefoxRoaming => base.join("Mozilla/Firefox/Profiles"),
         }
     }
 }
@@ -172,6 +181,9 @@ impl Location {
                 trail.get(slot - self.prefix_depth).copied().flatten()
             }
         };
+        if layout == BrowserLayout::FirefoxRoaming {
+            return Category::Data;
+        }
         if layout == BrowserLayout::FirefoxLocal {
             let relative_depth = self.prefix_depth + depth;
             return if (relative_depth > 2 || relative_depth == 2 && !is_file)

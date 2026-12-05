@@ -426,9 +426,9 @@
           <dl class="application-breakdown">
             {#each categories as category}
               {@const measure = selected.breakdown.find((part) => part.category === category)}
-              <div>
+              <div class:has-measurement={measure !== undefined}>
                 <dt>
-                  <span aria-hidden="true" style:background={categoryStyle[category].paint.fill}
+                  <span aria-hidden="true" style:background={measure ? categoryStyle[category].paint.fill : undefined}
                   ></span>
                   {categoryStyle[category].label}
                 </dt>
@@ -581,11 +581,11 @@
         path bytes; per-application physical allocation is unavailable.
       </p>
       <p>
-        Categories describe indexed locations, not verified file contents. Profile data includes
-        unclassified profile content. The supported default Chrome and Edge layouts include HTTP
-        cache. Firefox includes the disk cache in its default local profiles. Chrome's documented debug log is a separate category. Missing categories are
-        unavailable. Unknown includes unclassified profile content and conflicting location claims. List bars show the exclusive share of all
-        matching bytes. The detail bar shows the selected application's exclusive bytes by category.
+        Categories describe indexed locations. Supported Chrome, Edge and Brave profiles include HTTP
+        cache. In default Firefox profiles, Roaming contains application data and Local can contain disk
+        cache. Chrome's debug log has a separate category. Unknown covers unclassified paths or
+        conflicting claims. List bars show exclusive shares of the matching total. The detail bar shows
+        the selected application's exclusive bytes by category.
       </p>
       <p>
         Index measurement: {date(page.indexed_at)}. {page.attribution === 'captured'
@@ -878,6 +878,9 @@
     height: 8px;
     border-radius: 2px;
     flex-shrink: 0;
+  }
+  .application-breakdown > div:not(.has-measurement) dt > span {
+    border: 1px solid var(--strong);
   }
   .application-breakdown dd {
     margin: 6px 0 0;
