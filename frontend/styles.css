@@ -215,10 +215,10 @@ svg {
   background: var(--analysis-shell);
 }
 .app-shell.expanded {
-  grid-template-columns: clamp(224px, 9vw + 128px, 324px) minmax(0, 1fr);
+  grid-template-columns: clamp(196px, 8vw + 118px, 258px) minmax(0, 1fr);
 }
 .navigation {
-  --rail-surface: color-mix(in srgb, var(--selected) 34%, var(--canvas));
+  --rail-surface: color-mix(in srgb, var(--analysis-shell) 48%, var(--analysis-surface));
   --rail-line: var(--analysis-edge);
   position: relative;
   display: flex;
@@ -227,11 +227,11 @@ svg {
   border: 1px solid var(--rail-line);
   border-radius: var(--analysis-radius);
   background: var(--rail-surface);
-  padding: 14px 10px 10px;
+  padding: 12px 9px 9px;
   min-height: 0;
 }
 :root[data-theme='dark'] .navigation {
-  --rail-surface: #121318;
+  --rail-surface: #15161a;
 }
 .navigation > * {
   flex-shrink: 0;
@@ -296,7 +296,21 @@ svg {
 .navigation nav {
   display: grid;
   flex-shrink: 0;
+  gap: 12px;
+}
+.navigation-group {
+  display: grid;
   gap: 3px;
+}
+.navigation-group-label {
+  padding: 1px 11px 3px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+.app-shell:not(.expanded) .navigation-group + .navigation-group {
+  padding-top: 6px;
+  border-top: 1px solid var(--rail-line);
 }
 .navigation nav button:focus-visible,
 .nav-bottom button:focus-visible {
@@ -316,11 +330,11 @@ svg {
 .nav-bottom > button {
   position: relative;
   width: 100%;
-  min-height: 38px;
+  min-height: 36px;
   justify-content: flex-start;
   padding: 7px 10px 7px 13px;
   border: 0;
-  border-radius: var(--nav-radius);
+  border-radius: 8px;
   background: transparent;
   color: var(--secondary);
   font-size: 13px;
@@ -330,16 +344,6 @@ svg {
 .navigation nav button > span {
   overflow: hidden;
   text-overflow: ellipsis;
-}
-.navigation nav button.section-start {
-  margin-top: 11px;
-}
-.navigation nav button.section-start::after {
-  position: absolute;
-  inset-inline: 12px;
-  top: -7px;
-  border-block-start: 1px solid var(--rail-line);
-  content: '';
 }
 .navigation nav button.active,
 .nav-bottom > button.active {
@@ -447,7 +451,7 @@ progress::-webkit-progress-value {
   align-items: center;
   gap: 8px 16px;
   padding: 8px 24px;
-  background: var(--workspace);
+  background: var(--analysis-surface);
   border-bottom: 1px solid var(--analysis-edge);
 }
 .toolbar-location,
@@ -1295,6 +1299,11 @@ main {
   grid-template-columns: minmax(0, 1fr);
   gap: clamp(14px, 1.4vw, 22px);
 }
+.overview-system > section + section {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--analysis-edge);
+}
 .overview-summary h2 {
   overflow-wrap: anywhere;
   margin-bottom: 16px;
@@ -1453,6 +1462,31 @@ main {
 .overview-summary .indexed-total {
   display: grid;
   gap: 4px;
+}
+.overview-summary .overview-counts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 14px;
+  gap: 8px;
+}
+.overview-summary .overview-counts > div {
+  display: grid;
+  gap: 4px;
+  padding-top: 8px;
+  border-top: 1px solid var(--analysis-edge);
+}
+.overview-counts dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--secondary);
+  font-size: 12px;
+}
+.overview-counts dt svg {
+  color: var(--accent);
+}
+.overview-counts dd {
+  font-size: 18px;
+  font-weight: 600;
 }
 .indexed-total dt {
   color: var(--secondary);
@@ -1872,6 +1906,9 @@ main {
   .overview-summary {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: stretch;
+  }
+  .overview-system {
+    grid-column: 1 / -1;
   }
 }
 @container overview-workspace (max-width: 559px) {
@@ -3896,6 +3933,7 @@ main {
 .map-workspace .storage-map {
   flex: 1 1 0;
   min-height: 234px;
+  container: explorer-map / inline-size;
 }
 .map-workspace .storage-map .storage-viewport {
   flex: 1;
@@ -3903,10 +3941,8 @@ main {
   min-height: 186px;
 }
 .map-workspace .storage-map-controls {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 4px 14px;
+  display: grid;
+  gap: 1px;
   flex-shrink: 0;
   padding: 0 0 8px;
   border: 0;
@@ -3915,19 +3951,40 @@ main {
   background: transparent;
 }
 .map-workspace .storage-map-toolbar {
-  display: contents;
+  padding: 0 0 4px;
+  border-bottom: 1px solid var(--analysis-edge);
+}
+.map-workspace .map-renderer-switch {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.map-workspace .map-renderer-option span {
+  border-radius: 6px;
 }
 .map-workspace .map-chart-actions {
   gap: 2px 5px;
-  margin-inline-start: 0;
+  margin-inline-start: auto;
 }
 .map-workspace .map-chart-actions button {
   min-height: 32px;
   padding-inline: 6px;
 }
 .map-workspace .storage-map-options {
-  margin-inline-start: auto;
+  margin-inline-start: 0;
   gap: 2px 8px;
+}
+@container explorer-map (min-width: 1120px) {
+  .map-workspace .storage-map-controls {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 14px;
+  }
+  .map-workspace .storage-map-toolbar {
+    padding: 0;
+    border-bottom: 0;
+  }
 }
 .map-workspace .map-summary {
   display: flex;

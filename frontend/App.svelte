@@ -117,6 +117,11 @@
     | { kind: 'ready'; folder: ScanFolder }
     | { kind: 'error'; message: string };
   const navigation = destinations.filter((item) => item.id !== 'settings');
+  const inspectionDestinations = new Set<View>(['overview', 'explorer', 'large']);
+  const navigationGroups = [
+    { label: 'Inspect', items: navigation.filter((item) => inspectionDestinations.has(item.id)) },
+    { label: 'Review', items: navigation.filter((item) => !inspectionDestinations.has(item.id)) },
+  ];
   let view = $state<View>('overview');
   const indexedView = $derived(view === 'overview' || view === 'explorer' || view === 'large');
   $effect(() => {
@@ -1691,19 +1696,23 @@
     >
     <div class="nav-scroll">
       <nav aria-label="Main navigation">
-        {#each navigation as item}
-          <button
-            class:active={view === item.id}
-            class:section-start={item.id === 'duplicates'}
-            title={item.label}
-            disabled={analysisBusy}
-            aria-label={item.label}
-            aria-current={view === item.id ? 'page' : undefined}
-            onclick={() => navigate(item.id)}
-          >
-            <Icon name={item.icon} size={20} />
-            {#if expanded}<span>{item.label}</span>{/if}
-          </button>
+        {#each navigationGroups as group (group.label)}
+          <div class="navigation-group" role="group" aria-label={group.label}>
+            {#if expanded}<span class="navigation-group-label" aria-hidden="true">{group.label}</span>{/if}
+            {#each group.items as item (item.id)}
+              <button
+                class:active={view === item.id}
+                title={item.label}
+                disabled={analysisBusy}
+                aria-label={item.label}
+                aria-current={view === item.id ? 'page' : undefined}
+                onclick={() => navigate(item.id)}
+              >
+                <Icon name={item.icon} size={20} />
+                {#if expanded}<span>{item.label}</span>{/if}
+              </button>
+            {/each}
+          </div>
         {/each}
       </nav>
       {#if expanded && volume?.accessible}<div class="drive-summary">

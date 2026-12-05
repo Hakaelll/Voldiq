@@ -226,7 +226,7 @@
 {/snippet}
 
 {#snippet indexedSummary()}
-  <section class="indexed-summary analysis-surface analysis-inset">
+  <section class="indexed-summary">
     <h2><Icon name="folder" size={16} />{directory && directory.entry.id !== 0 ? directory.entry.name : 'Indexed scope'}</h2>
     <dl>
       <div class="indexed-total">
@@ -236,9 +236,10 @@
     </dl>
     {#if directory}
       <span class="indexed-path" title={directory.path}>{directory.path}</span>
-      <p>
-        {types.total_files.toLocaleString()} files · {types.total_folders.toLocaleString()} folders
-      </p>
+      <dl class="overview-counts">
+        <div><dt><Icon name="file" size={14} />Files</dt><dd>{types.total_files.toLocaleString()}</dd></div>
+        <div><dt><Icon name="folder" size={14} />Folders</dt><dd>{types.total_folders.toLocaleString()}</dd></div>
+      </dl>
       <details class="index-source">
         <summary>{recorded ? 'Recorded · ' : ''}{indexStatus}</summary>
         <dl>
@@ -333,73 +334,75 @@
 {:else if section === 'summary'}
   <div class="overview-grid">
     <aside class="overview-summary" aria-label="Storage summary">
-      {#if directory && directory.entry.id !== 0}
-        {@render indexedSummary()}
-      {/if}
-      {#if volume?.accessible}
-        <section class="volume-summary analysis-surface analysis-inset">
-          <div class="summary-heading">
-            <h2><Icon name="disk" size={16} />Selected drive</h2>
-            <span title={volume.path}>{volume.name || volume.path}</span>
-          </div>
-          <div class="overview-volume-body">
-            {#if usedPercent !== null}<div
-                class="overview-volume-ring"
-                aria-hidden="true"
-                style:background={`conic-gradient(from -90deg, var(--chart-blue) 0%, var(--chart-violet) ${usedPercent}%, var(--paper) ${usedPercent}% 100%)`}
-              >
+      <div class="overview-system analysis-surface analysis-inset">
+        {#if directory && directory.entry.id !== 0}
+          {@render indexedSummary()}
+        {/if}
+        {#if volume?.accessible}
+          <section class="volume-summary">
+            <div class="summary-heading">
+              <h2><Icon name="disk" size={16} />Selected drive</h2>
+              <span title={volume.path}>{volume.name || volume.path}</span>
+            </div>
+            <div class="overview-volume-body">
+              {#if usedPercent !== null}<div
+                  class="overview-volume-ring"
+                  aria-hidden="true"
+                  style:background={`conic-gradient(from -90deg, var(--chart-blue) 0%, var(--chart-violet) ${usedPercent}%, var(--paper) ${usedPercent}% 100%)`}
+                >
+                  <div>
+                    <strong>{usedPercent.toFixed(0)}<small>%</small></strong><span>used</span>
+                  </div>
+                </div>{/if}
+              <dl>
                 <div>
-                  <strong>{usedPercent.toFixed(0)}<small>%</small></strong><span>used</span>
+                  <dt>Used on volume</dt>
+                  <dd title={space ? `${space.used} bytes` : undefined}>
+                    {space ? bytes(Number(space.used)) : 'Unavailable'}
+                  </dd>
                 </div>
-              </div>{/if}
-            <dl>
-              <div>
-                <dt>Used on volume</dt>
-                <dd title={space ? `${space.used} bytes` : undefined}>
-                  {space ? bytes(Number(space.used)) : 'Unavailable'}
-                </dd>
-              </div>
-              <div>
-                <dt>Free space</dt>
-                <dd title={space ? `${space.free} bytes` : undefined}>
-                  {space ? bytes(Number(space.free)) : 'Unavailable'}
-                </dd>
-              </div>
-              <div>
-                <dt>Total capacity</dt>
-                <dd title={space ? `${space.total} bytes` : undefined}>
-                  {space ? bytes(Number(space.total)) : 'Unavailable'}
-                </dd>
-              </div>
-            </dl>
-          </div>
-          <div class="volume-meter sr-only">
-            {#if usedPercent !== null && space}
-              <progress
-                aria-label="Volume space used"
-                value={Number(space.used)}
-                max={Number(space.total)}
-              ></progress>
-              <span>{usedPercent.toFixed(1)}%</span>
-            {:else}<span>Usage unavailable</span>{/if}
-          </div>
-          <div class="overview-volume-notes">
-            {#if callerSpace}<p title={`${callerSpace.available} bytes available to the caller`}>
-                Available to you · {bytes(Number(callerSpace.available))}
-              </p>{/if}
-            <p>{volumeObservationLabel(volume)}</p>
-          </div>
-          {#if onchoose && directory}{@render scanControls(directory.path)}{/if}
-        </section>
-      {:else if onchoose && directory}
-        <section class="analysis-surface analysis-inset">
-          <h2><Icon name="scan" size={16} />Scan a folder</h2>
-          {@render scanControls(directory.path)}
-        </section>
-      {/if}
-      {#if !directory || directory.entry.id === 0}
-        {@render indexedSummary()}
-      {/if}
+                <div>
+                  <dt>Free space</dt>
+                  <dd title={space ? `${space.free} bytes` : undefined}>
+                    {space ? bytes(Number(space.free)) : 'Unavailable'}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Total capacity</dt>
+                  <dd title={space ? `${space.total} bytes` : undefined}>
+                    {space ? bytes(Number(space.total)) : 'Unavailable'}
+                  </dd>
+                </div>
+              </dl>
+            </div>
+            <div class="volume-meter sr-only">
+              {#if usedPercent !== null && space}
+                <progress
+                  aria-label="Volume space used"
+                  value={Number(space.used)}
+                  max={Number(space.total)}
+                ></progress>
+                <span>{usedPercent.toFixed(1)}%</span>
+              {:else}<span>Usage unavailable</span>{/if}
+            </div>
+            <div class="overview-volume-notes">
+              {#if callerSpace}<p title={`${callerSpace.available} bytes available to the caller`}>
+                  Available to you · {bytes(Number(callerSpace.available))}
+                </p>{/if}
+              <p>{volumeObservationLabel(volume)}</p>
+            </div>
+            {#if onchoose && directory}{@render scanControls(directory.path)}{/if}
+          </section>
+        {:else if onchoose && directory}
+          <section>
+            <h2><Icon name="scan" size={16} />Scan a folder</h2>
+            {@render scanControls(directory.path)}
+          </section>
+        {/if}
+        {#if !directory || directory.entry.id === 0}
+          {@render indexedSummary()}
+        {/if}
+      </div>
       {#if reviewCleanupAvailable && indexId !== null && scopeId === 0 && directory?.entry.id === 0 && !provisional}
         {#key indexId}
           <OverviewCleanup {indexId} {paused} onreview={onreviewcleanup} />
@@ -459,19 +462,17 @@
       <section class="largest-panel analysis-surface analysis-inset">
         <div class="panel-heading">
           <h2><Icon name="list" size={16} />Largest items</h2>
-          <button
-            class="quiet-action"
-            disabled={!ranking.length}
-            onclick={() => onranklist(rankedKind)}>Browse ranking</button
-          >
-        </div>
-        <div class="section-navigation ranking-controls" role="group" aria-label="Ranked item type">
-          <button aria-pressed={rankedKind === 'file'} onclick={() => (rankedKind = 'file')}>
-            Files
-          </button>
-          <button aria-pressed={rankedKind === 'directory'} onclick={() => (rankedKind = 'directory')}>
-            Folders
-          </button>
+          <div class="ranking-actions">
+            <div class="ranking-controls" role="group" aria-label="Ranked item type">
+              <button aria-pressed={rankedKind === 'file'} onclick={() => (rankedKind = 'file')}>Files</button>
+              <button aria-pressed={rankedKind === 'directory'} onclick={() => (rankedKind = 'directory')}>Folders</button>
+            </div>
+            <button
+              class="quiet-action"
+              disabled={!ranking.length}
+              onclick={() => onranklist(rankedKind)}>Browse ranking</button
+            >
+          </div>
         </div>
         {#each ranking as { entry, path } (entry.id)}
           <button
@@ -581,10 +582,30 @@
 
 <style>
   .overview-sections {
-    margin-bottom: 26px;
+    margin-bottom: 18px;
+  }
+  .ranking-actions,
+  .ranking-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
   }
   .ranking-controls {
-    margin-bottom: 6px;
+    padding: 2px;
+    background: var(--surface);
+    border: 1px solid var(--analysis-edge);
+    border-radius: 8px;
+  }
+  .ranking-controls button {
+    min-height: 28px;
+    padding: 3px 8px;
+    color: var(--secondary);
+    font-size: 12px;
+  }
+  .ranking-controls button[aria-pressed='true'] {
+    background: var(--selected);
+    color: var(--text);
   }
   .ranking-empty {
     color: var(--secondary);

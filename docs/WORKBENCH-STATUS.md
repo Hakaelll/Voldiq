@@ -1,5 +1,9 @@
 # Storage workbench status
 
+## First-scan workspace and analytical layout
+
+The application groups sidebar destinations under Inspect and Review. The first-scan workspace places scan actions and the selected drive gauge on a shared surface. The dashboard combines volume readings, scan actions and indexed file and folder counts in one panel, leaving the wider column for the file-type chart and ranked results. Ranking switches sit beside the heading. The Explorer toolbar groups chart types and primary actions separately from gestures and settings when available width is limited. [TreeMap desktop references](https://github.com/Prithvi-Web/TreeMap-Disk-Visualizer#readme)
+
 ## Units in space diagnosis and history
 
 Space account formats exact byte strings in the desktop's selected units. MCP clients can request binary or decimal labels for scoped space measurements, capture comparisons and trend pages. Signed changes preserve their direction. Page order, exact byte fields, forecast availability and authorization remain as recorded.

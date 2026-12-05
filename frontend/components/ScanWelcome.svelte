@@ -148,21 +148,24 @@
 <style>
   .scan-welcome {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(266px, 370px);
-    align-items: start;
-    max-width: 1140px;
-    gap: clamp(22px, 4vw, 66px);
-    padding-block: 10px 28px;
+    grid-template-columns: minmax(0, 1.1fr) minmax(260px, 1fr);
+    align-items: stretch;
+    gap: clamp(16px, 3vw, 42px);
+    padding: clamp(20px, 3vw, 44px);
+    border: 1px solid var(--analysis-edge);
+    border-radius: var(--analysis-radius);
+    background: var(--analysis-surface);
   }
   .scan-welcome:not(:has(.welcome-drive)) {
     grid-template-columns: minmax(0, 1fr);
   }
   .welcome-drive {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     min-width: 0;
-    padding: 20px;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    background: color-mix(in srgb, var(--chart-violet) 5%, var(--surface));
+    padding: 0 0 0 clamp(16px, 3vw, 42px);
+    border-inline-start: 1px solid var(--analysis-edge);
   }
   header {
     display: flex;
@@ -190,7 +193,7 @@
     grid-template-columns: repeat(auto-fit, minmax(min(112px, 100%), 1fr));
     align-items: center;
     gap: 18px;
-    margin-top: 22px;
+    margin-top: 24px;
   }
   .drive-measurements > p {
     grid-column: 1 / -1;
@@ -200,7 +203,7 @@
     gap: 10px;
   }
   .drive-ring {
-    width: min(100%, 152px);
+    width: min(100%, 180px);
     aspect-ratio: 1;
     border-radius: 50%;
     padding: 9px;
@@ -209,11 +212,7 @@
   .drive-ring > div {
     height: 100%;
     border-radius: 50%;
-    background: radial-gradient(
-      circle at 40% 20%,
-      color-mix(in srgb, var(--chart-violet) 15%, var(--canvas)),
-      var(--canvas) 76%
-    );
+    background: var(--analysis-surface);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -240,8 +239,11 @@
     gap: 8px;
   }
   dl > div {
-    display: grid;
-    gap: 2px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 3px 8px;
   }
   dt {
     color: var(--secondary);
@@ -256,9 +258,9 @@
     min-width: 0;
   }
   .welcome-start > h2 {
-    font-size: 36px;
+    font-size: clamp(32px, 3.2vw, 48px);
     line-height: 1.12;
-    font-weight: 450;
+    font-weight: 650;
     letter-spacing: -0.035em;
     margin-bottom: 14px;
   }
@@ -305,7 +307,7 @@
   .welcome-recent {
     width: 100%;
     max-width: 400px;
-    margin-top: 30px;
+    margin-top: 22px;
   }
   h3 {
     margin: 0 0 10px;
@@ -337,17 +339,18 @@
       opacity: 1;
     }
   }
-  @media (max-width: 1000px) {
+  @media (max-width: 1050px) {
     .scan-welcome {
       grid-template-columns: minmax(0, 1fr);
-      gap: 24px;
-      padding-block: 6px 24px;
+      gap: 20px;
     }
     .welcome-start > h2 {
       font-size: 31px;
     }
     .welcome-drive {
-      padding: 16px 18px;
+      padding: 18px 0 0;
+      border-inline-start: 0;
+      border-block-start: 1px solid var(--analysis-edge);
     }
   }
 </style>
