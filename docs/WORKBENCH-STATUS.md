@@ -1,5 +1,9 @@
 # Storage workbench status
 
+## Units in space diagnosis and history
+
+Space account formats exact byte strings in the desktop's selected units. MCP clients can request binary or decimal labels for scoped space measurements, capture comparisons and trend pages. Signed changes preserve their direction. Page order, exact byte fields, forecast availability and authorization remain as recorded.
+
 ## Sparse and compressed file diagnosis
 
 Inspect file can read the Windows compression and sparse flags from an identity-checked local file with metadata-only access. The result records when the flags were read. Space account reports how many comparable indexed files have lower measured allocation than logical size, together with the byte difference. The sample excludes hard-linked and cloud files. The difference stays separate from the volume residual and does not identify a cause or estimate reclaimed space. Detailed saved captures compute the same comparison from stored evidence. [Windows file attributes](https://learn.microsoft.com/en-us/windows/win32/fileio/file-attribute-constants)

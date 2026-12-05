@@ -527,12 +527,14 @@ async fn official_sdk_client_negotiates_stdio_and_checks_authorization_on_every_
     let space = call(
         &client,
         "voldiq_space_account",
-        json!({"snapshot_id":snapshot}),
+        json!({"snapshot_id":snapshot,"display_units":"decimal"}),
     )
     .await;
     assert_ne!(space.is_error, Some(true));
     let space = space.structured_content.unwrap();
     assert_eq!(space["result"]["indexed"]["logical_paths"], "11");
+    assert_eq!(space["result"]["display"]["units"], "decimal");
+    assert_eq!(space["result"]["display"]["logical_paths"], "11 B");
     assert_eq!(space["result"]["indexed"]["snapshot"], snapshot);
     assert_eq!(space["result"]["volume"], json!({"kind":"scoped_only"}));
     assert_eq!(
@@ -643,11 +645,13 @@ async fn official_sdk_client_negotiates_stdio_and_checks_authorization_on_every_
     let second = call(
         &client,
         "voldiq_trend",
-        json!({"snapshot_id":later,"offset":1}),
+        json!({"snapshot_id":later,"offset":1,"display_units":"decimal"}),
     )
     .await;
     let second = &second.structured_content.unwrap()["result"];
     assert_eq!(second["points"][0]["delta"], "5");
+    assert_eq!(second["display"]["points"][0]["delta"], "5 B");
+    assert!(second["display"]["forecast"].is_null());
     assert_eq!(second["points"][0]["previous"], snapshot);
     assert!(second["next_offset"].is_null());
     let anchored = call(&client, "voldiq_trend", json!({"snapshot_id":snapshot})).await;
@@ -698,12 +702,21 @@ async fn official_sdk_client_negotiates_stdio_and_checks_authorization_on_every_
     let compared = call(
         &client,
         "voldiq_compare",
-        json!({"before":snapshot,"after":later,"limit":200}),
+        json!({"before":snapshot,"after":later,"limit":200,"display_units":"binary"}),
     )
     .await;
     assert_ne!(compared.is_error, Some(true));
     let compared = compared.structured_content.unwrap();
     assert_eq!(compared["result"]["delta"], 5);
+    assert_eq!(compared["result"]["display"]["delta"], "5 B");
+    assert_eq!(
+        compared["result"]["display"]["file_changes"]["added"],
+        "5 B"
+    );
+    assert_eq!(
+        compared["result"]["display"]["changes"][0]["path_id"],
+        compared["result"]["changes"][0]["path_id"]
+    );
     assert_eq!(compared["result"]["accounting"], "compatible");
     assert_eq!(compared["result"]["coverage_complete"], true);
     assert_eq!(compared["result"]["file_changes"]["added"]["logical"], 5);

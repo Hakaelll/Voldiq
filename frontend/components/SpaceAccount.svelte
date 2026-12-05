@@ -8,7 +8,6 @@
     type SpaceResidual,
   } from '../lib/space-account';
   import type { IndexId } from '../lib/index-context';
-  import { bytes } from '../lib/types';
   import { formatStorageBytes } from '../lib/storage-units';
   import { utcDate } from '../lib/history-activity';
   let { indexId, paused }: { indexId: IndexId; paused: boolean } = $props();
@@ -43,8 +42,12 @@
     partial_volume_index: 'Whole-volume use minus the recorded subset of file allocation.',
     full_volume_index: 'Whole-volume use minus known file allocation across the volume index.',
   };
-  const signed = (value: string) =>
-    `${Number(value) < 0 ? '−' : Number(value) > 0 ? '+' : ''}${bytes(Math.abs(Number(value)))}`;
+  const signed = (value: string) => {
+    const observed = BigInt(value);
+    return observed < 0n
+      ? `−${formatStorageBytes(-observed)}`
+      : `${observed > 0n ? '+' : ''}${formatStorageBytes(observed)}`;
+  };
   $effect(() => {
     void retry;
     if (!expanded) {
@@ -123,7 +126,7 @@
                 : undefined}
             >
               {report.indexed.allocation.kind === 'measured'
-                ? bytes(Number(report.indexed.allocation.known))
+                ? formatStorageBytes(report.indexed.allocation.known)
                 : 'Unavailable'}
               {#if report.indexed.allocation.kind === 'measured' && !report.indexed.allocation.complete}
                 <small>Partial allocation evidence</small>
@@ -133,7 +136,7 @@
           <div>
             <dt>Observed volume used</dt>
             <dd title={measurement ? `${measurement.used} bytes` : undefined}>
-              {measurement ? bytes(Number(measurement.used)) : 'Unavailable'}
+              {measurement ? formatStorageBytes(measurement.used) : 'Unavailable'}
             </dd>
           </div>
           <div>
@@ -176,7 +179,7 @@
               .indexed.errors} access issues</span
           >
           <span title={`${report.indexed.logical_paths} logical path bytes`}
-            >Logical path total · {bytes(Number(report.indexed.logical_paths))}</span
+            >Logical path total · {formatStorageBytes(report.indexed.logical_paths)}</span
           >
         </div>
         <details>
@@ -188,7 +191,7 @@
                 {#if report.recycle_bin.kind === 'observed'}
                   <dd title={`${report.recycle_bin.size} bytes reported by Windows`}>
                     {report.recycle_bin.items.toLocaleString()} {report.recycle_bin.items === 1 ? 'item' : 'items'}
-                    · {bytes(Number(report.recycle_bin.size))}
+                    · {formatStorageBytes(report.recycle_bin.size)}
                     <small>{report.recycle_bin.drive} · {report.recycle_bin.observed_at === null
                       ? 'Observation date unavailable'
                       : utcDate(report.recycle_bin.observed_at)}</small>
@@ -203,9 +206,7 @@
             <div>
               <dt>Cloud file placeholder paths</dt>
               <dd title={`${report.indexed.cloud_logical_paths} logical bytes`}>
-                {report.indexed.cloud_file_paths.toLocaleString()} · {bytes(
-                  Number(report.indexed.cloud_logical_paths),
-                )} logical
+                {report.indexed.cloud_file_paths.toLocaleString()} · {formatStorageBytes(report.indexed.cloud_logical_paths)} logical
               </dd>
             </div>
             <div>
@@ -233,7 +234,7 @@
             </div>
             {#if caller}<div>
                 <dt>Available to you</dt>
-                <dd title={`${caller.available} bytes`}>{bytes(Number(caller.available))}</dd>
+                <dd title={`${caller.available} bytes`}>{formatStorageBytes(caller.available)}</dd>
               </div>{/if}
             {#if caller && !measurement}<div>
                 <dt>Availability measured</dt>
@@ -242,24 +243,24 @@
             {#if measurement}
               <div>
                 <dt>Volume free</dt>
-                <dd title={`${measurement.free} bytes`}>{bytes(Number(measurement.free))}</dd>
+                <dd title={`${measurement.free} bytes`}>{formatStorageBytes(measurement.free)}</dd>
               </div>
               <div>
                 <dt>Reserved space reported by Windows</dt>
                 <dd title={`${measurement.reserved} bytes`}>
-                  {bytes(Number(measurement.reserved))}
+                  {formatStorageBytes(measurement.reserved)}
                 </dd>
               </div>
               <div>
                 <dt>Storage reserve, included in reserved space</dt>
                 <dd title={`${measurement.storage_reserve} bytes`}>
-                  {bytes(Number(measurement.storage_reserve))}
+                  {formatStorageBytes(measurement.storage_reserve)}
                 </dd>
               </div>
               <div>
                 <dt>Pool space unavailable</dt>
                 <dd title={`${measurement.pool_unavailable} bytes`}>
-                  {bytes(Number(measurement.pool_unavailable))}
+                  {formatStorageBytes(measurement.pool_unavailable)}
                 </dd>
               </div>
             {/if}
