@@ -6,6 +6,8 @@ Applications associates a recognized Windows Firefox registration with its curre
 
 The retained Windows history test exercises owned data and cache files, same-name paths outside the registered profile, coincident directory claims and reopening saved totals. Actual Firefox installations and populated native interaction remain manual.
 
+Source `6475deb` passed six project checks and eight behavior tests. The portable Windows preview opened a generated fixture with 200704 bytes of Roaming data and 131072 bytes of Local cache. The x64 installer measures 12220332 bytes. Cleanup removed 3105082580 logical bytes from inactive build artifacts and the preview stayed open.
+
 ## Workspace layout refinement
 
 Overview groups the folder picker with the drive reading, gives the analytical column more room and adapts to the width left after the sidebar. File types use a compact legend and an explicit empty state. Rankings use shorter rows, while Explorer uses a flat map toolbar. The dark theme uses a quieter workspace background.
