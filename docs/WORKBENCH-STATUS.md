@@ -4,6 +4,8 @@
 
 The application groups sidebar destinations under Inspect and Review. The first-scan workspace places scan actions and the selected drive gauge on a shared surface. The dashboard combines volume readings, scan actions and indexed file and folder counts in one panel, leaving the wider column for the file-type chart and ranked results. Ranking switches sit beside the heading. The Explorer toolbar groups chart types and primary actions separately from gestures and settings when available width is limited. [TreeMap desktop references](https://github.com/Prithvi-Web/TreeMap-Disk-Visualizer#readme)
 
+Source `6ce244b` passed the six project checks and eight retained behavior tests. A before-and-after Svelte fixture verified populated and empty summaries, long paths and folder controls. The Windows preview opened with two generated captures and stayed open after removing 3106860948 logical bytes of inactive build artifacts. The x64 installer measures 12225345 bytes. Populated native visual review and Windows scaling remain manual.
+
 ## Units in space diagnosis and history
 
 Space account formats exact byte strings in the desktop's selected units. MCP clients can request binary or decimal labels for scoped space measurements, capture comparisons and trend pages. Signed changes preserve their direction. Page order, exact byte fields, forecast availability and authorization remain as recorded.
