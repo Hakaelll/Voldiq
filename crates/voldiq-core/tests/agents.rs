@@ -215,6 +215,15 @@ fn scopes_reject_siblings_exclusions_missing_paths_and_changed_roots_without_dis
             // Replace the indexed identity while keeping the same path and logical length.
             std::fs::rename(&download, allowed.join("original-download.html")).unwrap();
             std::fs::write(&download, markup).unwrap();
+            assert!(
+                inspect(
+                    &index,
+                    id("download.html"),
+                    Request::StorageAttributes,
+                    &cancel
+                )
+                .is_err()
+            );
             assert!(inspect(&index, id("download.html"), Request::Preview, &cancel).is_err());
             use voldiq_core::inspection::file_use::Target;
             assert!(Target::from_index(&index, id("AUTH.JSON")).is_err());

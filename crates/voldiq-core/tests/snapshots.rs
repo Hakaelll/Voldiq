@@ -40,6 +40,8 @@ mod space_comparison_fixture;
 #[test]
 fn history_survives_restart_and_compares_actual_directory_changes() {
     space_comparison_fixture::preserve_space_comparison_scope_and_dates();
+    #[cfg(windows)]
+    space_comparison_fixture::observe_owned_sparse_file();
     package_layout_fixture::classify_install_markers_with_scoped_package_evidence();
     #[cfg(windows)]
     firefox_fixture::account_for_default_firefox_disk_cache();

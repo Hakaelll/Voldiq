@@ -7,7 +7,7 @@
     type FileUseReport,
     type InspectionRequest,
   } from '../lib/queries';
-  import { bytes, type NodeId } from '../lib/types';
+  import { bytes, date, type NodeId } from '../lib/types';
   import VideoCompression from './VideoCompression.svelte';
 
   let {
@@ -29,6 +29,7 @@
   let loading = $state<InspectionRequest | null>(null);
   let problem = $state('');
   let fileUse = $state<FileUseReport | 'cancelled' | null>(null);
+  let storage = $state<Extract<FileInspection, { kind: 'storage_attributes' }> | null>(null);
   let checkFileUse = $state<HTMLButtonElement>();
   let archiveOffset = $state(0);
   const archivePage = 24;
@@ -73,6 +74,7 @@
       url = null;
     }
     if (inspection === 'file_use') fileUse = null;
+    if (inspection === 'storage_attributes') storage = null;
     const request = inspectionQueries.request({ indexId, id, inspection });
     cancel = request.cancel;
     try {
@@ -84,6 +86,7 @@
       }
       if (inspection === 'preview') preview = result;
       else if (result.kind === 'file_use') fileUse = result.report;
+      else if (result.kind === 'storage_attributes') storage = result;
       else if (result.kind === 'download_url') url = result.url;
       else source = result;
     } catch (error) {
@@ -111,6 +114,11 @@
         class="quiet-action"
         disabled={paused || loading !== null}
         onclick={() => inspect('download_source')}>Check download source</button
+      >
+      <button
+        class="quiet-action"
+        disabled={paused || loading !== null}
+        onclick={() => inspect('storage_attributes')}>Check storage attributes</button
       >
     {/if}
     <button
@@ -151,6 +159,13 @@
 {/snippet}
 
 {#snippet filePreviews()}
+  {#if storage}
+    <dl class="storage-attributes" aria-label="Windows storage attributes">
+      <div><dt>File system compression</dt><dd>{storage.compressed ? 'Present' : 'Absent'}</dd></div>
+      <div><dt>Sparse file flag</dt><dd>{storage.sparse ? 'Present' : 'Absent'}</dd></div>
+    </dl>
+    <p role="status">Windows attributes observed {date(storage.observed_at)}.</p>
+  {/if}
   {#if source?.kind === 'download_source'}
     <div class="download-source">
       <p>Recorded domain <strong>{source.domain}</strong></p>
@@ -289,6 +304,22 @@
   }
   .inspection-actions button {
     padding-inline: 6px;
+  }
+  .storage-attributes {
+    margin: 10px 0 0;
+    padding-block: 4px;
+    border-bottom: 1px solid var(--border);
+  }
+  .storage-attributes > div {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    padding-block: 4px;
+  }
+  .storage-attributes dd {
+    margin: 0;
+    font-weight: 600;
   }
   .download-source,
   .text-preview,

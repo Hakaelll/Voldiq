@@ -30,6 +30,7 @@ pub fn preserve_space_comparison_scope_and_dates() {
             known_file_records: 1,
             unknown_file_records: 0,
         },
+        below_logical: None,
         file_paths: 1,
         errors: 0,
         hardlink_paths: 0,
@@ -125,4 +126,72 @@ pub fn preserve_space_comparison_scope_and_dates() {
             reason: ResidualReason::VolumeMismatch
         }
     ));
+}
+
+#[cfg(windows)]
+pub(super) fn observe_owned_sparse_file() {
+    use std::{fs, os::windows::io::AsRawHandle, ptr::null_mut, sync::atomic::AtomicBool};
+    use voldiq_core::{
+        inspection::{Inspection, Request, inspect},
+        snapshots::Store,
+    };
+    use windows_sys::Win32::System::{IO::DeviceIoControl, Ioctl::FSCTL_SET_SPARSE};
+
+    let fixture = tempfile::tempdir().unwrap();
+    let folder = fixture.path().join("files");
+    fs::create_dir(&folder).unwrap();
+    let path = folder.join("sparse.bin");
+    let file = fs::File::create(&path).unwrap();
+    let mut returned = 0;
+    // The control is issued only on the newly created fixture file.
+    assert_ne!(
+        unsafe {
+            DeviceIoControl(
+                file.as_raw_handle(),
+                FSCTL_SET_SPARSE,
+                std::ptr::null(),
+                0,
+                null_mut(),
+                0,
+                &mut returned,
+                null_mut(),
+            )
+        },
+        0,
+        "{}",
+        std::io::Error::last_os_error()
+    );
+    let logical = 4 * 1024 * 1024;
+    file.set_len(logical).unwrap();
+    drop(file);
+
+    let cancel = AtomicBool::new(false);
+    let index = super::capture(&folder);
+    let file = index
+        .entries
+        .iter()
+        .find(|entry| entry.name == "sparse.bin")
+        .unwrap();
+    assert!(
+        matches!(inspect(&index, file.id, Request::StorageAttributes, &cancel).unwrap(),
+        Some(Inspection::StorageAttributes { sparse: true, observed_at, .. }) if observed_at > 0)
+    );
+    let expected = logical - voldiq_core::windows::identity(&path).unwrap().allocated;
+    assert!(expected > 0);
+    let assert_gap = |index| {
+        let report = voldiq_core::space::summarize(index, &cancel)
+            .unwrap()
+            .unwrap();
+        let sample = report.below_logical.unwrap();
+        assert_eq!(
+            (sample.compared_files, sample.files, sample.bytes.0),
+            (1, 1, expected)
+        );
+    };
+    assert_gap(&index);
+    let mut store = Store::open(&fixture.path().join("storage.sqlite")).unwrap();
+    let snapshot = store.save(&index, &cancel, &[]).unwrap();
+    let reopened = store.load(snapshot, &cancel).unwrap();
+    assert_gap(&reopened);
+    assert!(inspect(&reopened, file.id, Request::StorageAttributes, &cancel).is_err());
 }

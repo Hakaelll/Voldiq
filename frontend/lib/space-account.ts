@@ -28,6 +28,7 @@ export interface IndexedSpace {
   logical_paths: string;
   recorded_allocation: string;
   allocation: IndexedAllocation;
+  below_logical: { compared_files: number; files: number; bytes: string } | null;
   file_paths: number;
   errors: number;
   hardlink_paths: number;

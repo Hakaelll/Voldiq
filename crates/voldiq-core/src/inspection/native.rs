@@ -3,9 +3,13 @@ use crate::{Entry, Error, Kind, NodeId, Result, index::Index, windows};
 use std::{
     fs::File,
     io::Read,
+    os::windows::fs::MetadataExt,
     sync::atomic::{AtomicBool, Ordering},
 };
 use windows::cleanup_io::{LeafAccess, open_download_stream, open_leaf};
+use windows_sys::Win32::Storage::FileSystem::{
+    FILE_ATTRIBUTE_COMPRESSED, FILE_ATTRIBUTE_SPARSE_FILE,
+};
 
 mod preview;
 pub(crate) mod video;
@@ -30,12 +34,25 @@ pub(super) fn inspect(
     let parent = checked_parent(index, entry, &path)?;
     let directory = parent.directory_handle()?;
     let name = path.file_name().ok_or_else(changed)?;
-    let file = open_leaf(directory, name, LeafAccess::Retain)?;
+    let access = if matches!(request, Request::StorageAttributes) {
+        LeafAccess::InspectMetadata
+    } else {
+        LeafAccess::Retain
+    };
+    let file = open_leaf(directory, name, access)?;
     verify(&file, entry, true)?;
     if cancel.load(Ordering::Relaxed) {
         return Ok(None);
     }
     let result = match request {
+        Request::StorageAttributes => {
+            let attributes = file.metadata()?.file_attributes();
+            Inspection::StorageAttributes {
+                sparse: attributes & FILE_ATTRIBUTE_SPARSE_FILE != 0,
+                compressed: attributes & FILE_ATTRIBUTE_COMPRESSED != 0,
+                observed_at: crate::snapshots::schedule::time_now()?,
+            }
+        }
         Request::Preview => match super::archive::Format::of(&path) {
             Some(format) => {
                 Inspection::Archive(super::archive::read(&file, entry.logical, format, cancel)?)

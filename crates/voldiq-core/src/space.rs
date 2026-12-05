@@ -9,14 +9,14 @@ mod reconcile;
 pub mod system;
 use crate::{Error, Result};
 pub use reconcile::{
-    Accounting, Allocation, AllocationEvidence, AllocationReason, ComparisonBasis, ComparisonScope,
-    ComparisonTime, Coverage, Indexed, Report, Residual, ResidualReason, VolumeContext,
-    read_desktop, summarize,
+    Accounting, Allocation, AllocationEvidence, AllocationReason, BelowLogical, ComparisonBasis,
+    ComparisonScope, ComparisonTime, Coverage, Indexed, Report, Residual, ResidualReason,
+    VolumeContext, read_desktop, summarize,
 };
 use serde::{Deserialize, Serialize, Serializer};
 use std::path::Path;
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Bytes(pub u64);
 impl Serialize for Bytes {
     fn serialize<S: Serializer>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error> {

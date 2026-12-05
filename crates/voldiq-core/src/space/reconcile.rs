@@ -53,6 +53,14 @@ pub struct AllocationEvidence {
     known: u64,
     known_files: u64,
     unknown_files: u64,
+    below_logical: BelowLogical,
+}
+
+#[derive(Clone, Copy, Default, Debug, Serialize)]
+pub struct BelowLogical {
+    pub compared_files: u64,
+    pub files: u64,
+    pub bytes: Bytes,
 }
 
 impl AllocationEvidence {
@@ -69,6 +77,20 @@ impl AllocationEvidence {
                 .checked_add(entry.allocated)
                 .ok_or_else(|| Error::Invalid("Indexed allocation overflow.".into()))?;
             self.known_files += 1;
+            if !entry.hard_link && entry.cloud == crate::cloud::CloudState::NotPlaceholder {
+                self.below_logical.compared_files += 1;
+                if let Some(gap) = entry
+                    .logical
+                    .checked_sub(entry.allocated)
+                    .filter(|gap| *gap > 0)
+                {
+                    self.below_logical.files += 1;
+                    self.below_logical.bytes.0 =
+                        self.below_logical.bytes.0.checked_add(gap).ok_or_else(|| {
+                            Error::Invalid("Logical allocation difference overflow.".into())
+                        })?;
+                }
+            }
         } else {
             self.unknown_files += 1;
         }
@@ -89,6 +111,7 @@ pub struct Indexed {
     pub logical_paths: Bytes,
     pub recorded_allocation: Bytes,
     pub allocation: Allocation,
+    pub below_logical: Option<BelowLogical>,
     pub file_paths: u64,
     pub errors: u64,
     pub hardlink_paths: u64,
@@ -290,6 +313,7 @@ pub fn summarize(index: &Index, cancelled: &AtomicBool) -> Result<Option<Indexed
         known,
         known_files,
         unknown_files,
+        below_logical,
     } = evidence;
     let allocation = match accounting {
         Accounting::Unknown => Allocation::Unavailable {
@@ -333,6 +357,9 @@ pub fn summarize(index: &Index, cancelled: &AtomicBool) -> Result<Option<Indexed
     if cancelled.load(Ordering::Relaxed) {
         return Ok(None);
     }
+    let below_logical = matches!(allocation, Allocation::Measured { .. })
+        .then_some(below_logical)
+        .filter(|value| value.compared_files > 0);
     Ok(Some(Indexed {
         root: index.root.clone(),
         snapshot: index.snapshot_id,
@@ -347,6 +374,7 @@ pub fn summarize(index: &Index, cancelled: &AtomicBool) -> Result<Option<Indexed
         logical_paths: Bytes(root.logical),
         recorded_allocation: Bytes(root.allocated),
         allocation,
+        below_logical,
         file_paths: root.files,
         errors: index.error_count,
         hardlink_paths: hardlinks,

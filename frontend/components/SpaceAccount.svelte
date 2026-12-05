@@ -9,6 +9,7 @@
   } from '../lib/space-account';
   import type { IndexId } from '../lib/index-context';
   import { bytes } from '../lib/types';
+  import { formatStorageBytes } from '../lib/storage-units';
   import { utcDate } from '../lib/history-activity';
   let { indexId, paused }: { indexId: IndexId; paused: boolean } = $props();
   type Model =
@@ -219,6 +220,17 @@
                 <dt>File records without known allocation</dt>
                 <dd>{report.indexed.allocation.unknown_file_records.toLocaleString()}</dd>
               </div>{/if}
+            <div>
+              <dt>Files with allocation below logical size</dt>
+              {#if report.indexed.below_logical}
+                {@const sample = report.indexed.below_logical}
+                <dd title={`${sample.bytes} bytes below logical size across matching files`}>
+                  {sample.files.toLocaleString()} of {sample.compared_files.toLocaleString()}
+                  · {formatStorageBytes(sample.bytes)} difference
+                  <small>Comparable local files with one link and measured allocation</small>
+                </dd>
+              {:else}<dd>Unavailable</dd>{/if}
+            </div>
             {#if caller}<div>
                 <dt>Available to you</dt>
                 <dd title={`${caller.available} bytes`}>{bytes(Number(caller.available))}</dd>
@@ -264,7 +276,7 @@
             containing drive. Those items and recovery copies may already be included in indexed
             allocation. The difference uses only volume-used bytes and known indexed allocation.
           </p>
-          <p>For a live file, open Inspect file and choose Check file use for a Windows observation.</p>
+          <p>Inspect a live file to check Windows storage attributes or find processes using its name.</p>
         </details>
       {/if}
     </div>{/if}

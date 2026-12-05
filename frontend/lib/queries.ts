@@ -57,7 +57,12 @@ export const overviewCleanupQueries = createQueryRunner<
     invoke<void>('cancel_query', { epoch: await querySession(), family, requestId }),
 });
 
-export type InspectionRequest = 'preview' | 'download_source' | 'download_url' | 'file_use';
+export type InspectionRequest =
+  | 'preview'
+  | 'download_source'
+  | 'download_url'
+  | 'file_use'
+  | 'storage_attributes';
 
 export type FileUseReport =
   | { kind: 'observed'; applications: { pid: number; name: string }[] }
@@ -65,6 +70,7 @@ export type FileUseReport =
   | { kind: 'windows_error'; code: number };
 
 export type FileInspection =
+  | { kind: 'storage_attributes'; sparse: boolean; compressed: boolean; observed_at: number }
   | { kind: 'metadata' | 'download_unavailable'; reason: string }
   | { kind: 'text'; text: string; truncated: boolean }
   | { kind: 'image'; width: number; height: number; png: string }

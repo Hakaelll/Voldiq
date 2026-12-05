@@ -66,6 +66,7 @@ pub(crate) fn reopen_directory(directory: &File, access: u32) -> Result<File> {
 }
 
 pub(crate) enum LeafAccess {
+    InspectMetadata,
     Remove,
     Retain,
     CompareAndRemove,
@@ -73,6 +74,7 @@ pub(crate) enum LeafAccess {
 
 pub(crate) fn open_leaf(parent: &File, name: &OsStr, access: LeafAccess) -> Result<File> {
     let access = match access {
+        LeafAccess::InspectMetadata => FILE_READ_ATTRIBUTES,
         LeafAccess::Remove => FILE_READ_ATTRIBUTES | DELETE,
         LeafAccess::Retain => FILE_READ_ATTRIBUTES | FILE_READ_DATA,
         LeafAccess::CompareAndRemove => FILE_READ_ATTRIBUTES | FILE_READ_DATA | DELETE,

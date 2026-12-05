@@ -8,11 +8,17 @@ pub enum Request {
     Preview,
     DownloadSource,
     DownloadUrl,
+    StorageAttributes,
 }
 
 #[derive(Serialize)]
 #[serde(tag = "kind", rename_all = "snake_case")]
 pub enum Inspection {
+    StorageAttributes {
+        sparse: bool,
+        compressed: bool,
+        observed_at: i64,
+    },
     Metadata {
         reason: &'static str,
     },

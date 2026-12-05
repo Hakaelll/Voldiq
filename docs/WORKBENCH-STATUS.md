@@ -1,5 +1,9 @@
 # Storage workbench status
 
+## Sparse and compressed file diagnosis
+
+Inspect file can read the Windows compression and sparse flags from an identity-checked local file with metadata-only access. The result records when the flags were read. Space account reports how many comparable indexed files have lower measured allocation than logical size, together with the byte difference. The sample excludes hard-linked and cloud files. The difference stays separate from the volume residual and does not identify a cause or estimate reclaimed space. Detailed saved captures compute the same comparison from stored evidence. [Windows file attributes](https://learn.microsoft.com/en-us/windows/win32/fileio/file-attribute-constants)
+
 ## Firefox profile data and cache
 
 Applications associates a recognized Windows Firefox registration with its current-user Roaming profile as Data and with the Local disk-cache subtree as Cache. Both locations require an indexed directory identity. A coincident native identity with conflicting classifications is Unknown. The application detail uses solid category markers for measurements and outlines for unavailable categories. [Mozilla's Windows profile locations](https://support.mozilla.org/en-US/kb/profiles-where-firefox-stores-user-data)
