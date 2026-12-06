@@ -2532,6 +2532,7 @@ fn history_survives_restart_and_compares_actual_directory_changes() {
     }
     let comparison = store.compare(before, after, 0, 200).unwrap();
     assert!(comparison.reliable);
+    assert!((comparison.relative_percent.unwrap() - 84.848_484_848).abs() < 1e-8);
     assert!(
         store
             .compare_cancellable(-1, -2, 0, 10, &AtomicBool::new(true))
@@ -2834,12 +2835,9 @@ fn history_survives_restart_and_compares_actual_directory_changes() {
         serde_json::to_value(&partial).unwrap()["before"]["presence"],
         "not_observed"
     );
-    assert!(
-        !store
-            .compare(before, third, 0, 10)
-            .unwrap()
-            .coverage_complete
-    );
+    let partial = store.compare(before, third, 0, 10).unwrap();
+    assert!(!partial.coverage_complete);
+    assert_eq!(partial.relative_percent, None);
     connection
         .execute(
             "UPDATE snapshots SET accounting_version=99 WHERE id=?1",

@@ -1,5 +1,9 @@
 # Storage workbench status
 
+## Snapshot controls and relative changes
+
+History gives the main toolbar one detailed-save action and keeps summary saves, storage maintenance and retention under Options. Captures and comparison share a row when the available content width can accommodate both. Capture comparisons report a relative percentage for complete, compatible captures with a positive earlier size. The percentage uses the shared snapshot service and is available in desktop, CLI and MCP.
+
 ## First-scan workspace and analytical layout
 
 The application groups sidebar destinations under Inspect and Review. The first-scan workspace places scan actions and the selected drive gauge on a shared surface. The dashboard combines volume readings, scan actions and indexed file and folder counts in one panel, leaving the wider column for the file-type chart and ranked results. Ranking switches sit beside the heading. The Explorer toolbar groups chart types and primary actions separately from gestures and settings when available width is limited. [TreeMap desktop references](https://github.com/Prithvi-Web/TreeMap-Disk-Visualizer#readme)

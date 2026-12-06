@@ -136,6 +136,7 @@ pub struct Comparison {
     pub before: i64,
     pub after: i64,
     pub delta: i64,
+    pub relative_percent: Option<f64>,
     pub reliable: bool,
     pub coverage_complete: bool,
     pub accounting: Accounting,
@@ -1089,11 +1090,13 @@ impl Store {
         if cancel.load(Ordering::Relaxed) {
             return Ok(None);
         }
+        let reliable = coverage_complete && accounting == Accounting::Compatible;
         Ok(Some(Comparison {
             before,
             after,
             delta: signed_delta(old_size, new_size)?,
-            reliable: coverage_complete && accounting == Accounting::Compatible,
+            relative_percent: relative_percent(old_size, new_size).filter(|_| reliable),
+            reliable,
             coverage_complete,
             accounting,
             total: usize::try_from(total)
@@ -1301,6 +1304,10 @@ fn optional_unsigned(row: &rusqlite::Row<'_>, column: usize) -> rusqlite::Result
 fn signed_delta(before: u64, after: u64) -> Result<i64> {
     i64::try_from(i128::from(after) - i128::from(before))
         .map_err(|_| Error::Invalid("Size difference exceeds signed range.".into()))
+}
+
+fn relative_percent(before: u64, after: u64) -> Option<f64> {
+    (before != 0).then(|| (i128::from(after) - i128::from(before)) as f64 / before as f64 * 100.0)
 }
 
 fn validate_name(name: &OsStr) -> Result<()> {

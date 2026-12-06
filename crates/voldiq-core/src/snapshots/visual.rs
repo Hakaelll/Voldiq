@@ -260,9 +260,7 @@ impl Store {
             path: self.path(old.root, scope)?.to_string_lossy().into_owned(),
             accounting,
             delta: sizes.map(|(a, b)| (i128::from(b) - i128::from(a)).to_string()),
-            relative_percent: sizes
-                .filter(|(a, _)| *a != 0)
-                .map(|(a, b)| (b as f64 - a as f64) / a as f64 * 100.0),
+            relative_percent: sizes.and_then(|(a, b)| super::relative_percent(a, b)),
             tile_deltas,
             before,
             after,

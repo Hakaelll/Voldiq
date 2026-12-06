@@ -2008,8 +2008,7 @@ main {
   margin-inline-start: auto;
   color: var(--secondary);
 }
-.inspection-help summary,
-.history-management > summary {
+.inspection-help summary {
   width: fit-content;
   padding-block: 6px;
   cursor: pointer;
@@ -2659,20 +2658,28 @@ main {
   justify-content: space-between;
   border-bottom: 1px solid var(--border);
 }
+.history-region {
+  container: history-workspace / inline-size;
+}
 .history-toolbar .section-navigation {
   border-bottom: 0;
   margin-bottom: 0;
 }
 .history-actions {
   margin-inline-start: auto;
-  padding-bottom: 5px;
+  padding-bottom: 6px;
+  gap: 6px;
 }
 .history-management {
-  margin-bottom: 20px;
+  margin-bottom: 16px;
+  padding: 8px 12px;
+  background: var(--analysis-surface);
+  border: 1px solid var(--analysis-edge);
+  border-radius: 10px;
   color: var(--secondary);
 }
 .history-maintenance {
-  padding: 6px 0 6px 16px;
+  padding: 4px 0;
   font-size: 13px;
 }
 .history-empty {
@@ -2738,7 +2745,6 @@ main {
 .history-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  border-top: 1px solid var(--border);
 }
 .history-layout.comparing {
   grid-template-columns: minmax(0, 1fr);
@@ -3277,7 +3283,7 @@ main {
   font-size: 21px;
   margin-bottom: 18px;
 }
-@media (min-width: 1200px) {
+@container history-workspace (min-width: 850px) {
   .history-layout {
     grid-template-columns: minmax(0, 0.44fr) minmax(0, 0.56fr);
   }

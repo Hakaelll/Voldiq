@@ -77,6 +77,7 @@
   let loadState = $state<'loading' | 'ready' | 'unavailable'>(isTauri() ? 'loading' : 'ready');
   let region: HTMLDivElement;
   let saveButton: HTMLButtonElement;
+  let managementOpen = $state(false);
   let cancelButton = $state<HTMLButtonElement>();
   let request = 0,
     comparisonRequest = 0;
@@ -514,23 +515,28 @@
         >{/if}
       <button
         class="quiet-action"
-        title="Save totals for trends and diary"
-        onclick={() => save('summary')}
-        disabled={!enabled || locked || !isTauri()}>Save summary</button
+        aria-expanded={managementOpen}
+        aria-controls="history-management"
+        onclick={() => (managementOpen = !managementOpen)}><Icon name="settings" size={15} />Options</button
       >
       <button
         bind:this={saveButton}
         class="primary"
         title="Save file and folder records for comparison and playback"
         onclick={() => save('detailed')}
-        disabled={!enabled || locked || !isTauri()}><Icon name="history" />Save detailed</button
+        disabled={!enabled || locked || !isTauri()}><Icon name="history" />Save snapshot</button
       >
     </div>
   </div>
-  <details class="history-management">
-    <summary>Manage snapshots</summary>
+  <section id="history-management" class="history-management" aria-label="Snapshot options" hidden={!managementOpen}>
     <div class="history-maintenance">
       {#if loadState === 'ready'}<span>{bytes(storage)} stored</span>{/if}
+      <button
+        class="quiet-action"
+        title="Save totals for trends and diary"
+        onclick={() => save('summary')}
+        disabled={!enabled || locked || !isTauri()}>Save summary</button
+      >
       <button
         class="quiet-action"
         onclick={() => refresh(offset)}
@@ -555,7 +561,7 @@
               onapply={applyRetention}
             />{/key}{/if}
       </details>{/if}
-  </details>
+  </section>
   {#if historyNotice}<p role="status">{historyNotice}</p>{/if}
   {#if loadState !== 'ready'}
     <section class="panel history-empty" aria-live="polite">
@@ -953,7 +959,20 @@
                 initialScope={comparisonContext?.scope ?? null}
                 disabled={locked}
               />{/key}{/if}
-          {#if comparison}<section class="panel change-list">
+          {#if comparison}<section class="panel change-list" aria-label="Snapshot change breakdown">
+              <div class="panel-heading">
+                <h2>{difference(comparison.delta)}</h2>
+                <span>
+                  {#if comparison.relative_percent !== null}
+                    {comparison.relative_percent.toLocaleString(undefined, {
+                      signDisplay: 'exceptZero',
+                      maximumFractionDigits: 1,
+                    })}% ·
+                  {/if}
+                  {comparison.total.toLocaleString()} changes{#if !comparison.coverage_complete}
+                    · Partial coverage{/if}
+                </span>
+              </div>
               {#if comparison.accounting === 'unknown'}<p class="history-coverage-summary">
                   Legacy accounting revision unavailable; comparability is unverified.
                 </p>{/if}
@@ -972,13 +991,6 @@
                       >{/if}
                   </div>{/if}
               {/if}
-              <div class="panel-heading">
-                <h2>{difference(comparison.delta)}</h2>
-                <span
-                  >{comparison.total.toLocaleString()} changes{#if !comparison.coverage_complete}
-                    · Partial coverage{/if}</span
-                >
-              </div>
               {#if !comparison.changes.length}<p class="history-no-changes">No changes</p>{/if}
               {#if comparison.changes.length}<div class="history-change-columns">
                   <span>Path</span><span>Change</span><span>Before</span><span>After</span>

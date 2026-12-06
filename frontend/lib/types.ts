@@ -423,6 +423,7 @@ export interface SnapshotComparison {
   before: number;
   after: number;
   delta: number;
+  relative_percent: number | null;
   reliable: boolean;
   coverage_complete: boolean;
   accounting: 'compatible' | 'unknown';
