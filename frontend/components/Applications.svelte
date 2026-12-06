@@ -95,6 +95,15 @@
     const bytes = BigInt(total);
     return bytes > 0n ? Number((BigInt(value) * 10000n) / bytes) / 100 : 0;
   };
+  const accounting = $derived(
+    page
+      ? [
+          { label: 'Exclusive', count: page.exclusive, color: RANKED_PAINTS[1].fill },
+          { label: 'Overlapping', count: page.overlapping, color: RANKED_PAINTS[4].fill },
+          { label: 'Unattributed', count: page.unattributed, color: RANKED_PAINTS[7].fill },
+        ]
+      : [],
+  );
   const categories: ApplicationCategory[] = ['installation', 'data', 'cache', 'logs', 'unknown'];
   const categoryStyle = {
     installation: { label: 'Installation', paint: RANKED_PAINTS[0] },
@@ -211,7 +220,7 @@
 <section class="applications" aria-labelledby="applications-heading" bind:this={region}>
   <header class="application-heading">
     <div>
-      <h2 id="applications-heading">Applications by indexed size</h2>
+      <h2 id="applications-heading">Application storage</h2>
       <p>{scopeName} · logical file-path totals</p>
     </div>
     <div class="application-controls">
@@ -227,6 +236,7 @@
         ></label
       >
       <button
+        class="quiet-action"
         bind:this={reload}
         disabled={paused}
         onclick={() => {
@@ -249,143 +259,168 @@
       {model.message}
     </p>
   {:else if page}
-    <dl class="application-totals">
-      {#each [{ label: 'One application claim', count: page.exclusive }, { label: 'Overlapping claims', count: page.overlapping }, { label: 'Unattributed', count: page.unattributed }, { label: 'Matching total', count: page.total }] as group}
-        <div>
-          <dt>{group.label}</dt>
-          <dd title={`${group.count.logical_bytes} logical bytes`}>
-            {applicationBytes(group.count.logical_bytes)}
-          </dd>
-          <dd class="application-path-count">{group.count.files.toLocaleString()} file paths</dd>
-        </div>
-      {/each}
-    </dl>
     {#if page.partial_index}<p class="application-notice">
         Partial or provisional index. Totals describe observed records, not the whole disk.
       </p>{/if}
-    <div class="application-workspace analysis-surface analysis-inset">
-      <section class="application-chart" aria-labelledby="application-chart-heading">
-        <div class="chart-heading">
-          <h3 id="application-chart-heading">Indexed size and file count</h3>
-          <span>{plot.points.length.toLocaleString()} plotted · logarithmic axes</span>
-        </div>
-        {#if plot.points.length}
-          <div
-            class="application-plot"
-            role="region"
-            aria-label="Application chart"
-            bind:clientWidth={plotWidth}
+    <section
+      class="application-chart analysis-surface analysis-inset"
+      aria-labelledby="application-chart-heading"
+    >
+      <div class="chart-heading">
+        <h3 id="application-chart-heading">Size and file count</h3>
+        <span>{plot.points.length.toLocaleString()} applications plotted · logarithmic axes</span>
+      </div>
+      {#if plot.points.length}
+        <div
+          class="application-plot"
+          role="region"
+          aria-label="Application chart"
+          bind:clientWidth={plotWidth}
+        >
+          <svg
+            viewBox={`0 0 ${plot.chart.width} ${plot.chart.height}`}
+            height={plot.chart.height}
+            aria-labelledby="application-chart-heading application-chart-help"
           >
-            <svg
-              viewBox={`0 0 ${plot.chart.width} ${plot.chart.height}`}
-              height={plot.chart.height}
-              aria-labelledby="application-chart-heading application-chart-help"
+            <desc id="application-chart-help"
+              >Each point shows one application's exclusive indexed file paths and logical bytes.
+              Use the arrow keys to move between points and Enter or Space to select an application.
+              View files opens the selected application's matching paths.</desc
             >
-              <desc id="application-chart-help"
-                >Each point shows one application's exclusive indexed file paths and logical bytes.
-                Use the arrow keys to move between points and Enter or Space to select an
-                application. View files opens the selected application's matching paths.</desc
+            {#each plot.yTicks as tick (tick.value)}
+              {@const label = applicationBytes(tick.value)}
+              <line
+                x1={plot.chart.left}
+                x2={plot.chart.right}
+                y1={tick.position}
+                y2={tick.position}
+              />
+              <text x={plot.chart.left - 10} y={tick.position + 4} text-anchor="end"
+                ><title>{tick.value} logical bytes</title>{label.length <= 12
+                  ? label
+                  : `${largeTick.format(BigInt(tick.value))} B`}</text
               >
-              {#each plot.yTicks as tick (tick.value)}
-                {@const label = applicationBytes(tick.value)}
-                <line
-                  x1={plot.chart.left}
-                  x2={plot.chart.right}
-                  y1={tick.position}
-                  y2={tick.position}
-                />
-                <text x={plot.chart.left - 10} y={tick.position + 4} text-anchor="end"
-                  ><title>{tick.value} logical bytes</title>{label.length <= 12
-                    ? label
-                    : `${largeTick.format(BigInt(tick.value))} B`}</text
-                >
-              {/each}
-              {#each plot.xTicks as tick (tick.value)}
-                <line
-                  x1={tick.position}
-                  x2={tick.position}
-                  y1={plot.chart.top}
-                  y2={plot.chart.bottom}
-                />
-                <text
-                  x={tick.position}
-                  y={plot.chart.bottom + 23}
-                  text-anchor={tick.value === 0
-                    ? 'start'
-                    : tick.value === plot.maxFiles
-                      ? 'end'
-                      : 'middle'}>{fileTick.format(tick.value)}</text
-                >
-              {/each}
-              <text x={plot.chart.left} y="18">Exclusive logical bytes</text>
-              <text x={plot.chart.width / 2} y={plot.chart.height - 6} text-anchor="middle"
-                >Exclusive indexed file paths</text
+            {/each}
+            {#each plot.xTicks as tick (tick.value)}
+              <line
+                x1={tick.position}
+                x2={tick.position}
+                y1={plot.chart.top}
+                y2={plot.chart.bottom}
+              />
+              <text
+                x={tick.position}
+                y={plot.chart.bottom + 23}
+                text-anchor={tick.value === 0
+                  ? 'start'
+                  : tick.value === plot.maxFiles
+                    ? 'end'
+                    : 'middle'}>{fileTick.format(tick.value)}</text
               >
-              {#each plot.points as point, index (point.app.id)}
-                <circle
-                  data-point
-                  cx={point.x}
-                  cy={point.y}
-                  r={preview?.id === point.app.id ? 7 : 5}
-                  fill={paints(point.app).fill}
-                  role="button"
-                  tabindex={tabPoint === point.app.id ? 0 : -1}
-                  aria-current={selectedId === point.app.id ? 'true' : undefined}
-                  aria-controls="application-selection"
-                  aria-label={`Select ${point.app.name}, ${point.app.exclusive.files.toLocaleString()} exclusive file paths, ${applicationBytes(point.app.exclusive.logical_bytes)} logical.`}
-                  onpointerenter={() => {
-                    hoveredPoint = point.app.id;
-                  }}
-                  onpointerleave={() => {
-                    if (hoveredPoint === point.app.id) hoveredPoint = null;
-                  }}
-                  onfocus={(event) => {
-                    focusedPoint = rovingPoint = point.app.id;
-                    event.currentTarget.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-                  }}
-                  onblur={() => {
-                    if (focusedPoint === point.app.id) focusedPoint = null;
-                  }}
-                  onkeydown={(event) => movePoint(event, index)}
-                  onclick={() => void choose(point.app.id)}
+            {/each}
+            <text x={plot.chart.left} y="18">Exclusive logical bytes</text>
+            <text x={plot.chart.width / 2} y={plot.chart.height - 6} text-anchor="middle"
+              >Exclusive indexed file paths</text
+            >
+            {#each plot.points as point, index (point.app.id)}
+              <circle
+                data-point
+                cx={point.x}
+                cy={point.y}
+                r={preview?.id === point.app.id ? 7 : 5}
+                fill={paints(point.app).fill}
+                role="button"
+                tabindex={tabPoint === point.app.id ? 0 : -1}
+                aria-current={selectedId === point.app.id ? 'true' : undefined}
+                aria-controls="application-selection"
+                aria-label={`Select ${point.app.name}, ${point.app.exclusive.files.toLocaleString()} exclusive file paths, ${applicationBytes(point.app.exclusive.logical_bytes)} logical.`}
+                onpointerenter={() => {
+                  hoveredPoint = point.app.id;
+                }}
+                onpointerleave={() => {
+                  if (hoveredPoint === point.app.id) hoveredPoint = null;
+                }}
+                onfocus={(event) => {
+                  focusedPoint = rovingPoint = point.app.id;
+                  event.currentTarget.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+                }}
+                onblur={() => {
+                  if (focusedPoint === point.app.id) focusedPoint = null;
+                }}
+                onkeydown={(event) => movePoint(event, index)}
+                onclick={() => void choose(point.app.id)}
+              >
+                <title
+                  >{point.app.name} · {applicationBytes(point.app.exclusive.logical_bytes)} · {point.app.exclusive.files.toLocaleString()}
+                  paths</title
                 >
-                  <title
-                    >{point.app.name} · {applicationBytes(point.app.exclusive.logical_bytes)} · {point.app.exclusive.files.toLocaleString()}
-                    paths</title
-                  >
-                </circle>
-              {/each}
-              {#if marker}
-                <circle
-                  class="selected-point"
-                  aria-hidden="true"
-                  cx={marker.x}
-                  cy={marker.y}
-                  r="10"
-                />
-              {/if}
-            </svg>
+              </circle>
+            {/each}
+            {#if marker}
+              <circle
+                class="selected-point"
+                aria-hidden="true"
+                cx={marker.x}
+                cy={marker.y}
+                r="10"
+              />
+            {/if}
+          </svg>
+        </div>
+        <div class="application-tooltip" aria-hidden="true">
+          {#if preview}<strong>{preview.name}</strong><span
+              >{preview.exclusive.files.toLocaleString()} paths · {applicationBytes(
+                preview.exclusive.logical_bytes,
+              )}</span
+            >{:else}<span>Select a point to inspect its storage.</span>{/if}
+        </div>
+      {:else}<p class="application-state">No exclusive application measurements to plot.</p>{/if}
+      <p class="application-caption">
+        The chart is limited to the 200 largest claims by exclusive size.{#if page.chart_omitted}
+          {page.chart_omitted.toLocaleString()} more in the paged list.{/if}{#if plot.omittedZero}
+          {plot.omittedZero.toLocaleString()} in this selection have no positive exclusive measurement.{/if}
+      </p>
+      {#if page.total.logical_bytes !== '0'}
+        <span class="application-track accounting-track" aria-hidden="true">
+          {#each accounting as group (group.label)}
+            <span
+              style:width={percent(group.count.logical_bytes, page.total.logical_bytes) + '%'}
+              style:background={group.color}
+            ></span>
+          {/each}
+        </span>
+      {/if}
+      <dl class="application-totals">
+        <div>
+          <dt>Matching total</dt>
+          <dd title={`${page.total.logical_bytes} logical bytes`}>
+            {applicationBytes(page.total.logical_bytes)}
+          </dd>
+          <dd class="application-path-count">{page.total.files.toLocaleString()} file paths</dd>
+        </div>
+        {#each accounting as group (group.label)}
+          <div>
+            <dt><i aria-hidden="true" style:background={group.color}></i>{group.label}</dt>
+            <dd title={`${group.count.logical_bytes} logical bytes`}>
+              {applicationBytes(group.count.logical_bytes)}
+            </dd>
+            <dd class="application-path-count">{group.count.files.toLocaleString()} file paths</dd>
           </div>
-          <div class="application-tooltip" aria-hidden="true">
-            {#if preview}<strong>{preview.name}</strong><span
-                >{preview.exclusive.files.toLocaleString()} paths · {applicationBytes(
-                  preview.exclusive.logical_bytes,
-                )}</span
-              >{/if}
-          </div>
-        {:else}<p class="application-state">No exclusive application measurements to plot.</p>{/if}
-        <p class="application-caption">
-          The chart is limited to the 200 largest claims by exclusive size.{#if page.chart_omitted}
-            {page.chart_omitted.toLocaleString()} more in the paged list.{/if}{#if plot.omittedZero}
-            {plot.omittedZero.toLocaleString()} in this selection have no positive exclusive measurement.{/if}
-        </p>
-      </section>
-      <section class="application-inspector" aria-labelledby="application-selection">
+        {/each}
+      </dl>
+    </section>
+    <div class="application-workspace" class:has-selection={selected !== null}>
+      <section
+        class="application-inspector"
+        aria-labelledby="application-selection"
+        hidden={!selectedId}
+      >
         {#if selected}
           {@const selectedApplication = selected.id}
           {@const reviewSupported = canReviewApplicationCache(selected)}
           {@const measuredCache = selected.breakdown.some(
-            (part) => part.category === 'cache' && (part.exclusive.files > 0 || part.overlapping.files > 0),
+            (part) =>
+              part.category === 'cache' && (part.exclusive.files > 0 || part.overlapping.files > 0),
           )}
           <h3 id="application-selection" bind:this={selectionHeading} tabindex="-1">
             {selected.name}
@@ -417,7 +452,10 @@
             <span class="application-track application-selection-track" aria-hidden="true">
               {#each selected.breakdown as part (part.category)}
                 <span
-                  style:width={percent(part.exclusive.logical_bytes, selected.exclusive.logical_bytes) + '%'}
+                  style:width={percent(
+                    part.exclusive.logical_bytes,
+                    selected.exclusive.logical_bytes,
+                  ) + '%'}
                   style:background={categoryStyle[part.category].paint.fill}
                 ></span>
               {/each}
@@ -428,7 +466,9 @@
               {@const measure = selected.breakdown.find((part) => part.category === category)}
               <div class:has-measurement={measure !== undefined}>
                 <dt>
-                  <span aria-hidden="true" style:background={measure ? categoryStyle[category].paint.fill : undefined}
+                  <span
+                    aria-hidden="true"
+                    style:background={measure ? categoryStyle[category].paint.fill : undefined}
                   ></span>
                   {categoryStyle[category].label}
                 </dt>
@@ -481,98 +521,101 @@
               <strong>Temporary cached files and pages</strong>.
             </p>
           {:else if measuredCache}
-            <p>{page.attribution === 'captured'
+            <p>
+              {page.attribution === 'captured'
                 ? 'Cache sizes were recorded with this snapshot.'
-                : 'A cache review is unavailable for this application in the current analysis.'}</p>
+                : 'A cache review is unavailable for this application in the current analysis.'}
+            </p>
           {/if}
         {:else}
           <h3 id="application-selection">Application details</h3>
-          <p>
-            {selectedId
-              ? 'The selected claim is unavailable on this page or chart.'
-              : 'Select a point or an application name to see its location breakdown.'}
-          </p>
+          <p>The selected claim is unavailable on this page or chart.</p>
         {/if}
       </section>
-    </div>
-    <div class="application-list-heading">
-      <h3>Registered location claims</h3>
-      <span role="status">{page.application_count.toLocaleString()} with matching file paths</span>
-    </div>
-    {#if !page.application_count}<p class="application-state">
-        No matching indexed file paths could be linked to the available registrations. This is not
-        an installed-app inventory.
-      </p>{/if}
-    <ul class="application-list">
-      {#each page.applications as app (app.id)}
-        <li class:selected-row={selectedId === app.id}>
-          <span
-            class="application-key"
-            aria-hidden="true"
-            style:background={paints(app).fill}
-            style:color={paints(app).ink}>{Array.from(app.name.trim())[0]}</span
+      <div class="application-ranking">
+        <div class="application-list-heading">
+          <h3>Applications with matching files</h3>
+          <span role="status"
+            >{page.application_count.toLocaleString()} with matching file paths</span
           >
-          <div class="application-name">
-            <button
-              class="application-choose"
-              aria-label={`Inspect ${app.name}`}
-              aria-current={selectedId === app.id ? 'true' : undefined}
-              aria-controls="application-selection"
-              onclick={(event) => void choose(app.id, event.currentTarget)}>{app.name}</button
-            ><span
-              >{app.publisher ?? 'Publisher unavailable'}{app.version
-                ? ` · ${app.version}`
-                : ''}</span
-            >
-            {#if app.overlapping.files}<small
-                >{applicationBytes(app.overlapping.logical_bytes)} in overlapping claims · not additive
-                across applications</small
-              >{/if}
-          </div>
-          <div class="application-value">
-            <strong title={`${app.exclusive.logical_bytes} logical bytes`}
-              >{applicationBytes(app.exclusive.logical_bytes)}</strong
-            ><span>{app.exclusive.files.toLocaleString()} exclusive paths</span>
-            <span class="application-track" aria-hidden="true"
-              >{#each app.breakdown as part (part.category)}<span
-                  style:width={`${percent(part.exclusive.logical_bytes, page.total.logical_bytes)}%`}
-                  style:background={categoryStyle[part.category].paint.fill}
-                ></span>{/each}</span
-            >
-          </div>
+        </div>
+        {#if !page.application_count}<p class="application-state">
+            No matching indexed file paths could be linked to the available registrations. This is
+            not an installed-app inventory.
+          </p>{/if}
+        <ul class="application-list">
+          {#each page.applications as app (app.id)}
+            <li class:selected-row={selectedId === app.id}>
+              <span
+                class="application-key"
+                aria-hidden="true"
+                style:background={paints(app).fill}
+                style:color={paints(app).ink}>{Array.from(app.name.trim())[0]}</span
+              >
+              <div class="application-name">
+                <button
+                  class="application-choose"
+                  aria-label={`Inspect ${app.name}`}
+                  aria-current={selectedId === app.id ? 'true' : undefined}
+                  aria-controls="application-selection"
+                  onclick={(event) => void choose(app.id, event.currentTarget)}>{app.name}</button
+                ><span
+                  >{app.publisher ?? 'Publisher unavailable'}{app.version
+                    ? ` · ${app.version}`
+                    : ''}</span
+                >
+                {#if app.overlapping.files}<small
+                    >{applicationBytes(app.overlapping.logical_bytes)} in overlapping claims · not additive
+                    across applications</small
+                  >{/if}
+              </div>
+              <div class="application-value">
+                <strong title={`${app.exclusive.logical_bytes} logical bytes`}
+                  >{applicationBytes(app.exclusive.logical_bytes)}</strong
+                ><span>{app.exclusive.files.toLocaleString()} exclusive paths</span>
+                <span class="application-track" aria-hidden="true"
+                  >{#each app.breakdown as part (part.category)}<span
+                      style:width={`${percent(part.exclusive.logical_bytes, page.total.logical_bytes)}%`}
+                      style:background={categoryStyle[part.category].paint.fill}
+                    ></span>{/each}</span
+                >
+              </div>
+              <button
+                class="quiet-action"
+                onclick={() => explore(app.id)}
+                disabled={paused}
+                aria-label={`View files for ${app.name}`}
+                title="Show this application's matching files in the current folder"
+                >View files</button
+              >
+            </li>
+          {/each}
+        </ul>
+        <div class="application-pagination">
           <button
-            class="quiet-action"
-            onclick={() => explore(app.id)}
-            disabled={paused}
-            aria-label={`View files for ${app.name}`}
-            title="Show this application's matching files in the current folder">View files</button
+            data-page-step="previous"
+            disabled={offset === 0}
+            onclick={(event) => paginate(Math.max(0, offset - 50), 'previous', event.currentTarget)}
+            >Previous</button
+          ><span
+            >{page.applications.length
+              ? `${offset + 1}–${offset + page.applications.length} of ${page.application_count}`
+              : page.application_count
+                ? 'No matches on this page'
+                : '0 matches'}</span
+          ><button
+            data-page-step="next"
+            disabled={offset + 50 >= page.application_count}
+            onclick={(event) => paginate(offset + 50, 'next', event.currentTarget)}>Next</button
           >
-        </li>
-      {/each}
-    </ul>
-    <div class="application-pagination">
-      <button
-        data-page-step="previous"
-        disabled={offset === 0}
-        onclick={(event) => paginate(Math.max(0, offset - 50), 'previous', event.currentTarget)}
-        >Previous</button
-      ><span
-        >{page.applications.length
-          ? `${offset + 1}–${offset + page.applications.length} of ${page.application_count}`
-          : page.application_count
-            ? 'No matches on this page'
-            : '0 matches'}</span
-      ><button
-        data-page-step="next"
-        disabled={offset + 50 >= page.application_count}
-        onclick={(event) => paginate(offset + 50, 'next', event.currentTarget)}>Next</button
-      >
+        </div>
+        {#if offset > 0 && !page.applications.length}<button
+            onclick={() => {
+              offset = 0;
+            }}>Return to first page</button
+          >{/if}
+      </div>
     </div>
-    {#if offset > 0 && !page.applications.length}<button
-        onclick={() => {
-          offset = 0;
-        }}>Return to first page</button
-      >{/if}
     <details class="application-evidence">
       <summary>Evidence and coverage</summary>
       <p>
@@ -581,11 +624,11 @@
         path bytes; per-application physical allocation is unavailable.
       </p>
       <p>
-        Categories describe indexed locations. Supported Chrome, Edge and Brave profiles include HTTP
-        cache. In default Firefox profiles, Roaming contains application data and Local can contain disk
-        cache. Chrome's debug log has a separate category. Unknown covers unclassified paths or
-        conflicting claims. List bars show exclusive shares of the matching total. The detail bar shows
-        the selected application's exclusive bytes by category.
+        Categories describe indexed locations. Supported Chrome, Edge and Brave profiles include
+        HTTP cache. In default Firefox profiles, Roaming contains application data and Local can
+        contain disk cache. Chrome's debug log has a separate category. Unknown covers unclassified
+        paths or conflicting claims. List bars show exclusive shares of the matching total. The
+        detail bar shows the selected application's exclusive bytes by category.
       </p>
       <p>
         Index measurement: {date(page.indexed_at)}. {page.attribution === 'captured'
@@ -616,6 +659,7 @@
 <style>
   .applications {
     min-width: 0;
+    container: application-view / inline-size;
   }
   .application-heading,
   .application-controls,
@@ -664,18 +708,25 @@
   .application-totals {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    border-block: 1px solid var(--border);
-    margin: 18px 0;
-    padding: 16px 0;
+    margin: 0;
+    padding: 10px 0 0;
     gap: 18px;
   }
   .application-totals dt {
+    display: flex;
+    align-items: center;
+    gap: 7px;
     color: var(--secondary);
-    font-size: 12px;
+    font-size: 13px;
+  }
+  .application-totals i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
   }
   .application-totals dd {
-    margin: 6px 0;
-    font-size: 23px;
+    margin: 3px 0;
+    font-size: 19px;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
   }
@@ -702,11 +753,16 @@
   .application-workspace {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
+    gap: 20px;
     margin-block: 20px;
   }
   .application-chart {
     min-width: 0;
+    margin-top: 16px;
+  }
+  .application-chart .accounting-track {
+    height: 5px;
+    margin-top: 14px;
   }
   svg {
     display: block;
@@ -728,8 +784,12 @@
   }
   circle[data-point] {
     cursor: pointer;
-    stroke: var(--secondary);
-    stroke-width: 1.25px;
+    stroke: var(--analysis-surface);
+    stroke-width: 1px;
+  }
+  circle[data-point]:hover {
+    stroke: var(--text);
+    stroke-width: 2px;
   }
   circle[data-point]:focus-visible {
     outline: none;
@@ -755,8 +815,9 @@
   }
   .application-inspector {
     min-width: 0;
-    padding-top: 12px;
-    border-top: 1px solid var(--border);
+    padding: 14px;
+    border-radius: var(--radius);
+    background: var(--analysis-surface);
     font-size: 12px;
     overflow-wrap: anywhere;
   }
@@ -777,7 +838,10 @@
     margin-block: 8px 4px;
   }
   .application-list-heading {
-    margin: 22px 0 12px;
+    margin: 0 0 12px;
+  }
+  .application-ranking {
+    min-width: 0;
   }
   .application-list {
     list-style: none;
@@ -916,7 +980,21 @@
     line-height: 1.5;
     overflow-wrap: anywhere;
   }
-  @media (max-width: 1000px) {
+  @container application-view (min-width: 920px) {
+    .application-workspace.has-selection {
+      grid-template-columns: minmax(0, 1fr) minmax(230px, 30%);
+    }
+    .application-ranking {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .application-inspector {
+      grid-column: 2;
+      grid-row: 1;
+      align-self: start;
+    }
+  }
+  @container application-view (max-width: 730px) {
     .application-totals {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }

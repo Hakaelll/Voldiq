@@ -1,5 +1,11 @@
 # Storage workbench status
 
+## Application storage and capture comparison layout
+
+Applications uses the full content width for its scatter plot. A segmented bar and labelled figures group exclusive, overlapping and unattributed bytes below it. The ranking has no empty inspector, and a selected application's details can sit beside its rows when the content is wide enough. The split capture comparison gives more space to the map, shows the recorded sizes above it and moves folder browsing into a disclosure beneath the divider. [TreeMap desktop references](https://github.com/Prithvi-Web/TreeMap-Disk-Visualizer#readme)
+
+Svelte diagnostics and the production frontend build passed. Native visual review, keyboard interaction and Windows scaling remain manual.
+
 ## Snapshot controls and relative changes
 
 History gives the main toolbar one detailed-save action and keeps summary saves, storage maintenance and retention under Options. Captures and comparison share a row when the available content width can accommodate both. Capture comparisons report a relative percentage for complete, compatible captures with a positive earlier size. The percentage uses the shared snapshot service and is available in desktop, CLI and MCP.

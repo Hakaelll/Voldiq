@@ -18,6 +18,7 @@
   let folderCursor = $state<string | null>(null),
     reverse = $state(false),
     retry = $state(0);
+  let foldersOpen = $state(false);
   let divider = $state(50),
     width = $state(800),
     height = $state(320);
@@ -82,7 +83,9 @@
   $effect(() => {
     void retry;
     const context: Context = { before, after, scope, folderCursor, reverse };
-    const retainFocus = region?.contains(document.activeElement) ?? false;
+    const active = document.activeElement;
+    const retainFocus = region?.contains(active) ?? false;
+    const retainFolderFocus = active?.closest('.snapshot-visual-folder-picker');
     model = { kind: 'loading' };
     dragging = null;
     if (disabled) return;
@@ -92,6 +95,9 @@
       await tick();
       if (alive && document.activeElement === document.body) {
         (
+          (retainFolderFocus
+            ? region?.querySelector<HTMLElement>('.snapshot-visual-folder-picker summary')
+            : null) ??
           region?.querySelector<HTMLElement>('select:not(:disabled),button:not(:disabled)') ??
           region
         )?.focus();
@@ -190,8 +196,8 @@
   aria-busy={!pair && current?.kind !== 'failed'}
 >
   <div class="panel-heading">
-    <h2>Recorded logical sizes</h2>
-    <button {disabled} onclick={() => retry++}>Reload</button>
+    <h2>Before and after</h2>
+    <button class="quiet-action" {disabled} onclick={() => retry++}>Reload</button>
   </div>
   <HistoryMapColors
     {color}
@@ -208,39 +214,13 @@
     </p>
   {:else}
     <div class="snapshot-visual-nav">
-      <button onclick={() => navigate(null)} disabled={pair.parent_id === null}>Root</button>
-      <button onclick={() => navigate(pair.parent_id)} disabled={pair.parent_id === null}
-        ><Icon name="chevron-up" size={14} />Up</button
-      >
       <strong title={pair.path}>{pair.path}</strong>
-    </div>
-    <div class="snapshot-visual-folders">
-      <label
-        >Open folder in both captures<select
-          value=""
-          onchange={(event) => {
-            if (event.currentTarget.value) navigate(event.currentTarget.value);
-          }}
-          disabled={!pair.folders.items.length}
+      {#if pair.parent_id !== null}
+        <button class="quiet-action" onclick={() => navigate(pair.parent_id)}
+          ><Icon name="chevron-up" size={14} />Up</button
         >
-          <option value="">Select an indexed folder…</option>
-          {#each pair.folders.items as folder}<option value={folder.path_id}>{folder.name}</option
-            >{/each}
-        </select></label
-      >
-      <button
-        disabled={!pair.folders.previous}
-        onclick={() => {
-          if (pair?.folders.previous) page(pair.folders.previous, true);
-        }}>Previous folders</button
-      >
-      <button
-        disabled={!pair.folders.next}
-        onclick={() => {
-          if (pair?.folders.next) page(pair.folders.next, false);
-        }}>More folders</button
-      >
-      <span>{pair.folders.items.length} folders on this page</span>
+        <button class="quiet-action" onclick={() => navigate(null)}>Root</button>
+      {/if}
     </div>
     {#if pair.accounting === 'unknown'}<p class="snapshot-visual-warning">
         Accounting revision is unavailable in a legacy capture; size comparability is unverified.
@@ -250,11 +230,12 @@
       </p>{/if}
     <div class="snapshot-visual-captions">
       {#each frames as frame, i}<div>
+          <span>{i === 0 ? 'Before' : 'After'} · {date(frame.captured)}</span>
           <strong
-            >{i === 0 ? 'Before' : 'After'} · {frame.logical === null
+            >{frame.logical === null
               ? 'Unavailable'
               : `${frame.incomplete ? 'At least ' : ''}${formatStorageBytes(frame.logical)}`}</strong
-          ><span>Saved {date(frame.captured)}</span><small>{measured(frame)}</small>
+          ><small>{measured(frame)}</small>
         </div>{/each}
     </div>
     <div
@@ -299,9 +280,9 @@
       </div>
     </div>
     <div class="snapshot-visual-controls">
-      <button onclick={() => setDivider(100)}>Show before</button><span
+      <button class="quiet-action" onclick={() => setDivider(100)}>Show before</button><span
         >Drag the divider · arrows adjust · Home / End reveal a capture</span
-      ><button onclick={() => setDivider(0)}>Show after</button>
+      ><button class="quiet-action" onclick={() => setDivider(0)}>Show after</button>
     </div>
     <p class="snapshot-visual-basis">
       Logical path bytes use the same area scale in both captures. Blank plot area is not free disk
@@ -320,6 +301,40 @@
           · Relative change unavailable for a zero baseline</span
         >{/if}
     </p>
+    {#if pair.folders.items.length || pair.folders.previous || pair.folders.next}
+      <details class="snapshot-visual-folder-picker" bind:open={foldersOpen}>
+        <summary>Browse folders in both captures</summary>
+        <div class="snapshot-visual-folders">
+          <label
+            >Open folder in both captures<select
+              value=""
+              onchange={(event) => {
+                if (event.currentTarget.value) navigate(event.currentTarget.value);
+              }}
+              disabled={!pair.folders.items.length}
+            >
+              <option value="">Select an indexed folder…</option>
+              {#each pair.folders.items as folder}<option value={folder.path_id}
+                  >{folder.name}</option
+                >{/each}
+            </select></label
+          >
+          <button
+            disabled={!pair.folders.previous}
+            onclick={() => {
+              if (pair?.folders.previous) page(pair.folders.previous, true);
+            }}>Previous folders</button
+          >
+          <button
+            disabled={!pair.folders.next}
+            onclick={() => {
+              if (pair?.folders.next) page(pair.folders.next, false);
+            }}>More folders</button
+          >
+          <span>{pair.folders.items.length} folders on this page</span>
+        </div>
+      </details>
+    {/if}
     <details class="snapshot-visual-list">
       <summary>Map entries · {listed.length} ranked names</summary>
       <p>
@@ -334,7 +349,12 @@
         aria-label="Ranked historical map entries"
       >
         <table>
-          <thead><tr><th>Name</th><th>Before</th><th>After</th>{#if color === 'change'}<th>Change</th>{/if}</tr></thead><tbody
+          <thead
+            ><tr
+              ><th>Name</th><th>Before</th><th>After</th>{#if color === 'change'}<th>Change</th
+                >{/if}</tr
+            ></thead
+          ><tbody
             >{#each listed as row}<tr
                 ><td
                   >{#if row.directory}<button onclick={() => navigate(row.path_id)}
@@ -342,7 +362,9 @@
                     >{:else}{row.name}{/if}</td
                 ><td>{row.before === null ? 'Not listed' : formatStorageBytes(row.before)}</td><td
                   >{row.after === null ? 'Not listed' : formatStorageBytes(row.after)}</td
-                >{#if color === 'change'}<td>{formatHistoricalDelta(pair.tile_deltas[row.path_id])}</td>{/if}</tr
+                >{#if color === 'change'}<td
+                    >{formatHistoricalDelta(pair.tile_deltas[row.path_id])}</td
+                  >{/if}</tr
               >{/each}</tbody
           >
         </table>
@@ -350,3 +372,28 @@
     </details>
   {/if}
 </section>
+
+<style>
+  .snapshot-visual-captions strong {
+    font-size: clamp(16px, 2vw, 25px);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+  .snapshot-visual-plot,
+  .snapshot-visual-captions {
+    margin-inline: 0;
+  }
+  .snapshot-visual-folder-picker {
+    border-top: 1px solid var(--border);
+    margin-top: 8px;
+    padding-block: 9px;
+  }
+  .snapshot-visual-folder-picker summary {
+    cursor: pointer;
+  }
+  .snapshot-visual-folders {
+    margin: 10px 0 0;
+  }
+</style>
