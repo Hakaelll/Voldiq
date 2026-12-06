@@ -6,9 +6,13 @@ Applications uses the full content width for its scatter plot. A segmented bar a
 
 Svelte diagnostics and the production frontend build passed. Native visual review, keyboard interaction and Windows scaling remain manual.
 
+The portable Windows build at `5dae3d8` opened a window with generated example captures and reached the page-finished event. Its embedded frontend matched the production assets. The x64 NSIS installer with the WebView2 bootstrapper measures 12221771 bytes. The preview stayed open after removing 3411856569 logical bytes of inactive Voldiq build artifacts.
+
 ## Snapshot controls and relative changes
 
 History gives the main toolbar one detailed-save action and keeps summary saves, storage maintenance and retention under Options. Captures and comparison share a row when the available content width can accommodate both. Capture comparisons report a relative percentage for complete, compatible captures with a positive earlier size. The percentage uses the shared snapshot service and is available in desktop, CLI and MCP.
+
+Source `e248274` passed the six project checks and eight retained behavior tests. The history fixture compares measured changes and checks that an incomplete comparison omits the percentage.
 
 ## First-scan workspace and analytical layout
 
